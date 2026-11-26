@@ -1,0 +1,22 @@
+apps/web-app/src/pages/project/[slug].tsx
+  s_7d45e62d2c712a::t_a579c4d693e4bf 143-167
+  s_7d45e62d2c712a::t_ebd86d553f719c 53,61-66
+  s_7d45e62d2c712a::t_4d5d9266e494e7 38,44
+  s_7d45e62d2c712a::t_f6e0996f072a9f 67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "831c23d30f98aa86ac1ee3c09879f8225a09c88c",
+  "prompts": {},
+  "sessions": {
+    "s_7d45e62d2c712a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfde53fa4ffeZBHcBwhKsMM5G5",
+        "model": "beam-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
