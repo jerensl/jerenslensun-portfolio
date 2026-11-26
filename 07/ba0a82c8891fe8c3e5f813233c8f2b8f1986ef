@@ -1,0 +1,27 @@
+apps/web-app/src/components/Notifications.tsx
+  s_7d45e62d2c712a::t_efb51148285ab6 70-71
+apps/web-app/src/constant/firebase.ts
+  s_7d45e62d2c712a::t_7ae3c7f1d8dc36 2,18-27,30
+apps/web-app/src/worker/index.ts
+  s_7d45e62d2c712a::t_2a5906eb67ad76 20
+  s_7d45e62d2c712a::t_7c32a0565754e0 1,5-19,21-22,78,93,98
+  s_7d45e62d2c712a::t_709fc77cb5234e 2-4
+apps/web-app/public/firebase-messaging-sw.js
+  s_7d45e62d2c712a::t_45140f8335f5c3 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "07ba0a82c8891fe8c3e5f813233c8f2b8f1986ef",
+  "prompts": {},
+  "sessions": {
+    "s_7d45e62d2c712a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfde53fa4ffeZBHcBwhKsMM5G5",
+        "model": "beam-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
