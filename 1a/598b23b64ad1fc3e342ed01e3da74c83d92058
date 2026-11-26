@@ -1,0 +1,21 @@
+apps/web-app/src/styles/dark.css
+  s_7d45e62d2c712a::t_8eb4af8009c30b 1
+apps/web-app/src/styles/light.css
+  s_7d45e62d2c712a::t_c7fba73b36dcfe 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1a598b23b64ad1fc3e342ed01e3da74c83d92058",
+  "prompts": {},
+  "sessions": {
+    "s_7d45e62d2c712a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfde53fa4ffeZBHcBwhKsMM5G5",
+        "model": "beam-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
