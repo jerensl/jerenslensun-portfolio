@@ -1,0 +1,23 @@
+apps/web-app/next.config.mjs
+  s_7d45e62d2c712a::t_f5fbf7fc2b8b03 44-46
+apps/web-app/public/offline.html
+  s_7d45e62d2c712a::t_b2a12b638e4eaf 1-26
+apps/web-app/src/worker/index.ts
+  s_7d45e62d2c712a::t_ff795ad43e86e4 43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "949d2a433cbb2b40ff15303ce082294b21b2e998",
+  "prompts": {},
+  "sessions": {
+    "s_7d45e62d2c712a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dfde53fa4ffeZBHcBwhKsMM5G5",
+        "model": "beam-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
