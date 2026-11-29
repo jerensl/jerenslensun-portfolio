@@ -1,0 +1,19 @@
+.opencode/opencode-swarm.json
+  s_48f550bc309acf::t_b7db6ef4b61e2f 5-6,9-10,14,18,22,26-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1f7bf366f52354f94898a5bad36f4301be96e030",
+  "prompts": {},
+  "sessions": {
+    "s_48f550bc309acf": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_ddfb4a5baffe2I2wc966pwOyYf",
+        "model": "beam-free"
+      },
+      "human_author": null
+    }
+  }
+}
