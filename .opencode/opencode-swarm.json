@@ -2,27 +2,27 @@
   "$schema": "https://unpkg.com/opencode-swarm@7.205.6/opencode-swarm.schema.json",
   "agents": {
     "architect": {
-      "model": "opencode/big-pickle",
-      "fallback_models": ["opencode/deepseek-v4.1-flash-free"]
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "fallback_models": ["opencode/big-pickle", "opencode/glm-5.3-flash"]
     },
     "coder": {
-      "model": "opencode/big-pickle",
-      "fallback_models": ["opencode/mimo-v2.6-flash-free", "opencode/deepseek-v4.1-flash-free"]
+      "model": "opencode/glm-5.3-flash",
+      "fallback_models": ["opencode/big-pickle", "opencode/mimo-v2.6-flash-free"]
     },
     "reviewer": {
       "model": "opencode/big-pickle",
-      "fallback_models": ["opencode/mimo-v2.6-flash-free"]
+      "fallback_models": ["opencode/glm-5.3-flash"]
     },
     "explorer": {
       "model": "opencode/mimo-v2.6-flash-free",
-      "fallback_models": ["opencode/big-pickle"]
+      "fallback_models": ["opencode/glm-5.3-flash"]
     },
     "test_engineer": {
       "model": "opencode/mimo-v2.6-flash-free",
-      "fallback_models": ["opencode/big-pickle"]
+      "fallback_models": ["opencode/glm-5.3-flash"]
     }
   },
   "auto_select_architect": true,
-  "max_iterations": 5,
-  "qa_retry_limit": 5
+  "max_iterations": 3,
+  "qa_retry_limit": 2
 }

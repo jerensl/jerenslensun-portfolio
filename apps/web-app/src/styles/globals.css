@@ -142,169 +142,6 @@
         display: none;
     }
 
-    /* ------------------------------------------------------------------
-       Article typography
-       ------------------------------------------------------------------ */
-    .prose {
-        --tw-prose-body: rgb(var(--md-sys-color-on-surface) / 0.78);
-        --tw-prose-headings: rgb(var(--md-sys-color-on-surface) / 0.88);
-        --tw-prose-lead: rgb(var(--md-sys-color-on-surface-variant));
-        --tw-prose-links: rgb(var(--md-sys-color-primary));
-        --tw-prose-bold: rgb(var(--md-sys-color-on-surface));
-        --tw-prose-counters: rgb(var(--md-sys-color-primary));
-        --tw-prose-bullets: rgb(var(--md-sys-color-primary));
-        --tw-prose-hr: rgb(var(--md-sys-color-outline-variant));
-        --tw-prose-quotes: rgb(var(--md-sys-color-on-surface));
-        --tw-prose-quote-borders: rgb(var(--md-sys-color-primary));
-        --tw-prose-captions: rgb(var(--md-sys-color-on-surface-variant));
-        --tw-prose-code: rgb(var(--md-sys-color-on-surface));
-        --tw-prose-pre-code: rgb(var(--md-sys-color-inverse-on-surface));
-        --tw-prose-pre-bg: rgb(var(--md-sys-color-inverse-surface));
-        --tw-prose-th-borders: rgb(var(--md-sys-color-outline-variant));
-        --tw-prose-td-borders: rgb(var(--md-sys-color-outline-variant));
-        --tw-prose-kbd: rgb(var(--md-sys-color-on-surface));
-        --tw-prose-kbd-shadows: none;
-        max-width: 68ch;
-        color: rgb(var(--md-sys-color-on-surface-variant)) !important;
-        font-size: var(--md-sys-typescale-body-large-size);
-        line-height: var(--md-sys-typescale-body-large-line-height);
-        letter-spacing: var(--md-sys-typescale-body-large-tracking);
-    }
-
-    .prose :where(p, li, h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'] *)) {
-        color: rgb(var(--md-sys-color-on-surface-variant)) !important;
-    }
-
-    @media (max-width: 320px) {
-        .prose {
-            max-width: 100%;
-            overflow-wrap: break-word;
-            word-break: break-word;
-        }
-    }
-
-    .dark .prose,
-    .dark .prose :where(p, li, h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'] *)) {
-        color: rgb(var(--md-sys-color-on-surface-variant)) !important;
-    }
-
-    .prose :where(h2):not(:where([class~='not-prose'] *)) {
-        font-family: var(--md-ref-typeface-brand);
-        font-size: var(--md-sys-typescale-headline-medium-size);
-        line-height: var(--md-sys-typescale-headline-medium-line-height);
-        font-weight: 500;
-        letter-spacing: -0.01em;
-        color: rgb(var(--md-sys-color-on-surface-variant)) !important;
-        margin-top: 2.5em;
-        margin-bottom: 0.75em;
-        scroll-margin-top: 6rem;
-    }
-
-    .prose :where(h3):not(:where([class~='not-prose'] *)) {
-        font-family: var(--md-ref-typeface-brand);
-        font-size: var(--md-sys-typescale-title-large-size);
-        line-height: var(--md-sys-typescale-title-large-line-height);
-        font-weight: 500;
-        color: rgb(var(--md-sys-color-on-surface-variant)) !important;
-        margin-top: 2em;
-        margin-bottom: 0.5em;
-        scroll-margin-top: 6rem;
-    }
-
-    .prose :where(h4):not(:where([class~='not-prose'] *)) {
-        font-size: var(--md-sys-typescale-title-medium-size);
-        line-height: var(--md-sys-typescale-title-medium-line-height);
-        font-weight: 500;
-        margin-top: 1.75em;
-        margin-bottom: 0.5em;
-        scroll-margin-top: 6rem;
-    }
-
-    .prose :where(a):not(:where([class~='not-prose'] *)) {
-        color: rgb(var(--md-sys-color-primary));
-        text-decoration-line: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 3px;
-        font-weight: 500;
-        transition: color var(--md-sys-motion-duration-short3)
-            var(--md-sys-motion-easing-standard);
-    }
-
-    .prose :where(a):not(:where([class~='not-prose'] *)):hover {
-        color: rgb(var(--md-sys-color-primary) / 0.75);
-    }
-
-    .prose :where(blockquote):not(:where([class~='not-prose'] *)) {
-        border-left: 4px solid rgb(var(--md-sys-color-primary));
-        background-color: rgb(var(--md-sys-color-surface-container-low));
-        border-radius: 0 var(--md-sys-shape-corner-medium)
-            var(--md-sys-shape-corner-medium) 0;
-        padding: 1rem 1.25rem;
-        font-style: normal;
-        font-weight: 400;
-        color: rgb(var(--md-sys-color-on-surface));
-        quotes: none;
-    }
-
-    .prose :where(blockquote p):not(:where([class~='not-prose'] *))::before,
-    .prose :where(blockquote p):not(:where([class~='not-prose'] *))::after {
-        content: none;
-    }
-
-    .prose :where(code):not(:where([class~='not-prose'] *)):not(pre code) {
-        background-color: rgb(var(--md-sys-color-surface-container-high));
-        color: rgb(var(--md-sys-color-on-surface));
-        border-radius: var(--md-sys-shape-corner-extra-small);
-        padding: 0.15em 0.35em;
-        font-weight: 500;
-        font-size: 0.9em;
-    }
-
-    .prose
-        :where(code):not(:where([class~='not-prose'] *)):not(pre code)::before,
-    .prose
-        :where(code):not(:where([class~='not-prose'] *)):not(pre code)::after {
-        content: none;
-    }
-
-    .prose :where(pre):not(:where([class~='not-prose'] *)) {
-        background-color: transparent;
-        color: inherit;
-        padding: 0;
-        border-radius: 0;
-    }
-
-    .prose :where(img, video):not(:where([class~='not-prose'] *)) {
-        border-radius: var(--md-sys-shape-corner-large);
-        margin-inline: auto;
-    }
-
-    .prose :where(hr):not(:where([class~='not-prose'] *)) {
-        border-color: rgb(var(--md-sys-color-outline-variant));
-        margin-block: 3rem;
-    }
-
-    .prose :where(thead):not(:where([class~='not-prose'] *)) {
-        border-bottom-color: rgb(var(--md-sys-color-outline));
-    }
-
-    .prose :where(th):not(:where([class~='not-prose'] *)) {
-        background-color: rgb(var(--md-sys-color-surface-container));
-        color: rgb(var(--md-sys-color-on-surface));
-        font-weight: 500;
-        padding: 0.75rem 1rem;
-    }
-
-    .prose :where(td):not(:where([class~='not-prose'] *)) {
-        padding: 0.75rem 1rem;
-    }
-
-    .prose :where(table):not(:where([class~='not-prose'] *)) {
-        overflow-x: auto;
-        display: block;
-        border-radius: var(--md-sys-shape-corner-medium);
-        border: 1px solid rgb(var(--md-sys-color-outline-variant));
-    }
 
     /* ------------------------------------------------------------------
        Code blocks
@@ -512,4 +349,174 @@
             min-width: 44px;
         }
     }
+}
+
+/* ------------------------------------------------------------------
+   Article typography — UNLAYERED (must stay outside @layer components)
+   @tailwindcss/typography emits its .prose defaults into the `utilities`
+   cascade layer, which beats `components` regardless of specificity.
+   Keeping these overrides unlayered ensures they win in both themes.
+   ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------
+   Article typography
+   ------------------------------------------------------------------ */
+.prose {
+    --tw-prose-body: rgb(var(--md-sys-color-on-surface) / 0.78);
+    --tw-prose-headings: rgb(var(--md-sys-color-on-surface) / 0.88);
+    --tw-prose-lead: rgb(var(--md-sys-color-on-surface-variant));
+    --tw-prose-links: rgb(var(--md-sys-color-primary));
+    --tw-prose-bold: rgb(var(--md-sys-color-on-surface));
+    --tw-prose-counters: rgb(var(--md-sys-color-primary));
+    --tw-prose-bullets: rgb(var(--md-sys-color-primary));
+    --tw-prose-hr: rgb(var(--md-sys-color-outline-variant));
+    --tw-prose-quotes: rgb(var(--md-sys-color-on-surface));
+    --tw-prose-quote-borders: rgb(var(--md-sys-color-primary));
+    --tw-prose-captions: rgb(var(--md-sys-color-on-surface-variant));
+    --tw-prose-code: rgb(var(--md-sys-color-on-surface));
+    --tw-prose-pre-code: rgb(var(--md-sys-color-inverse-on-surface));
+    --tw-prose-pre-bg: rgb(var(--md-sys-color-inverse-surface));
+    --tw-prose-th-borders: rgb(var(--md-sys-color-outline-variant));
+    --tw-prose-td-borders: rgb(var(--md-sys-color-outline-variant));
+    --tw-prose-kbd: rgb(var(--md-sys-color-on-surface));
+    --tw-prose-kbd-shadows: none;
+    max-width: 68ch;
+    color: rgb(var(--md-sys-color-on-surface-variant)) !important;
+    font-size: var(--md-sys-typescale-body-large-size);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+    letter-spacing: var(--md-sys-typescale-body-large-tracking);
+}
+
+.prose :where(p, li, h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'] *)) {
+    color: rgb(var(--md-sys-color-on-surface-variant)) !important;
+}
+
+@media (max-width: 320px) {
+    .prose {
+        max-width: 100%;
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+}
+
+.dark .prose,
+.dark .prose :where(p, li, h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'] *)) {
+    color: rgb(var(--md-sys-color-on-surface-variant)) !important;
+}
+
+.prose :where(h2):not(:where([class~='not-prose'] *)) {
+    font-family: var(--md-ref-typeface-brand);
+    font-size: var(--md-sys-typescale-headline-medium-size);
+    line-height: var(--md-sys-typescale-headline-medium-line-height);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: rgb(var(--md-sys-color-on-surface-variant)) !important;
+    margin-top: 2.5em;
+    margin-bottom: 0.75em;
+    scroll-margin-top: 6rem;
+}
+
+.prose :where(h3):not(:where([class~='not-prose'] *)) {
+    font-family: var(--md-ref-typeface-brand);
+    font-size: var(--md-sys-typescale-title-large-size);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+    font-weight: 500;
+    color: rgb(var(--md-sys-color-on-surface-variant)) !important;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+    scroll-margin-top: 6rem;
+}
+
+.prose :where(h4):not(:where([class~='not-prose'] *)) {
+    font-size: var(--md-sys-typescale-title-medium-size);
+    line-height: var(--md-sys-typescale-title-medium-line-height);
+    font-weight: 500;
+    margin-top: 1.75em;
+    margin-bottom: 0.5em;
+    scroll-margin-top: 6rem;
+}
+
+.prose :where(a):not(:where([class~='not-prose'] *)) {
+    color: rgb(var(--md-sys-color-primary));
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    font-weight: 500;
+    transition: color var(--md-sys-motion-duration-short3)
+        var(--md-sys-motion-easing-standard);
+}
+
+.prose :where(a):not(:where([class~='not-prose'] *)):hover {
+    color: rgb(var(--md-sys-color-primary) / 0.75);
+}
+
+.prose :where(blockquote):not(:where([class~='not-prose'] *)) {
+    border-left: 4px solid rgb(var(--md-sys-color-primary));
+    background-color: rgb(var(--md-sys-color-surface-container-low));
+    border-radius: 0 var(--md-sys-shape-corner-medium)
+        var(--md-sys-shape-corner-medium) 0;
+    padding: 1rem 1.25rem;
+    font-style: normal;
+    font-weight: 400;
+    color: rgb(var(--md-sys-color-on-surface));
+    quotes: none;
+}
+
+.prose :where(blockquote p):not(:where([class~='not-prose'] *))::before,
+.prose :where(blockquote p):not(:where([class~='not-prose'] *))::after {
+    content: none;
+}
+
+.prose :where(code):not(:where([class~='not-prose'] *)):not(pre code) {
+    background-color: rgb(var(--md-sys-color-surface-container-high));
+    color: rgb(var(--md-sys-color-on-surface));
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    padding: 0.15em 0.35em;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+.prose
+    :where(code):not(:where([class~='not-prose'] *)):not(pre code)::before,
+.prose
+    :where(code):not(:where([class~='not-prose'] *)):not(pre code)::after {
+    content: none;
+}
+
+.prose :where(pre):not(:where([class~='not-prose'] *)) {
+    background-color: transparent;
+    color: inherit;
+    padding: 0;
+    border-radius: 0;
+}
+
+.prose :where(img, video):not(:where([class~='not-prose'] *)) {
+    border-radius: var(--md-sys-shape-corner-large);
+    margin-inline: auto;
+}
+
+.prose :where(hr):not(:where([class~='not-prose'] *)) {
+    border-color: rgb(var(--md-sys-color-outline-variant));
+    margin-block: 3rem;
+}
+
+.prose :where(thead):not(:where([class~='not-prose'] *)) {
+    border-bottom-color: rgb(var(--md-sys-color-outline));
+}
+
+.prose :where(th):not(:where([class~='not-prose'] *)) {
+    background-color: rgb(var(--md-sys-color-surface-container));
+    color: rgb(var(--md-sys-color-on-surface));
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+}
+
+.prose :where(td):not(:where([class~='not-prose'] *)) {
+    padding: 0.75rem 1rem;
+}
+
+.prose :where(table):not(:where([class~='not-prose'] *)) {
+    overflow-x: auto;
+    display: block;
+    border-radius: var(--md-sys-shape-corner-medium);
+    border: 1px solid rgb(var(--md-sys-color-outline-variant));
 }
