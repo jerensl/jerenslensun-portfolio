@@ -1,0 +1,19 @@
+apps/web-app/src/styles/globals.css
+  s_48f550bc309acf::t_22cc7fc01ba3e2 353-522
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3c9842d21b9183cb31638b6ece8ec1c194342adb",
+  "prompts": {},
+  "sessions": {
+    "s_48f550bc309acf": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_ddfb4a5baffe2I2wc966pwOyYf",
+        "model": "beam-free"
+      },
+      "human_author": null
+    }
+  }
+}
