@@ -1,0 +1,20 @@
+apps/web-app/e2e/prose-colors.spec.ts
+  s_d581d7076aef9e::t_87414ab03a2e1a 87-90,92-93
+  s_d581d7076aef9e::t_a203900d865c0d 91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c948a8d8225a5d475d13b7120651be587f01eeee",
+  "prompts": {},
+  "sessions": {
+    "s_d581d7076aef9e": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dce63f81affe0sUePawwwgdGHp",
+        "model": "beam-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
