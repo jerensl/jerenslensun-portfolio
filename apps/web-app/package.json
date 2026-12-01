@@ -96,7 +96,7 @@
     "@types/jest": "^30.0.0",
     "@types/lodash": "^4.17.27",
     "@types/mdx": "^2.0.14",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/parameterize": "^1.0.3",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
