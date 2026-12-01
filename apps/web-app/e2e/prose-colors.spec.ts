@@ -84,6 +84,11 @@ test('article prose colors and width use M3 tokens in dark mode', async ({
     const maxWidth = await prose.evaluate(
         (node) => window.getComputedStyle(node).maxWidth
     )
-    expect(maxWidth).toMatch(/^\d+(?:\.\d+)?px$/)
-    expect(parseFloat(maxWidth)).toBeGreaterThan(0)
+    const viewportWidth = page.viewportSize()?.width ?? (await page.evaluate(() => window.innerWidth))
+    if (viewportWidth <= 320) {
+        expect(maxWidth).toBe('100%')
+    } else {
+        expect(maxWidth).toMatch(/^\d+(?:\.\d+)?px$/)
+        expect(parseFloat(maxWidth)).toBeGreaterThan(0)
+    }
 })
