@@ -29,22 +29,46 @@ test('article prose colors and width use M3 tokens in dark mode', async ({
         }
 
         const fixture = document.createElement('div')
-        fixture.innerHTML = `
-            <p>
-                <strong data-prose-element="strong">bold text</strong>
-                <a href="https://example.com" data-prose-element="link">link text</a>
-                <code data-prose-element="code">inline code</code>
-            </p>
-            <blockquote data-prose-element="blockquote">quoted text</blockquote>
-            <table>
-                <thead>
-                    <tr><th data-prose-element="th">column</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>cell</td></tr>
-                </tbody>
-            </table>
-        `
+
+        const paragraph = document.createElement('p')
+        const strong = document.createElement('strong')
+        strong.setAttribute('data-prose-element', 'strong')
+        strong.textContent = 'bold text'
+        paragraph.appendChild(strong)
+        const link = document.createElement('a')
+        link.setAttribute('href', 'https://example.com')
+        link.setAttribute('data-prose-element', 'link')
+        link.textContent = 'link text'
+        paragraph.appendChild(link)
+        const code = document.createElement('code')
+        code.setAttribute('data-prose-element', 'code')
+        code.textContent = 'inline code'
+        paragraph.appendChild(code)
+        fixture.appendChild(paragraph)
+
+        const blockquote = document.createElement('blockquote')
+        blockquote.setAttribute('data-prose-element', 'blockquote')
+        blockquote.textContent = 'quoted text'
+        fixture.appendChild(blockquote)
+
+        const table = document.createElement('table')
+        const thead = document.createElement('thead')
+        const headRow = document.createElement('tr')
+        const th = document.createElement('th')
+        th.setAttribute('data-prose-element', 'th')
+        th.textContent = 'column'
+        headRow.appendChild(th)
+        thead.appendChild(headRow)
+        table.appendChild(thead)
+        const tbody = document.createElement('tbody')
+        const bodyRow = document.createElement('tr')
+        const td = document.createElement('td')
+        td.textContent = 'cell'
+        bodyRow.appendChild(td)
+        tbody.appendChild(bodyRow)
+        table.appendChild(tbody)
+        fixture.appendChild(table)
+
         mdx.appendChild(fixture)
     })
 
