@@ -1,0 +1,19 @@
+apps/web-app/e2e/prose-colors.spec.ts
+  s_27ac4685aa66fb::t_ae85cb6b45a51c 1-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "85557f43158c83afa60bd4112b4f0d4f3fbea43f",
+  "prompts": {},
+  "sessions": {
+    "s_27ac4685aa66fb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcf3d93bcffeirrroapUSQK0hv",
+        "model": "big-pickle"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
