@@ -3,11 +3,11 @@
   "agents": {
     "architect": {
       "model": "opencode/deepseek-v4.1-flash-free",
-      "fallback_models": ["opencode/big-pickle", "opencode/glm-5.3-flash"]
+      "fallback_models": ["opencode/big-pickle", "opencode/glm-5.3-flash", "opencode/beam-free"]
     },
     "coder": {
       "model": "opencode/glm-5.3-flash",
-      "fallback_models": ["opencode/big-pickle", "opencode/mimo-v2.6-flash-free"]
+      "fallback_models": ["opencode/big-pickle", "opencode/mimo-v2.6-flash-free", "opencode/beam-free"]
     },
     "reviewer": {
       "model": "opencode/big-pickle",
@@ -20,7 +20,10 @@
     "test_engineer": {
       "model": "opencode/mimo-v2.6-flash-free",
       "fallback_models": ["opencode/glm-5.3-flash"]
-    }
+    },
+    "critic_sounding_board": {
+      "model": "opencode/beam-free"
+    },
   },
   "auto_select_architect": true,
   "max_iterations": 3,
