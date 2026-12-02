@@ -1,0 +1,21 @@
+packages/content-data/contents/blog/en-open-source-mentorship-2027-timeline.mdx
+  s_beec8d09342cdd::t_392510856a9794 43,47,52-57,61-63,65,69-71,73-97
+packages/content-data/contents/blog/id-open-source-mentorship-2027-timeline.mdx
+  s_beec8d09342cdd::t_b8184fa9695e76 43,47,52-57,61-63,65,69-71,73-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "d0c475e2699b9540b37df43d3a6c1ff37e80b72d",
+  "prompts": {},
+  "sessions": {
+    "s_beec8d09342cdd": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcf642415ffeOpX4Up4k4290IU",
+        "model": "openrouter/free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
