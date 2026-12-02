@@ -41,60 +41,60 @@ This guide covers three programs with different shapes: Google Summer of Code (G
     <tr>
       <th>Program</th>
       <th>Term</th>
+      <th>Application date</th>
       <th>Duration</th>
       <th>Difficulty</th>
       <th>Eligibility</th>
-      <th>Application date</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Outreachy</td>
-      <td>Dec 2026 cohort</td>
-      <td>3 months</td>
-      <td>Medium–High</td>
-      <td>People facing underrepresentation, systemic bias, or discrimination in tech, aged 18 or older. Past GSoC interns and past Outreachy interns are ineligible.</td>
-      <td>Officially announced: Dec 7, 2026–Mar 8, 2027</td>
-    </tr>
-    <tr>
-      <td>LFX Mentorship</td>
+      <td>LFX Mentorship 1</td>
       <td>Spring term</td>
+      <td>3 Feb 2027</td>
       <td>3 months (12 weeks)</td>
-      <td>Medium</td>
+      <td>Medium–High</td>
       <td>Not every program is funded. Where a stipend is offered, it varies by program and country of residence.</td>
-      <td>~Feb 2027</td>
     </tr>
     <tr>
       <td>Outreachy</td>
-      <td>May–Aug 2027 cohort</td>
+      <td>Mid-year Internships / Intended for students in the Northern Hemisphere (including students in India)</td>
+      <td>~Early Feb 2027</td>
       <td>3 months</td>
       <td>Medium–High</td>
       <td>People facing underrepresentation, systemic bias, or discrimination in tech, aged 18 or older. Past GSoC interns and past Outreachy interns are ineligible.</td>
-      <td>~Feb 2027 for the May–Aug 2027 cohort</td>
     </tr>
     <tr>
       <td>GSoC</td>
       <td>Contributor applications</td>
-      <td>2–5 months; most 3 months</td>
-      <td>High</td>
-      <td>Varies by project size (small, medium, or large) and country of residence, using a purchasing power parity calculation.</td>
       <td>~mid-Mar–early Apr 2027</td>
+      <td>2–5 months; most 3 months</td>
+      <td>Easy-High</td>
+      <td>Varies by project size (small, medium, or large) and country of residence, using a purchasing power parity calculation.</td>
     </tr>
     <tr>
-      <td>LFX Mentorship</td>
+      <td>LFX Mentorship 2</td>
       <td>Summer term</td>
-      <td>3 months (12 weeks)</td>
-      <td>Medium</td>
-      <td>Not every program is funded. Where a stipend is offered, it varies by program and country of residence.</td>
       <td>~May 2027</td>
+      <td>3 months (12 weeks)</td>
+      <td>Medium–High</td>
+      <td>Not every program is funded. Where a stipend is offered, it varies by program and country of residence.</td>
     </tr>
     <tr>
-      <td>LFX Mentorship</td>
+      <td>LFX Mentorship 3</td>
       <td>Fall term</td>
-      <td>3 months (12 weeks)</td>
-      <td>Medium</td>
-      <td>Not every program is funded. Where a stipend is offered, it varies by program and country of residence.</td>
       <td>~Aug 2027</td>
+      <td>3 months (12 weeks)</td>
+      <td>Medium–High</td>
+      <td>Not every program is funded. Where a stipend is offered, it varies by program and country of residence.</td>
+    </tr>
+    <tr>
+      <td>Outreachy</td>
+      <td>End of year Internships / Intended for students in the Southern Hemisphere</td>
+      <td>~Late Aug 2027</td>
+      <td>3 months</td>
+      <td>Medium–High</td>
+      <td>People facing underrepresentation, systemic bias, or discrimination in tech, aged 18 or older. Past GSoC interns and past Outreachy interns are ineligible.</td>
     </tr>
   </tbody>
 </table>
@@ -111,22 +111,22 @@ This guide covers three programs with different shapes: Google Summer of Code (G
 
 These general habits apply to all three programs:
 
-- **Contribute early.** A small merged pull request says more than a long intention. Start engaging with the community well before the application window opens.
+- **Join the official communication channel.** Show up in the organization's chat or mailing list early so maintainers recognize your name before the application window opens.
+- **Research past projects.** Look at the projects an organization supported in previous cycles before you apply. Knowing what has already been built helps you propose something realistic.
 - **Read the contributing guide.** It tells you how the project reviews work, which tests to run, and what maintainers expect from a first contribution.
+- **Contribute early.** A small merged pull request says more than a long intention. Start engaging with the community well before the application window opens.
 - **Communicate with mentors.** Ask questions in the project's public channels, discuss your idea before writing the full proposal, and keep your notes so you can reference them later.
 - **Write a clear proposal.** State the problem, your plan, a realistic timeline, and how you will know the work is done. Keep it specific enough that a mentor can picture the outcome.
 - **Track your own dates.** Put the official announcement pages on your calendar and revisit them, especially while 2027 dates are still provisional.
 
 And here is what actually helped me personally, since I have been through two of these programs:
 
+- **Find out the project idea from the maintainer early.** Ask which project proposals are already being discussed so you can shape your application around a real need.
 - **Choose a project you already have context on.** I applied to LFX Mentorship with Meshery after spending time on its end-to-end testing setup, and my Outreachy application went to Servo because I wanted to work on how the web works instead of another framework. That prior context made the proposal concrete and the first weeks of the term much faster.
 - **Contribute before you apply, not after.** I had been contributing to open source for about a year — CI/CD with GitHub Actions, Playwright end-to-end tests, small web projects — before I applied to Outreachy. A few merged pull requests showed maintainers how I work, and they gave me something specific to discuss in the application.
 - **Ask early and in public.** During my LFX mentorship, the Cypress to Playwright migration only moved quickly because I asked in the project's public channels before writing large changes. In Outreachy, a mentor's gentle nudge saved me a refactor I did not need to do alone.
 - **Expect to throw work away.** In my first week at Servo I clung to my usual approach, then had to go back, refactor, and delete a chunk of unnecessary code. Everyone struggles in the first weeks; being open to change matters more than being right.
 - **Treat review comments as free lessons.** A single review comment taught me to use "emit" instead of "put" in a CLI help message, because it matched what the command actually does. Read review threads on other people's pull requests during the application period — they are the cheapest way to learn a project's conventions.
-- **Research past projects.** Look at the projects an organization supported in previous cycles before you apply. Knowing what has already been built helps you propose something realistic.
-- **Join the official communication channel.** Show up in the organization's chat or mailing list early so maintainers recognize your name before the application window opens.
-- **Find out the project idea from the maintainer early.** Ask which project proposals are already being discussed so you can shape your application around a real need.
 - **Contribute to a related project proposal.** Some organizations tag project ideas or good first issues in their issue tracker. Look for that tag and contribute there first.
 
 ### Closing

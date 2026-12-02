@@ -3,27 +3,49 @@
   "agents": {
     "architect": {
       "model": "opencode/deepseek-v4.1-flash-free",
-      "fallback_models": ["opencode/big-pickle", "opencode/glm-5.3-flash", "opencode/beam-free"]
+      "fallback_models": [
+        "opencode/big-pickle",
+        "opencode/glm-5.3-flash",
+        "opencode/beam-free",
+        "openrouter/openrouter/free"
+      ]
     },
     "coder": {
       "model": "opencode/glm-5.3-flash",
-      "fallback_models": ["opencode/big-pickle", "opencode/mimo-v2.6-flash-free", "opencode/beam-free"]
+      "fallback_models": [
+        "opencode/big-pickle",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/beam-free",
+        "openrouter/openrouter/free"
+      ]
     },
     "reviewer": {
       "model": "opencode/big-pickle",
-      "fallback_models": ["opencode/glm-5.3-flash"]
+      "fallback_models": [
+        "opencode/glm-5.3-flash",
+        "openrouter/openrouter/free"
+      ]
     },
     "explorer": {
       "model": "opencode/mimo-v2.6-flash-free",
-      "fallback_models": ["opencode/glm-5.3-flash"]
+      "fallback_models": [
+        "opencode/glm-5.3-flash",
+        "openrouter/openrouter/free"
+      ]
     },
     "test_engineer": {
       "model": "opencode/mimo-v2.6-flash-free",
-      "fallback_models": ["opencode/glm-5.3-flash"]
+      "fallback_models": [
+        "opencode/glm-5.3-flash",
+        "openrouter/openrouter/free"
+      ]
     },
     "critic_sounding_board": {
-      "model": "opencode/beam-free"
-    },
+      "model": "opencode/beam-free",
+      "fallback_models": [
+        "openrouter/openrouter/free"
+      ]
+    }
   },
   "auto_select_architect": true,
   "max_iterations": 3,
