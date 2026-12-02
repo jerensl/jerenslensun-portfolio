@@ -1,0 +1,21 @@
+packages/content-data/contents/blog/id-open-source-mentorship-2027-timeline.mdx
+  s_dd93bf72a58e29::t_a187f8ecb21c4d 1-104
+packages/content-data/contents/blog/en-open-source-mentorship-2027-timeline.mdx
+  s_dd93bf72a58e29::t_08291b6b0b0940 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f977ff07ca1552a58adb5775dbb15e212fee9264",
+  "prompts": {},
+  "sessions": {
+    "s_dd93bf72a58e29": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcad17ea9ffe14iKXDzrD6beZR",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
