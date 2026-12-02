@@ -1,0 +1,21 @@
+apps/web-app/next-env.d.ts
+  s_beec8d09342cdd::t_0ea2d006bc5bd4 3-4
+.opencode/opencode-swarm.json
+  s_beec8d09342cdd::t_0ea2d006bc5bd4 6-11,15-20,24-27,31-34,38-41,44-48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fc94073b5025b929178c0d2eb5219e797e8f9c9a",
+  "prompts": {},
+  "sessions": {
+    "s_beec8d09342cdd": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dcf642415ffeOpX4Up4k4290IU",
+        "model": "openrouter/free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
