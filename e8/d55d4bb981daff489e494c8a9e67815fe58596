@@ -1,0 +1,14 @@
+.opencode/opencode-swarm.json
+  h_9f812b1c475224 7,13,16-17,24-25,32-33,40-41,46,48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e8d55d4bb981daff489e494c8a9e67815fe58596",
+  "prompts": {},
+  "humans": {
+    "h_9f812b1c475224": {
+      "author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
