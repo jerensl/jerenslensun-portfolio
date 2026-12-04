@@ -199,7 +199,7 @@ export default function Blog({
                     <Component components={components} />
                     <Comment />
                 </article>
-                <aside className="w-full shrink-0 lg:w-[280px]">
+                <aside className="w-full shrink-0 lg:w-[240px]">
                     <div className="lg:sticky lg:top-28">
                         <TableOfContent toc={toc} />
                     </div>
