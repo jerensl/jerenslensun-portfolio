@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.3.0](https://github.com/jerensl/jerenslensun-portfolio/compare/www.jerenslensun.com-v1.2.0...www.jerenslensun.com-v1.3.0) (2026-12-04)
+
+
+### Features
+
+* merge tips, months duration, add difficulty to mentorship 2027 timeline ([1fcfff5](https://github.com/jerensl/jerenslensun-portfolio/commit/1fcfff5c952a487794b30107b50cb3acc04909a8))
+
+
+### Bug Fixes
+
+* article prose cascade — unlayered typography block (task 3.4) ([306d6da](https://github.com/jerensl/jerenslensun-portfolio/commit/306d6da0d903f029baf9addba4f66601f2fdc2c6))
+* article prose cascade — unlayered typography block (task 3.4) ([3c9842d](https://github.com/jerensl/jerenslensun-portfolio/commit/3c9842d21b9183cb31638b6ece8ec1c194342adb))
+* make maxWidth assertion viewport-aware in prose-colors spec ([c948a8d](https://github.com/jerensl/jerenslensun-portfolio/commit/c948a8d8225a5d475d13b7120651be587f01eeee))
+* replace innerHTML with DOM APIs in prose-colors spec ([4c39aca](https://github.com/jerensl/jerenslensun-portfolio/commit/4c39acaac7bb083f5b6ef476177fd08e52c0b81a))
+* **toc:** reduce blog sidebar width for readability ([553be5b](https://github.com/jerensl/jerenslensun-portfolio/commit/553be5bcd337526b284b9b32a926252e585821ee))
+* **toc:** tighten spacing and stabilize active heading indent ([3305ccc](https://github.com/jerensl/jerenslensun-portfolio/commit/3305ccc57e08472818e7b37ff6f47025059bc472))
+
 ## [1.2.0](https://github.com/jerensl/jerenslensun-portfolio/compare/www.jerenslensun.com-v1.1.0...www.jerenslensun.com-v1.2.0) (2026-11-26)
 
 
