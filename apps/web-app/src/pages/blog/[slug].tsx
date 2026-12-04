@@ -190,7 +190,7 @@ export default function Blog({
                     className="mt-10 h-auto w-full max-w-3xl rounded-xl object-cover"
                 />
             </header>
-            <main className="mx-auto flex w-full max-w-content flex-col-reverse gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:gap-12 lg:px-8">
+            <main className="mx-auto flex w-full max-w-content flex-col-reverse gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:gap-8 lg:px-8">
                 <article
                     id="mdx"
                     lang={getLanguageLocale(language)}

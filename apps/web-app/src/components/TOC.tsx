@@ -11,8 +11,8 @@ interface TableOfContentProps {
 export default function TableOfContent({ toc }: TableOfContentProps) {
     const { active } = useOnScrollToc({ headers: toc })
     const headingVariants = {
-        H2: 'pl-0',
-        H3: 'pl-4',
+        H2: 'pl-1',
+        H3: 'pl-3',
     }
 
     if (toc.length === 0) return null
@@ -25,7 +25,7 @@ export default function TableOfContent({ toc }: TableOfContentProps) {
             <h2 className="text-title-small text-on-surface">
                 Table of Contents
             </h2>
-            <ul className="mt-3 flex flex-col gap-0.5">
+            <ul className="mt-3 flex flex-col">
                 {toc.map(({ id, text, level }) => {
                     const isActive = active === id
 
@@ -35,10 +35,10 @@ export default function TableOfContent({ toc }: TableOfContentProps) {
                                 href={`#${id}`}
                                 aria-current={isActive ? 'location' : undefined}
                                 className={clsx(
-                                    'block rounded-sm py-1.5 pr-2 text-body-medium no-underline transition-colors duration-200 ease-standard',
+                                    'block rounded-sm py-1 pr-2 text-body-medium no-underline transition-colors duration-200 ease-standard',
                                     headingVariants[level] ?? 'pl-0',
                                     isActive
-                                        ? 'bg-secondary-container pl-3 font-medium text-on-secondary-container'
+                                        ? 'bg-secondary-container font-medium text-on-secondary-container'
                                         : 'text-on-surface-variant hover:text-on-surface'
                                 )}
                             >
