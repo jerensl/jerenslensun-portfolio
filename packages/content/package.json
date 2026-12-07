@@ -11,7 +11,11 @@
         ".": "./dist/index.js",
         "./schema": "./dist/schema.js",
         "./series": "./dist/series-core.js",
-        "./links": "./dist/links.js"
+        "./links": "./dist/links.js",
+        "./tags": {
+            "types": "./dist/tags-core.d.ts",
+            "default": "./dist/tags-core.js"
+        }
     },
     "files": [
         "dist"
@@ -19,7 +23,7 @@
     "scripts": {
         "build": "tsc -p tsconfig.json",
         "dev": "tsc -p tsconfig.json --watch",
-        "test": "node --test dist/*.test.js"
+        "test": "node --test"
     },
     "dependencies": {
         "gray-matter": "^4.0.3",
