@@ -18,6 +18,16 @@ export {
     resolveTranslation,
     stripLanguagePrefix,
 } from './links.js'
+export {
+    resolveSeries,
+    seriesLabel,
+    seriesMembers,
+} from './series-core.js'
+export type {
+    SeriesInfo,
+    SeriesPost,
+    SeriesRegistryEntry,
+} from './series-core.js'
 export type {
     AssetProvider,
     ContentType,
