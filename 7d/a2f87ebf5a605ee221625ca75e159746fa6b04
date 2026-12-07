@@ -1,0 +1,21 @@
+packages/content-data/contents/series.json
+  s_5d64e3538131a1::t_815a1bf5c439ca 1-46
+packages/content-data/index.mjs
+  s_5d64e3538131a1::t_a20f289332bf0b 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7da2f87ebf5a605ee221625ca75e159746fa6b04",
+  "prompts": {},
+  "sessions": {
+    "s_5d64e3538131a1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db0209ad6ffeiJ9dXlK7CqV9jv",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
