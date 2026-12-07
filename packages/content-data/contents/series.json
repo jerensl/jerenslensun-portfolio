@@ -1,0 +1,46 @@
+[
+  {
+    "id": "outreachy",
+    "name": {
+      "en": "Outreachy",
+      "id": "Outreachy"
+    },
+    "description": {
+      "en": "Open source internship posts from the Outreachy program.",
+      "id": "Tulisan magang open source dari program Outreachy."
+    }
+  },
+  {
+    "id": "lfx-mentorship",
+    "name": {
+      "en": "LFX Mentorship",
+      "id": "LFX Mentorship"
+    },
+    "description": {
+      "en": "Mentorship posts from the Linux Foundation LFX program.",
+      "id": "Tulisan mentorship dari program LFX Linux Foundation."
+    }
+  },
+  {
+    "id": "go",
+    "name": {
+      "en": "Go",
+      "id": "Go"
+    },
+    "description": {
+      "en": "Notes and experiments with the Go programming language.",
+      "id": "Catatan dan eksperimen dengan bahasa pemrograman Go."
+    }
+  },
+  {
+    "id": "algorithms",
+    "name": {
+      "en": "Algorithms",
+      "id": "Algoritma"
+    },
+    "description": {
+      "en": "Algorithm notes, practice, and problem solving.",
+      "id": "Catatan algoritma, latihan, dan pemecahan masalah."
+    }
+  }
+]
