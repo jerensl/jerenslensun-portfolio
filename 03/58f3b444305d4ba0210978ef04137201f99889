@@ -1,0 +1,32 @@
+packages/content/src/index.ts
+  s_c01a902d74f17c::t_924e6c7863f2d9 31-43
+packages/content/src/tags-core.test.ts
+  s_c01a902d74f17c::t_bfebf08bcf7aa4 1-54,56-148
+  s_c01a902d74f17c::t_1289c56d0965d0 55
+packages/content/package.json
+  s_c01a902d74f17c::t_7ae8d77fc5db4b 14-18,26
+packages/content/src/tags-core.ts
+  s_c01a902d74f17c::t_3e4b3b621f8467 1-197
+apps/web-app/package.json
+  s_c01a902d74f17c::t_04569dc0c0ff6e 11,13-16
+  s_c01a902d74f17c::t_881fa66642c7e5 21
+apps/web-app/src/libs/tags.ts
+  s_c01a902d74f17c::t_d0a681269356d4 1-8,17
+  s_c01a902d74f17c::t_ac1a059da144f4 9-16,18-23
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0358f3b444305d4ba0210978ef04137201f99889",
+  "prompts": {},
+  "sessions": {
+    "s_c01a902d74f17c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dae8fd7d1ffe72f5xC4j3whQ5Q",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
