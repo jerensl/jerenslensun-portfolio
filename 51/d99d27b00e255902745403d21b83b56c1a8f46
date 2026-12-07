@@ -1,0 +1,29 @@
+packages/content/package.json
+  s_13b3cad7af47f8::t_162dff3cc8016c 26
+pnpm-lock.yaml
+  s_763c8b98f3484f::t_3ddafa598c5417 40-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "51d99d27b00e255902745403d21b83b56c1a8f46",
+  "prompts": {},
+  "sessions": {
+    "s_13b3cad7af47f8": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dae8a35e5ffePNLyLhnS0PxR93",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    },
+    "s_763c8b98f3484f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db888b8c2ffeqGMNaI4BZ90gOH",
+        "model": "big-pickle"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
