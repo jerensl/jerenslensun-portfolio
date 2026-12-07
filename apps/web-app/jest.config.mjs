@@ -37,6 +37,11 @@ const customJestConfig = {
         '^.+\\.(t|j)sx?$': '@swc/jest',
     },
     moduleNameMapper: {
+        // Jest runs in CJS and cannot require the ESM `dist` build of this
+        // package (ERR_REQUIRE_ESM on Node < 24.9). Map to the pure TS source
+        // so the @swc/jest transform compiles it instead.
+        '^@jerensl/content/tags$':
+            '<rootDir>/../../packages/content/src/tags-core.ts',
         '\\.(css)$': 'identity-obj-proxy',
         '\\.(jpg|jpeg|png)$': 'identity-obj-proxy',
         '^uuid$': require.resolve('uuid', {
