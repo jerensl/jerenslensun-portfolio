@@ -16,7 +16,9 @@ import {
     counterpartSlug,
     detectLanguage,
     resolveTranslation,
+    type BlogLanguage,
 } from './links.js'
+import type { SeriesRegistryEntry } from './series-core.js'
 import type { ContentType, MediaMeta, PostFile } from './types.js'
 
 export interface CheckResult {
@@ -61,6 +63,23 @@ export async function runCheck(): Promise<CheckResult> {
 
     checkDuplicateRemotePaths(checked, result)
     await checkOrphanFolders(allPosts, result)
+
+    const seriesRegistry = await readSeriesRegistry(result)
+
+    if (seriesRegistry) {
+        const catalog = validateSeriesCatalog(seriesRegistry)
+
+        result.errors.push(...catalog.errors)
+        result.warnings.push(...catalog.warnings)
+
+        const membership = validateSeriesMembership(
+            blog.map(toSeriesIntegrityPost),
+            seriesRegistry
+        )
+
+        result.errors.push(...membership.errors)
+        result.warnings.push(...membership.warnings)
+    }
 
     return result
 }
@@ -313,6 +332,64 @@ async function checkOrphanFolders(
     }
 }
 
+async function readSeriesRegistry(
+    result: CheckResult
+): Promise<SeriesRegistryEntry[] | null> {
+    const file = path.join(getPaths().contents, 'series.json')
+    let raw: string
+
+    try {
+        raw = await fs.readFile(file, 'utf8')
+    } catch (error) {
+        result.errors.push(
+            `series.json: could not read ${file}: ${(error as Error).message}`
+        )
+
+        return null
+    }
+
+    let parsed: unknown
+
+    try {
+        parsed = JSON.parse(raw)
+    } catch (error) {
+        result.errors.push(
+            `series.json: invalid JSON in ${file}: ${(error as Error).message}`
+        )
+
+        return null
+    }
+
+    if (!Array.isArray(parsed)) {
+        result.errors.push(`series.json: ${file} must contain an array`)
+
+        return null
+    }
+
+    return parsed as SeriesRegistryEntry[]
+}
+
+function toSeriesIntegrityPost(post: PostFile): SeriesIntegrityPost {
+    const declared = post.data.language
+    const language: BlogLanguage =
+        declared === 'en' || declared === 'id'
+            ? declared
+            : detectLanguage(post.slug)
+
+    return {
+        slug: post.slug,
+        language,
+        series:
+            typeof post.data.series === 'string'
+                ? post.data.series
+                : undefined,
+        series_order:
+            typeof post.data.series_order === 'number'
+                ? post.data.series_order
+                : undefined,
+    }
+}
+
 export function extractImageReferences(markdown: string): string[] {
     const references = new Set<string>()
     const markdownImage = /!\[[^\]]*\]\(\s*([^)\s]+)(?:\s+["'][^"']*["'])?\s*\)/g
@@ -331,6 +408,199 @@ export function extractImageReferences(markdown: string): string[] {
     }
 
     return [...references]
+}
+
+export interface SeriesIntegrityPost {
+    slug: string
+    language: BlogLanguage
+    series?: string
+    series_order?: number
+}
+
+export function validateSeriesCatalog(
+    registry: readonly SeriesRegistryEntry[]
+): { errors: string[]; warnings: string[] } {
+    const errors: string[] = []
+    const warnings: string[] = []
+
+    for (const entry of registry) {
+        const english =
+            typeof entry.name?.en === 'string' ? entry.name.en.trim() : ''
+        const indonesian =
+            typeof entry.name?.id === 'string' ? entry.name.id.trim() : ''
+
+        if (!english) {
+            errors.push(
+                `series catalog: series "${entry.id}" is missing its English display name`
+            )
+        }
+
+        if (!indonesian) {
+            errors.push(
+                `series catalog: series "${entry.id}" is missing its Indonesian display name`
+            )
+        }
+    }
+
+    for (const language of ['en', 'id'] as const) {
+        const groups = new Map<string, { name: string; ids: string[] }>()
+
+        for (const entry of registry) {
+            const raw = entry.name?.[language]
+            const name = typeof raw === 'string' ? raw.trim() : ''
+
+            if (!name) {
+                continue
+            }
+
+            const key = name.toLowerCase()
+            const group = groups.get(key)
+
+            if (group) {
+                group.ids.push(entry.id)
+            } else {
+                groups.set(key, { name, ids: [entry.id] })
+            }
+        }
+
+        const collisions = [...groups.entries()]
+            .filter(([, group]) => group.ids.length > 1)
+            .sort(([left], [right]) => left.localeCompare(right))
+
+        for (const [, group] of collisions) {
+            const ids = [...group.ids].sort((left, right) =>
+                left.localeCompare(right)
+            )
+
+            for (let first = 0; first < ids.length; first += 1) {
+                for (
+                    let second = first + 1;
+                    second < ids.length;
+                    second += 1
+                ) {
+                    warnings.push(
+                        `series catalog: series "${ids[first]}" and "${ids[second]}" share the ${seriesLanguageName(language)} display name "${group.name}"`
+                    )
+                }
+            }
+        }
+    }
+
+    return { errors, warnings }
+}
+
+export function validateSeriesMembership(
+    posts: readonly SeriesIntegrityPost[],
+    registry: readonly SeriesRegistryEntry[]
+): { errors: string[]; warnings: string[] } {
+    const errors: string[] = []
+    const warnings: string[] = []
+    const defined = new Set(registry.map((entry) => entry.id))
+    const orders = new Map<
+        string,
+        {
+            series: string
+            order: number
+            language: BlogLanguage
+            slugs: string[]
+        }
+    >()
+
+    for (const post of posts) {
+        if (post.series_order !== undefined && post.series === undefined) {
+            errors.push(
+                `series membership: post "${post.slug}" declares series_order ${post.series_order} without a series`
+            )
+
+            continue
+        }
+
+        if (post.series === undefined) {
+            continue
+        }
+
+        if (!defined.has(post.series)) {
+            errors.push(
+                `series membership: post "${post.slug}" references undefined series "${post.series}"`
+            )
+
+            continue
+        }
+
+        if (post.series_order === undefined) {
+            continue
+        }
+
+        const key = `${post.series}\u0000${post.language}\u0000${post.series_order}`
+        const bucket = orders.get(key)
+
+        if (bucket) {
+            bucket.slugs.push(post.slug)
+        } else {
+            orders.set(key, {
+                series: post.series,
+                order: post.series_order,
+                language: post.language,
+                slugs: [post.slug],
+            })
+        }
+    }
+
+    for (const [, bucket] of [...orders.entries()].sort(([left], [right]) =>
+        left.localeCompare(right)
+    )) {
+        if (bucket.slugs.length < 2) {
+            continue
+        }
+
+        const slugs = [...bucket.slugs].sort((left, right) =>
+            left.localeCompare(right)
+        )
+
+        for (let first = 0; first < slugs.length; first += 1) {
+            for (let second = first + 1; second < slugs.length; second += 1) {
+                errors.push(
+                    `series membership: posts "${slugs[first]}" and "${slugs[second]}" both declare order ${bucket.order} in series "${bucket.series}" (${seriesLanguageName(bucket.language)})`
+                )
+            }
+        }
+    }
+
+    const counts = new Map<string, Record<BlogLanguage, number>>()
+
+    for (const entry of registry) {
+        counts.set(entry.id, { en: 0, id: 0 })
+    }
+
+    for (const post of posts) {
+        if (post.series === undefined) {
+            continue
+        }
+
+        const perLanguage = counts.get(post.series)
+
+        if (perLanguage) {
+            perLanguage[post.language] += 1
+        }
+    }
+
+    for (const [seriesId, perLanguage] of [...counts.entries()].sort(
+        ([left], [right]) => left.localeCompare(right)
+    )) {
+        for (const language of ['en', 'id'] as const) {
+            if (perLanguage[language] === 0) {
+                warnings.push(
+                    `series membership: series "${seriesId}" has no ${seriesLanguageName(language)} members`
+                )
+            }
+        }
+    }
+
+    return { errors, warnings }
+}
+
+function seriesLanguageName(language: BlogLanguage): string {
+    return language === 'en' ? 'English' : 'Indonesian'
 }
 
 function isExternal(reference: string): boolean {
