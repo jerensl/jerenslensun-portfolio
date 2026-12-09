@@ -442,8 +442,10 @@ export function validateSeriesCatalog(
         }
     }
 
+    errors.sort((left, right) => left.localeCompare(right))
+
     for (const language of ['en', 'id'] as const) {
-        const groups = new Map<string, { name: string; ids: string[] }>()
+        const groups = new Map<string, { names: string[]; ids: string[] }>()
 
         for (const entry of registry) {
             const raw = entry.name?.[language]
@@ -458,8 +460,9 @@ export function validateSeriesCatalog(
 
             if (group) {
                 group.ids.push(entry.id)
+                group.names.push(name)
             } else {
-                groups.set(key, { name, ids: [entry.id] })
+                groups.set(key, { names: [name], ids: [entry.id] })
             }
         }
 
@@ -471,6 +474,9 @@ export function validateSeriesCatalog(
             const ids = [...group.ids].sort((left, right) =>
                 left.localeCompare(right)
             )
+            const displayName = group.names.reduce((smallest, name) =>
+                name < smallest ? name : smallest
+            )
 
             for (let first = 0; first < ids.length; first += 1) {
                 for (
@@ -479,7 +485,7 @@ export function validateSeriesCatalog(
                     second += 1
                 ) {
                     warnings.push(
-                        `series catalog: series "${ids[first]}" and "${ids[second]}" share the ${seriesLanguageName(language)} display name "${group.name}"`
+                        `series catalog: series "${ids[first]}" and "${ids[second]}" share the ${seriesLanguageName(language)} display name "${displayName}"`
                     )
                 }
             }
@@ -495,6 +501,7 @@ export function validateSeriesMembership(
 ): { errors: string[]; warnings: string[] } {
     const errors: string[] = []
     const warnings: string[] = []
+    const standaloneErrors: string[] = []
     const defined = new Set(registry.map((entry) => entry.id))
     const orders = new Map<
         string,
@@ -508,7 +515,7 @@ export function validateSeriesMembership(
 
     for (const post of posts) {
         if (post.series_order !== undefined && post.series === undefined) {
-            errors.push(
+            standaloneErrors.push(
                 `series membership: post "${post.slug}" declares series_order ${post.series_order} without a series`
             )
 
@@ -520,7 +527,7 @@ export function validateSeriesMembership(
         }
 
         if (!defined.has(post.series)) {
-            errors.push(
+            standaloneErrors.push(
                 `series membership: post "${post.slug}" references undefined series "${post.series}"`
             )
 
@@ -545,6 +552,9 @@ export function validateSeriesMembership(
             })
         }
     }
+
+    standaloneErrors.sort((left, right) => left.localeCompare(right))
+    errors.push(...standaloneErrors)
 
     for (const [, bucket] of [...orders.entries()].sort(([left], [right]) =>
         left.localeCompare(right)

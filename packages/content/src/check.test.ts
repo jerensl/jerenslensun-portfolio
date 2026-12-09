@@ -172,6 +172,15 @@ test('validateSeriesMembership warns when a series has no members in one languag
     )
 })
 
+test('validateSeriesMembership warns once per language for a series with no members', () => {
+    const result = validateSeriesMembership([], [goSeries])
+
+    assert.equal(result.errors.length, 0)
+    assert.equal(result.warnings.length, 2)
+    assert.match(result.warnings[0], /series "go" has no English members/)
+    assert.match(result.warnings[1], /series "go" has no Indonesian members/)
+})
+
 test('validateSeriesMembership reports nothing for clean membership', () => {
     const posts: SeriesIntegrityPost[] = [
         { slug: 'en-one', language: 'en', series: 'go', series_order: 1 },
