@@ -191,11 +191,19 @@ function checkTranslation(
 ): void {
     const explicit =
         typeof data.translation === 'string' ? data.translation : undefined
-    const resolution = resolveTranslation(
-        post.slug,
-        explicit,
-        new Set(siblings.keys())
-    )
+    const available = new Set(siblings.keys())
+    const standalone = new Set<string>()
+
+    for (const sibling of siblings.values()) {
+        if (sibling.data.translation_standalone === true) {
+            standalone.add(sibling.slug)
+        }
+    }
+
+    const resolution = resolveTranslation(post.slug, explicit, {
+        available,
+        standalone,
+    })
 
     if (resolution.error) {
         result.errors.push(`${label}: ${resolution.error}`)
@@ -222,12 +230,11 @@ function checkTranslation(
             ? counterpart.data.translation
             : undefined
     const counterpartDerived = counterpartSlug(counterpart.slug) ?? undefined
-    const problem = checkReciprocity(
-        post.slug,
-        resolution.target,
-        counterpartExplicit,
-        counterpartDerived
-    )
+    const problem = checkReciprocity(post.slug, resolution.target, {
+        explicit: counterpartExplicit,
+        derived: counterpartDerived,
+        standalone: counterpart.data.translation_standalone === true,
+    })
 
     if (problem) {
         result.errors.push(`${label}: ${problem}`)

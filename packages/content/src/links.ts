@@ -27,40 +27,65 @@ export interface TranslationResolution {
     /** Explicit frontmatter value, when present. */
     explicit?: string
     derived?: string
+    /** True when the post declares `translation_standalone` or its convention counterpart does. */
+    standalone?: boolean
     error?: string
     warning?: string
+}
+
+export interface TranslationContext {
+    /** Slugs that may be linked to. */
+    available: ReadonlySet<string>
+    /** Slugs marked `translation_standalone`. */
+    standalone?: ReadonlySet<string>
+}
+
+export interface TranslationCounterpart {
+    explicit?: string
+    derived?: string
+    standalone?: boolean
 }
 
 export function resolveTranslation(
     slug: string,
     explicit: string | undefined,
-    existingSlugs: Set<string>
+    context: TranslationContext
 ): TranslationResolution {
     const derived = counterpartSlug(slug) ?? undefined
+    const declared = explicit?.trim()
 
-    if (explicit) {
-        if (!existingSlugs.has(explicit)) {
+    if (declared) {
+        if (!context.available.has(declared)) {
             return {
-                target: explicit,
-                explicit,
+                target: declared,
+                explicit: declared,
                 derived,
-                error: `translation "${explicit}" does not exist`,
+                error: `translation "${declared}" does not exist`,
             }
         }
 
-        if (detectLanguage(explicit) === detectLanguage(slug)) {
+        if (detectLanguage(declared) === detectLanguage(slug)) {
             return {
-                target: explicit,
-                explicit,
+                target: declared,
+                explicit: declared,
                 derived,
-                error: `translation "${explicit}" has the same language prefix`,
+                error: `translation "${declared}" has the same language prefix`,
             }
         }
 
-        return { target: explicit, explicit, derived }
+        return { target: declared, explicit: declared, derived }
     }
 
-    if (derived && existingSlugs.has(derived)) {
+    const counterpart = counterpartSlug(slug)
+
+    if (
+        context.standalone?.has(slug) ||
+        (counterpart !== null && context.standalone?.has(counterpart))
+    ) {
+        return { standalone: true }
+    }
+
+    if (derived && context.available.has(derived)) {
         return { target: derived, derived }
     }
 
@@ -70,14 +95,18 @@ export function resolveTranslation(
 /**
  * Returns a translation path when the pair is reciprocal. A one-way link is a
  * configuration error, because the language switch would disappear on one side.
+ * A deliberate link to a standalone post is never an error.
  */
 export function checkReciprocity(
     slug: string,
     target: string,
-    counterpartExplicit: string | undefined,
-    counterpartDerived: string | undefined
+    counterpart: TranslationCounterpart
 ): string | undefined {
-    const back = counterpartExplicit ?? counterpartDerived
+    if (counterpart.standalone) {
+        return undefined
+    }
+
+    const back = counterpart.explicit ?? counterpart.derived
 
     if (back !== slug) {
         return `"${target}" points back to "${back ?? 'nothing'}" instead of "${slug}"`
