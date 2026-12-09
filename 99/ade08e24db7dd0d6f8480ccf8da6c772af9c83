@@ -1,0 +1,23 @@
+packages/content/src/links.ts
+  s_1de1ab24697293::t_f3afde995a6199 30-31,36-48,52,55,57-58,60-61,63,67,69-70,72,76,79-88,98,103,105-109
+packages/content/src/check.ts
+  s_1de1ab24697293::t_55b5b8fb9153a5 194-206,233-237
+packages/content/src/links.test.ts
+  s_1de1ab24697293::t_7ab0f4f693697d 29-31,38-40,46-48,54-56,61-98,101,105-112,115-117,119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "99ade08e24db7dd0d6f8480ccf8da6c772af9c83",
+  "prompts": {},
+  "sessions": {
+    "s_1de1ab24697293": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da63dd389ffeWhY8XnlmiomCFb",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
