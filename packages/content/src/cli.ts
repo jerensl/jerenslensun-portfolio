@@ -4,6 +4,7 @@ import { parseArgs } from 'node:util'
 import { addAsset } from './commands/add.js'
 import { prune } from './commands/prune.js'
 import { renamePost } from './commands/rename.js'
+import { translatePost } from './commands/translate.js'
 import { runCheck } from './check.js'
 import { migrate } from './migrate.js'
 import { getPaths } from './paths.js'
@@ -39,6 +40,8 @@ async function main(argv: string[]): Promise<number> {
             return runMigrate(rest)
         case 'rename':
             return runRename(rest)
+        case 'translate':
+            return runTranslate(rest)
         case 'prune':
             return runPrune(rest)
         default:
@@ -206,6 +209,34 @@ async function runRename(argv: string[]): Promise<number> {
     return 0
 }
 
+async function runTranslate(argv: string[]): Promise<number> {
+    const { values, positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+        options: {
+            'dry-run': { type: 'boolean', default: false },
+        },
+    })
+
+    if (!positionals[0]) {
+        console.error('Usage: content translate <slug> [--dry-run]')
+
+        return 1
+    }
+
+    const dryRun = Boolean(values['dry-run'])
+    const result = await translatePost(positionals[0], { dryRun })
+    const paths = getPaths()
+
+    console.log(
+        `${green('scaffolded')} ${result.scaffold} ${dim('(draft, translation-pending)')}` +
+            (dryRun ? dim(' (dry run)') : '')
+    )
+    console.log(`  ${path.relative(paths.root, result.file)}`)
+
+    return 0
+}
+
 async function runPrune(argv: string[]): Promise<number> {
     const { values } = parseArgs({
         args: argv,
@@ -264,6 +295,11 @@ Usage:
 
   content rename <old-slug> <new-slug> [--type blog] [--dry-run]
       Rename a post, its asset folder, translation links and internal links.
+
+  content translate <slug> [--dry-run]
+      Scaffold the missing language counterpart as an unpublished,
+      translation-pending draft. Refuses when a counterpart already exists, the
+      source is standalone or translation-pending, or the target is unknown.
 
   content prune [--remote] [--yes] [--dry-run]
       Report local orphans; with --remote also report/delete unused CDN files.
