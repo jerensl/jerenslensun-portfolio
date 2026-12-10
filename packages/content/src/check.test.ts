@@ -260,6 +260,38 @@ test('validateTranslationPairs ignores tag alias, case and order differences', (
     assert.deepEqual(result, { warnings: [] })
 })
 
+test('validateTranslationPairs reports tag drift as a parity warning', () => {
+    const result = validateTranslationPairs(
+        [
+            translationPost({
+                slug: 'en-tags',
+                cover: 'cover.webp',
+                tags: ['algorithm'],
+                date: '2026-01-02T10:00:00Z',
+                series: 'go',
+                series_order: 1,
+                description: 'A post',
+            }),
+            translationPost({
+                slug: 'id-tags',
+                cover: 'cover.webp',
+                tags: ['algoritma'],
+                date: '2026-01-02T21:00:00Z',
+                series: 'go',
+                series_order: 1,
+                description: 'A post',
+            }),
+        ],
+        reciprocalLinks('en-tags', 'id-tags')
+    )
+
+    assert.equal(result.warnings.length, 1)
+    assert.match(
+        result.warnings[0],
+        /translation parity: tags differ \(\[algorithm\] vs \[algoritma\]\)/
+    )
+})
+
 test('validateTranslationPairs compares dates by calendar day', () => {
     const sameDay = validateTranslationPairs(
         [
