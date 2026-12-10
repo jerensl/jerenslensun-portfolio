@@ -1,0 +1,25 @@
+packages/content/src/commands/translate.ts
+  s_45aff331224297::t_ad00b538b9bd45 1-195
+packages/content/src/commands/translate.test.ts
+  s_45aff331224297::t_63089d8d4cafd0 1-175
+packages/content/src/cli.ts
+  s_45aff331224297::t_d89ce7e209cca7 7,43-44
+  s_45aff331224297::t_0efeed6a61289b 212-239
+  s_45aff331224297::t_f3a57cd4759c9a 299-303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "87838fa0bfb7544b81a410339f8522ec630ebc23",
+  "prompts": {},
+  "sessions": {
+    "s_45aff331224297": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da058c71bffeXb9EExRqVHYGTM",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
