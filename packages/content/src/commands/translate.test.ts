@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import {
+    mkdir,
+    mkdtemp,
+    readdir,
+    readFile,
+    rm,
+    writeFile,
+} from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, test } from 'node:test'
@@ -56,6 +63,34 @@ async function writePost(
     await writeFile(file, `---\n${frontmatter}\n---\n\n${body}`, 'utf8')
 
     return file
+}
+
+async function resetBlogDir(): Promise<void> {
+    await rm(blogDir(), { recursive: true, force: true })
+    await mkdir(blogDir(), { recursive: true })
+}
+
+async function snapshotBlog(): Promise<{
+    entries: string[]
+    files: Record<string, string>
+}> {
+    const entries = await readdir(blogDir())
+    const files: Record<string, string> = {}
+
+    for (const entry of entries) {
+        files[entry] = await readFile(path.join(blogDir(), entry), 'utf8')
+    }
+
+    return { entries: [...entries].sort(), files }
+}
+
+function postFrontmatter(title: string, extra: string[] = []): string {
+    return [
+        `title: '${title.replaceAll("'", "''")}'`,
+        "date: '2026-01-02'",
+        'isPublished: true',
+        ...extra,
+    ].join('\n')
 }
 
 test('scaffolds the counterpart with shared metadata and a reciprocal link', async () => {
@@ -172,4 +207,206 @@ test('omits absent optional keys and parses as valid frontmatter', async () => {
     assert.equal('description' in scaffold.data, false)
     assert.equal('tags' in scaffold.data, false)
     assert.equal(blogFrontmatterSchema.safeParse(scaffold.data).success, true)
+})
+
+test('refuses a translation_pending source', async () => {
+    await writePost(
+        'en-hello',
+        `${sourceFrontmatter}\ntranslation_pending: true`
+    )
+
+    await assert.rejects(
+        translatePost('en-hello'),
+        /is itself a translation-pending placeholder/
+    )
+})
+
+test('refuses a same-language explicit translation', async () => {
+    await writePost('en-hello', `${sourceFrontmatter}\ntranslation: en-other`)
+
+    await assert.rejects(
+        translatePost('en-hello'),
+        /declares translation "en-other" in the same language/
+    )
+
+    await resetBlogDir()
+    await writePost('id-hello', `${sourceFrontmatter}\ntranslation: id-other`)
+
+    await assert.rejects(
+        translatePost('id-hello'),
+        /declares translation "id-other" in the same language/
+    )
+})
+
+test('refuses a slug with no derivable counterpart', async () => {
+    await writePost('en-', sourceFrontmatter)
+
+    await assert.rejects(
+        translatePost('en-'),
+        /Cannot derive a counterpart slug for "en-"/
+    )
+})
+
+test('refusals cause no writes', async () => {
+    const cases: Array<{
+        name: string
+        slug: string
+        setup?: () => Promise<void>
+        pattern: RegExp
+        scaffold: string | null
+        scaffoldPreexists: boolean
+    }> = [
+        {
+            name: 'unknown slug',
+            slug: 'nope',
+            pattern: /No blog post named "nope"/,
+            scaffold: 'id-nope',
+            scaffoldPreexists: false,
+        },
+        {
+            name: 'standalone source',
+            slug: 'en-hello',
+            setup: async () => {
+                await writePost(
+                    'en-hello',
+                    `${sourceFrontmatter}\ntranslation_standalone: true`
+                )
+            },
+            pattern: /translation_standalone; remove that flag/,
+            scaffold: 'id-hello',
+            scaffoldPreexists: false,
+        },
+        {
+            name: 'pending source',
+            slug: 'en-hello',
+            setup: async () => {
+                await writePost(
+                    'en-hello',
+                    `${sourceFrontmatter}\ntranslation_pending: true`
+                )
+            },
+            pattern: /is itself a translation-pending placeholder/,
+            scaffold: 'id-hello',
+            scaffoldPreexists: false,
+        },
+        {
+            name: 'same-language explicit translation',
+            slug: 'en-hello',
+            setup: async () => {
+                await writePost(
+                    'en-hello',
+                    `${sourceFrontmatter}\ntranslation: en-other`
+                )
+            },
+            pattern: /declares translation "en-other" in the same language/,
+            scaffold: 'en-other',
+            scaffoldPreexists: false,
+        },
+        {
+            name: 'existing convention target',
+            slug: 'en-hello',
+            setup: async () => {
+                await writePost('en-hello', sourceFrontmatter)
+                await writePost(
+                    'id-hello',
+                    "title: 'Halo Dunia'\ndate: '2026-01-02'\nisPublished: false"
+                )
+            },
+            pattern: /"en-hello" already has a counterpart: "id-hello"/,
+            scaffold: 'id-hello',
+            scaffoldPreexists: true,
+        },
+        {
+            name: 'existing explicit target',
+            slug: 'en-hello',
+            setup: async () => {
+                await writePost(
+                    'en-hello',
+                    `${sourceFrontmatter}\ntranslation: id-existing`
+                )
+                await writePost(
+                    'id-existing',
+                    "title: 'Halo'\ndate: '2026-01-02'\nisPublished: true"
+                )
+            },
+            pattern: /"en-hello" already has a counterpart: "id-existing"/,
+            scaffold: 'id-existing',
+            scaffoldPreexists: true,
+        },
+        {
+            name: 'no derivable target',
+            slug: 'en-',
+            setup: async () => {
+                await writePost('en-', sourceFrontmatter)
+            },
+            pattern: /Cannot derive a counterpart slug for "en-"/,
+            scaffold: null,
+            scaffoldPreexists: false,
+        },
+    ]
+
+    for (const entry of cases) {
+        await resetBlogDir()
+        await entry.setup?.()
+
+        const before = await snapshotBlog()
+
+        await assert.rejects(translatePost(entry.slug), entry.pattern, entry.name)
+
+        const after = await snapshotBlog()
+
+        assert.deepEqual(
+            after.entries,
+            before.entries,
+            `${entry.name}: no files were added or removed`
+        )
+        assert.deepEqual(
+            after.files,
+            before.files,
+            `${entry.name}: no file contents changed`
+        )
+
+        if (entry.scaffold !== null) {
+            const scaffoldFile = path.join(blogDir(), `${entry.scaffold}.mdx`)
+            const exists = await pathExists(scaffoldFile)
+
+            assert.equal(
+                exists,
+                entry.scaffoldPreexists,
+                `${entry.name}: "${entry.scaffold}.mdx" ${entry.scaffoldPreexists ? 'should remain untouched' : 'should not be created'}`
+            )
+        }
+    }
+})
+
+test('round-trips titles that need quoting', async () => {
+    const titles = [
+        { slug: 'en-apostrophe', title: "It's a title" },
+        { slug: 'en-colon', title: 'Go: the basics' },
+        { slug: 'en-hash', title: 'C# notes' },
+        { slug: 'en-padded', title: '  A padded title  ' },
+    ]
+
+    for (const { slug, title } of titles) {
+        await writePost(slug, postFrontmatter(title))
+
+        const scaffold = readPost((await translatePost(slug)).file)
+
+        assert.equal(scaffold.data.title, title)
+        assert.equal(typeof scaffold.data.date, 'string')
+        assert.equal(scaffold.data.date, '2026-01-02')
+        assert.ok(
+            scaffold.content.includes(title),
+            `scaffold body should contain the source title "${title}"`
+        )
+    }
+
+    await writePost(
+        'en-tagged',
+        postFrontmatter('Tagged title', ["tags: ['it''s', 'go']"])
+    )
+
+    const tagged = readPost((await translatePost('en-tagged')).file)
+
+    assert.deepEqual(tagged.data.tags, ["it's", 'go'])
 })
