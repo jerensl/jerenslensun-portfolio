@@ -7,6 +7,7 @@ import { prune } from './commands/prune.js'
 import { renamePost } from './commands/rename.js'
 import { translatePost } from './commands/translate.js'
 import { unlinkPost } from './commands/unlink.js'
+import { describePost } from './commands/where.js'
 import { runCheck } from './check.js'
 import { migrate } from './migrate.js'
 import { getPaths } from './paths.js'
@@ -44,6 +45,8 @@ async function main(argv: string[]): Promise<number> {
             return runRename(rest)
         case 'translate':
             return runTranslate(rest)
+        case 'where':
+            return runWhere(rest)
         case 'link':
             return runLink(rest)
         case 'unlink':
@@ -243,6 +246,70 @@ async function runTranslate(argv: string[]): Promise<number> {
     return 0
 }
 
+async function runWhere(argv: string[]): Promise<number> {
+    const { positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+    })
+
+    if (!positionals[0]) {
+        console.error('Usage: content where <slug>')
+
+        return 1
+    }
+
+    const result = await describePost(positionals[0])
+    const status = result.published ? 'published' : 'draft'
+
+    console.log(`${result.slug} ${dim(`(${result.language}, ${status})`)}`)
+
+    if (result.series) {
+        const placement = result.series
+        let line = `series: ${placement.name} (${placement.id}) ${placement.position}/${placement.total}`
+
+        if (placement.prev) {
+            line += ` prev: ${placement.prev}`
+        }
+
+        if (placement.next) {
+            line += ` next: ${placement.next}`
+        }
+
+        console.log(line)
+    } else {
+        console.log('series: none')
+    }
+
+    for (const tag of result.tags) {
+        console.log(
+            `${dim('-')} ${tag.tag} ${dim(`(${tag.group}, ${tag.usage} posts)`)}`
+        )
+    }
+
+    const typos = result.tags.filter((tag) => tag.suggestion)
+
+    if (typos.length === 0) {
+        console.log('no likely typos')
+    } else {
+        console.log('likely typos:')
+
+        for (const tag of typos) {
+            const suggestion = tag.suggestion
+
+            if (!suggestion) {
+                continue
+            }
+
+            console.log(
+                `${tag.tag} ${dim('->')} ${suggestion.suggested} ` +
+                    dim(`(${suggestion.reason}, ${suggestion.usage} posts)`)
+            )
+        }
+    }
+
+    return 0
+}
+
 async function runLink(argv: string[]): Promise<number> {
     const { values, positionals } = parseArgs({
         args: argv,
@@ -373,6 +440,10 @@ Usage:
       Scaffold the missing language counterpart as an unpublished,
       translation-pending draft. Refuses when a counterpart already exists, the
       source is standalone or translation-pending, or the target is unknown.
+
+  content where <slug>
+      Show a post's series position, ordered same-language siblings, tags and
+      topic groups, and flag likely-typo tags.
 
   content link <slug> <target> [--dry-run]
       Link two existing posts as reciprocal translations. Refuses unknown posts,
