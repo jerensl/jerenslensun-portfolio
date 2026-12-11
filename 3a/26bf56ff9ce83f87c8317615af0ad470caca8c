@@ -1,0 +1,21 @@
+packages/content/src/commands/link-unlink.test.ts
+  s_032e619c099d03::t_f883d42f885dfe 2-9,71-121
+  s_032e619c099d03::t_021bdd52fbeb3f 316-401
+  s_032e619c099d03::t_6b0b782f31e893 122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3a26bf56ff9ce83f87c8317615af0ad470caca8c",
+  "prompts": {},
+  "sessions": {
+    "s_032e619c099d03": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d9cb03eaaffeCpHs9in6uPRanF",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
