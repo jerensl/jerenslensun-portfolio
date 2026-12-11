@@ -2,9 +2,11 @@
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { addAsset } from './commands/add.js'
+import { linkPosts } from './commands/link.js'
 import { prune } from './commands/prune.js'
 import { renamePost } from './commands/rename.js'
 import { translatePost } from './commands/translate.js'
+import { unlinkPost } from './commands/unlink.js'
 import { runCheck } from './check.js'
 import { migrate } from './migrate.js'
 import { getPaths } from './paths.js'
@@ -42,6 +44,10 @@ async function main(argv: string[]): Promise<number> {
             return runRename(rest)
         case 'translate':
             return runTranslate(rest)
+        case 'link':
+            return runLink(rest)
+        case 'unlink':
+            return runUnlink(rest)
         case 'prune':
             return runPrune(rest)
         default:
@@ -237,6 +243,73 @@ async function runTranslate(argv: string[]): Promise<number> {
     return 0
 }
 
+async function runLink(argv: string[]): Promise<number> {
+    const { values, positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+        options: {
+            'dry-run': { type: 'boolean', default: false },
+        },
+    })
+
+    if (positionals.length < 2) {
+        console.error('Usage: content link <slug> <target> [--dry-run]')
+
+        return 1
+    }
+
+    const dryRun = Boolean(values['dry-run'])
+    const result = await linkPosts(positionals[0], positionals[1], { dryRun })
+
+    if (result.changed.length === 0) {
+        console.log(dim('already linked'))
+
+        return 0
+    }
+
+    console.log(
+        `${green('linked')} ${result.source} <-> ${result.target}` +
+            (dryRun ? dim(' (dry run)') : '')
+    )
+
+    return 0
+}
+
+async function runUnlink(argv: string[]): Promise<number> {
+    const { values, positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+        options: {
+            'dry-run': { type: 'boolean', default: false },
+            standalone: { type: 'boolean', default: false },
+        },
+    })
+
+    if (!positionals[0]) {
+        console.error('Usage: content unlink <slug> [--standalone] [--dry-run]')
+
+        return 1
+    }
+
+    const dryRun = Boolean(values['dry-run'])
+    const standalone = Boolean(values.standalone)
+    const result = await unlinkPost(positionals[0], { dryRun, standalone })
+
+    console.log(
+        `${green('unlinked')} ${result.slug}` +
+            (standalone ? dim(' (standalone)') : '') +
+            (dryRun ? dim(' (dry run)') : '')
+    )
+
+    if (result.derived) {
+        console.log(
+            `${yellow('warning')} convention counterpart ${result.derived} still derives a link; pass --standalone to suppress it`
+        )
+    }
+
+    return 0
+}
+
 async function runPrune(argv: string[]): Promise<number> {
     const { values } = parseArgs({
         args: argv,
@@ -300,6 +373,14 @@ Usage:
       Scaffold the missing language counterpart as an unpublished,
       translation-pending draft. Refuses when a counterpart already exists, the
       source is standalone or translation-pending, or the target is unknown.
+
+  content link <slug> <target> [--dry-run]
+      Link two existing posts as reciprocal translations. Refuses unknown posts,
+      same-language pairs, standalone posts and posts already linked elsewhere.
+
+  content unlink <slug> [--standalone] [--dry-run]
+      Remove the reciprocal translation link. With --standalone, also mark the
+      post so the filename convention no longer derives a link.
 
   content prune [--remote] [--yes] [--dry-run]
       Report local orphans; with --remote also report/delete unused CDN files.
