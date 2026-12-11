@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import {
+    mkdir,
+    mkdtemp,
+    readdir,
+    readFile,
+    rm,
+    writeFile,
+} from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, test } from 'node:test'
@@ -59,6 +66,58 @@ function withoutTranslationLines(raw: string): string {
         .split('\n')
         .filter((line) => !/^translation\s*:/.test(line))
         .join('\n')
+}
+
+async function resetBlogDir(): Promise<void> {
+    await rm(blogDir(), { recursive: true, force: true })
+    await mkdir(blogDir(), { recursive: true })
+}
+
+async function snapshotBlog(): Promise<{
+    entries: string[]
+    files: Record<string, string>
+}> {
+    const entries = await readdir(blogDir())
+    const files: Record<string, string> = {}
+
+    for (const entry of entries) {
+        files[entry] = await readFile(path.join(blogDir(), entry), 'utf8')
+    }
+
+    return { entries: [...entries].sort(), files }
+}
+
+interface RefusalCase {
+    name: string
+    setup: () => Promise<void>
+    run: () => Promise<unknown>
+    pattern: RegExp
+}
+
+async function assertRefusalsCauseNoWrites(
+    cases: readonly RefusalCase[]
+): Promise<void> {
+    for (const entry of cases) {
+        await resetBlogDir()
+        await entry.setup()
+
+        const before = await snapshotBlog()
+
+        await assert.rejects(entry.run(), entry.pattern, entry.name)
+
+        const after = await snapshotBlog()
+
+        assert.deepEqual(
+            after.entries,
+            before.entries,
+            `${entry.name}: no files were added or removed`
+        )
+        assert.deepEqual(
+            after.files,
+            before.files,
+            `${entry.name}: no file contents changed`
+        )
+    }
 }
 
 test('links two posts reciprocally and preserves other frontmatter lines', async () => {
@@ -253,4 +312,90 @@ test('unlink dryRun writes nothing', async () => {
     assert.equal(await readFile(idFile, 'utf8'), idBefore)
     assert.equal(readPost(enFile).data.translation, 'id-topic')
     assert.equal(readPost(idFile).data.translation, 'en-topic')
+})
+
+test('link refusals cause no writes', async () => {
+    await assertRefusalsCauseNoWrites([
+        {
+            name: 'unknown source',
+            setup: async () => {
+                await writePost('en-one')
+            },
+            run: () => linkPosts('nope', 'en-one'),
+            pattern: /No blog post named "nope"/,
+        },
+        {
+            name: 'unknown target',
+            setup: async () => {
+                await writePost('en-one')
+            },
+            run: () => linkPosts('en-one', 'nope'),
+            pattern: /No blog post named "nope"/,
+        },
+        {
+            name: 'source is translation_standalone',
+            setup: async () => {
+                await writePost('en-a', ['translation_standalone: true'])
+                await writePost('id-a')
+            },
+            run: () => linkPosts('en-a', 'id-a'),
+            pattern:
+                /"en-a" is marked translation_standalone; run unlink "en-a" first/,
+        },
+        {
+            name: 'target is translation_standalone',
+            setup: async () => {
+                await writePost('en-b')
+                await writePost('id-b', ['translation_standalone: true'])
+            },
+            run: () => linkPosts('en-b', 'id-b'),
+            pattern:
+                /"id-b" is marked translation_standalone; run unlink "id-b" first/,
+        },
+        {
+            name: 'source already declares a different translation',
+            setup: async () => {
+                await writePost('en-one', ['translation: id-other'])
+                await writePost('id-other')
+                await writePost('id-one')
+            },
+            run: () => linkPosts('en-one', 'id-one'),
+            pattern:
+                /"en-one" already declares translation "id-other"; run unlink "en-one" first/,
+        },
+        {
+            name: 'target already declares a different translation',
+            setup: async () => {
+                await writePost('en-two')
+                await writePost('id-two', ['translation: en-other'])
+                await writePost('en-other')
+            },
+            run: () => linkPosts('en-two', 'id-two'),
+            pattern:
+                /"id-two" already declares translation "en-other"; run unlink "id-two" first/,
+        },
+    ])
+})
+
+test('unlink refusals cause no writes', async () => {
+    await assertRefusalsCauseNoWrites([
+        {
+            name: 'unknown slug',
+            setup: async () => {
+                await writePost('en-one', ['translation: id-one'])
+                await writePost('id-one', ['translation: en-one'])
+            },
+            run: () => unlinkPost('nope'),
+            pattern: /No blog post named "nope"/,
+        },
+        {
+            name: 'unknown slug with --standalone',
+            setup: async () => {
+                await writePost('en-one', ['translation: id-one'])
+                await writePost('id-one', ['translation: en-one'])
+            },
+            run: () => unlinkPost('nope', { standalone: true }),
+            pattern: /No blog post named "nope"/,
+        },
+    ])
 })
