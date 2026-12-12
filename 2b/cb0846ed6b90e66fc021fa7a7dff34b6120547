@@ -1,0 +1,19 @@
+packages/content/src/commands/where.test.ts
+  s_5cb5b86f335f87::t_5de0f4d9abe880 210-231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2bcb0846ed6b90e66fc021fa7a7dff34b6120547",
+  "prompts": {},
+  "sessions": {
+    "s_5cb5b86f335f87": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d97654551ffeADtyRcTXMJiSzy",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
