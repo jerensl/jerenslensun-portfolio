@@ -55,11 +55,20 @@ export async function listSeries(): Promise<SeriesReport> {
         }
     }
 
+    const label = (
+        entry: SeriesRegistryEntry,
+        language: BlogLanguage
+    ): string => {
+        const value = seriesLabel(registry, entry.id, language)
+
+        return value && value.trim() ? value : entry.id
+    }
+
     const series = registry.map((entry) => ({
         id: entry.id,
         name: {
-            en: seriesLabel(registry, entry.id, 'en') ?? entry.id,
-            id: seriesLabel(registry, entry.id, 'id') ?? entry.id,
+            en: label(entry, 'en'),
+            id: label(entry, 'id'),
         },
         counts: counts.get(entry.id) ?? { en: 0, id: 0 },
     }))

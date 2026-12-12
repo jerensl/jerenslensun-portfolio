@@ -56,7 +56,7 @@ export function seriesLabel(
 ): string | undefined {
     const entry = registry.find((item) => item.id === seriesId)
 
-    if (!entry) {
+    if (!entry?.name) {
         return undefined
     }
 
