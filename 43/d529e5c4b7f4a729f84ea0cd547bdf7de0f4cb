@@ -1,0 +1,27 @@
+packages/content/src/commands/series.test.ts
+  s_81762f4b78b98e::t_cc0fc2bd6dd799 1-130,132-176
+  s_81762f4b78b98e::t_cbd970bde83fdd 131
+packages/content/src/cli.ts
+  s_81762f4b78b98e::t_c3484ac89deccc 8
+  s_81762f4b78b98e::t_4ac87ed5e04ef1 51-52
+  s_81762f4b78b98e::t_2c132e483c3bae 316-334,470-472
+  s_81762f4b78b98e::t_769942bcc9ea5b 473
+packages/content/src/commands/series.ts
+  s_81762f4b78b98e::t_9c0a6b93cec0b9 1-133
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "43d529e5c4b7f4a729f84ea0cd547bdf7de0f4cb",
+  "prompts": {},
+  "sessions": {
+    "s_81762f4b78b98e": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d96eb4314ffe5XX0DulpGMAMvA",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
