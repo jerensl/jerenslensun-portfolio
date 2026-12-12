@@ -5,6 +5,7 @@ import { addAsset } from './commands/add.js'
 import { linkPosts } from './commands/link.js'
 import { prune } from './commands/prune.js'
 import { renamePost } from './commands/rename.js'
+import { formatSeriesReport, listSeries } from './commands/series.js'
 import { translatePost } from './commands/translate.js'
 import { unlinkPost } from './commands/unlink.js'
 import { describePost } from './commands/where.js'
@@ -47,6 +48,8 @@ async function main(argv: string[]): Promise<number> {
             return runTranslate(rest)
         case 'where':
             return runWhere(rest)
+        case 'series':
+            return runSeries(rest)
         case 'link':
             return runLink(rest)
         case 'unlink':
@@ -310,6 +313,25 @@ async function runWhere(argv: string[]): Promise<number> {
     return 0
 }
 
+async function runSeries(argv: string[]): Promise<number> {
+    const { positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+    })
+
+    if (positionals.length > 0) {
+        console.error('Usage: content series')
+
+        return 1
+    }
+
+    const report = await listSeries()
+
+    console.log(formatSeriesReport(report))
+
+    return report.errors.length > 0 ? 1 : 0
+}
+
 async function runLink(argv: string[]): Promise<number> {
     const { values, positionals } = parseArgs({
         args: argv,
@@ -444,6 +466,10 @@ Usage:
   content where <slug>
       Show a post's series position, ordered same-language siblings, tags and
       topic groups, and flag likely-typo tags.
+
+  content series
+      List every defined series with its localized names and per-language member
+      counts, and report catalog problems.
 
   content link <slug> <target> [--dry-run]
       Link two existing posts as reciprocal translations. Refuses unknown posts,
