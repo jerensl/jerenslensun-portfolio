@@ -207,6 +207,28 @@ test('suggestTag keeps flagging a once-used tag near an established one', () => 
     })
 })
 
+test('suggestTag ignores a neighbour used by a single post', () => {
+    assert.equal(suggestTag('golng', new Map([['golang', 1]])), undefined)
+    assert.deepEqual(suggestTag('golng', new Map([['golang', 2]])), {
+        suggested: 'golang',
+        reason: 'near-miss',
+        usage: 2,
+    })
+})
+
+test('suggestTag requires a single edit from an established tag', () => {
+    assert.equal(suggestTag('goln', new Map([['golang', 3]])), undefined)
+    assert.equal(suggestTag('algoritma', new Map([['algorithms', 3]])), undefined)
+    assert.deepEqual(
+        suggestTag('algorithns', new Map([['algorithms', 3]])),
+        {
+            suggested: 'algorithms',
+            reason: 'near-miss',
+            usage: 3,
+        }
+    )
+})
+
 test('editDistanceAtMostOne handles empty and boundary inputs', () => {
     assert.equal(editDistanceAtMostOne('', ''), true)
     assert.equal(editDistanceAtMostOne('a', ''), true)
