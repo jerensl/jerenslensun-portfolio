@@ -6,6 +6,7 @@ import { afterEach, beforeEach, test } from 'node:test'
 import {
     describePost,
     editDistanceAtMostOne,
+    suggestTag,
 } from './where.js'
 
 const originalRoot = process.env.CONTENT_REPO_ROOT
@@ -181,6 +182,52 @@ test('editDistanceAtMostOne accepts one edit and rejects more than one', () => {
     assert.equal(editDistanceAtMostOne('golang', 'golng'), true)
     assert.equal(editDistanceAtMostOne('golang', 'gxlxng'), false)
     assert.equal(editDistanceAtMostOne('abcdef', 'cdabef'), false)
+})
+
+test('suggestTag does not flag an established tag toward a one-edit established neighbour', () => {
+    const established = new Map([
+        ['golang', 3],
+        ['golng', 2],
+        ['mentorship', 3],
+    ])
+
+    assert.equal(suggestTag('golang', established), undefined)
+    assert.deepEqual(suggestTag('menthorship', established), {
+        suggested: 'mentorship',
+        reason: 'alias',
+        usage: 3,
+    })
+})
+
+test('suggestTag keeps flagging a once-used tag near an established one', () => {
+    assert.deepEqual(suggestTag('golng', new Map([['golang', 3]])), {
+        suggested: 'golang',
+        reason: 'near-miss',
+        usage: 3,
+    })
+})
+
+test('editDistanceAtMostOne handles empty and boundary inputs', () => {
+    assert.equal(editDistanceAtMostOne('', ''), true)
+    assert.equal(editDistanceAtMostOne('a', ''), true)
+    assert.equal(editDistanceAtMostOne('', 'a'), true)
+    assert.equal(editDistanceAtMostOne('golang', 'xgolang'), true)
+    assert.equal(editDistanceAtMostOne('ab', 'ba'), false)
+    assert.equal(editDistanceAtMostOne('cats', 'cogs'), false)
+    assert.equal(editDistanceAtMostOne('cats', 'cots'), true)
+})
+
+test('describePost reports no series for an unregistered series id', async () => {
+    await writeRegistry()
+    await writePost('en-ghost', [
+        'language: en',
+        'series: ghost',
+        'series_order: 1',
+    ])
+
+    const result = await describePost('en-ghost')
+
+    assert.equal(result.series, null)
 })
 
 test('throws for an unknown slug', async () => {

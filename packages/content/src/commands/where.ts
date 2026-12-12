@@ -115,6 +115,11 @@ export function suggestTag(
     }
 
     const canonical = normalizeTag(raw)
+
+    if ((established.get(canonical) ?? 0) >= 2) {
+        return undefined
+    }
+
     let bestTag: string | undefined
     let bestCount = 0
 
