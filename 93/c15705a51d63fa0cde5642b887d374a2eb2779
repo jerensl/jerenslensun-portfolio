@@ -1,0 +1,27 @@
+apps/web-app/src/components/SeriesNav.tsx
+  s_c2e1e5a909b055::t_acfb81068dd0cf 1-93
+apps/web-app/__tests__/libs/content.series.test.ts
+  s_c2e1e5a909b055::t_9d86f818b9a462 203-256
+apps/web-app/__tests__/components/SeriesNav.test.tsx
+  s_c2e1e5a909b055::t_d81d2dd2905b70 1-137
+apps/web-app/src/libs/content.ts
+  s_c2e1e5a909b055::t_c370abfcedc35b 174-185,187-191,193-195,197-199,201-203
+apps/web-app/src/pages/blog/[slug].tsx
+  s_c2e1e5a909b055::t_473205faa33f56 30,194-200
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "93c15705a51d63fa0cde5642b887d374a2eb2779",
+  "prompts": {},
+  "sessions": {
+    "s_c2e1e5a909b055": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d8d02a156ffe79QOn1eIeAez44",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
