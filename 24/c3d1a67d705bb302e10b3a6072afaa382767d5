@@ -1,0 +1,30 @@
+apps/web-app/jest.config.mjs
+  s_af40b63fb09642::t_c24e80d70576e4 45-48
+apps/web-app/src/types/content.ts
+  s_af40b63fb09642::t_1a02d502c284a2 20-31
+apps/web-app/src/libs/content.ts
+  s_af40b63fb09642::t_4eda78330edc73 11,13-18
+  s_af40b63fb09642::t_6fe30a30c1f8fb 248-256
+  s_af40b63fb09642::t_a51e4e4d665435 261,263,288-297,301-310
+  s_af40b63fb09642::t_33ea213e350440 108-247
+  s_af40b63fb09642::t_8edc9c3a73ae9e 409-413
+apps/web-app/__tests__/libs/content.series.test.ts
+  s_af40b63fb09642::t_eea6264ea6ecea 1-7,11-347
+  s_af40b63fb09642::t_d518e17e8b8dff 8-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "24c3d1a67d705bb302e10b3a6072afaa382767d5",
+  "prompts": {},
+  "sessions": {
+    "s_af40b63fb09642": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d91a0b179ffe4a1CKtRnV631hF",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
