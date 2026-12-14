@@ -42,6 +42,10 @@ const customJestConfig = {
         // so the @swc/jest transform compiles it instead.
         '^@jerensl/content/tags$':
             '<rootDir>/../../packages/content/src/tags-core.ts',
+        '^@jerensl/content/series$':
+            '<rootDir>/../../packages/content/src/series-core.ts',
+        '^@jerensl/content/links$':
+            '<rootDir>/../../packages/content/src/links.ts',
         '\\.(css)$': 'identity-obj-proxy',
         '\\.(jpg|jpeg|png)$': 'identity-obj-proxy',
         '^uuid$': require.resolve('uuid', {

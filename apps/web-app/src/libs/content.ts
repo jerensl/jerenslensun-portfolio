@@ -8,8 +8,14 @@ import rehypeMetaAttribute from './mdx-plugins/rehype-meta-attribute'
 import rehypeTOC from './mdx-plugins/rehype-toc'
 import matter from 'gray-matter'
 import { IBlogMetadata } from '@/types/blog'
-import { ContentType, IMetadata } from '@/types/content'
+import { BlogLanguage, ContentType, IMetadata } from '@/types/content'
 import { contentDir } from '@jerensl/content-data'
+import {
+    resolveSeries,
+    type SeriesPost,
+    type SeriesRegistryEntry,
+} from '@jerensl/content/series'
+import { resolveTranslation } from '@jerensl/content/links'
 import { getPostLanguage } from './localization'
 import { getReadingTime } from './reading'
 import { normalizeTags } from './tags'
@@ -99,12 +105,162 @@ export const getContentByName = async (type: string, slug: string) => {
     }
 }
 
+export interface ContentEnrichmentInput {
+    slug: string
+    language?: BlogLanguage
+    isPublished?: boolean
+    series?: string
+    seriesOrder?: number
+    translation?: string
+    translationStandalone?: boolean
+    date?: string
+    title?: string
+}
+
+export interface ContentEnrichment {
+    series?: string
+    seriesLabel?: string
+    seriesOrder?: number
+    seriesPrevious?: string
+    seriesNext?: string
+    effectiveTranslation?: string
+}
+
+let seriesRegistryCache: SeriesRegistryEntry[] | null = null
+
+function getSeriesRegistry(): SeriesRegistryEntry[] {
+    if (seriesRegistryCache) {
+        return seriesRegistryCache
+    }
+
+    const source = fs.readFileSync(path.join(contentDir, 'series.json'), 'utf8')
+    const parsed: unknown = JSON.parse(source)
+
+    seriesRegistryCache = Array.isArray(parsed)
+        ? (parsed as SeriesRegistryEntry[])
+        : []
+
+    return seriesRegistryCache
+}
+
+function toSeriesPost(post: ContentEnrichmentInput): SeriesPost {
+    return {
+        slug: post.slug,
+        language: post.language,
+        series: post.series,
+        series_order: post.seriesOrder,
+        isPublished: post.isPublished,
+        date: post.date,
+        title: post.title,
+    }
+}
+
+/**
+ * Resolves the series navigation and the effective translation counterpart for
+ * a single post.
+ *
+ * Siblings and translation targets are restricted to published posts so drafts
+ * never leak onto the site. This is pure: it derives everything from the
+ * supplied posts and registry without touching the filesystem, which keeps it
+ * unit testable without real MDX on disk.
+ */
+export function resolveContentEnrichment(
+    post: ContentEnrichmentInput,
+    posts: readonly ContentEnrichmentInput[],
+    registry: readonly SeriesRegistryEntry[]
+): ContentEnrichment {
+    const enrichment: ContentEnrichment = {}
+
+    if (typeof post.seriesOrder === 'number') {
+        enrichment.seriesOrder = post.seriesOrder
+    }
+
+    const seriesInfo = resolveSeries(
+        toSeriesPost(post),
+        registry,
+        posts.map(toSeriesPost)
+    )
+
+    if (seriesInfo) {
+        enrichment.series = seriesInfo.id
+        enrichment.seriesLabel = seriesInfo.name
+
+        if (seriesInfo.prev) {
+            enrichment.seriesPrevious = seriesInfo.prev.slug
+        }
+
+        if (seriesInfo.next) {
+            enrichment.seriesNext = seriesInfo.next.slug
+        }
+    }
+
+    const published = new Set(
+        posts.filter((entry) => entry.isPublished).map((entry) => entry.slug)
+    )
+    const standalone = new Set(
+        posts
+            .filter((entry) => entry.translationStandalone)
+            .map((entry) => entry.slug)
+    )
+    const translation = resolveTranslation(post.slug, post.translation, {
+        available: published,
+        standalone,
+    })
+
+    if (
+        translation.target !== undefined &&
+        translation.error === undefined &&
+        published.has(translation.target)
+    ) {
+        enrichment.effectiveTranslation = translation.target
+    }
+
+    return enrichment
+}
+
+function summarizeFrontmatter(
+    slug: string,
+    data: Record<string, unknown>
+): ContentEnrichmentInput {
+    return {
+        slug,
+        language: getPostLanguage({
+            slug,
+            language:
+                typeof data.language === 'string' ? data.language : undefined,
+        }),
+        isPublished: data.isPublished === true,
+        series: typeof data.series === 'string' ? data.series : undefined,
+        seriesOrder:
+            typeof data.series_order === 'number'
+                ? data.series_order
+                : undefined,
+        translation:
+            typeof data.translation === 'string'
+                ? data.translation
+                : undefined,
+        translationStandalone: data.translation_standalone === true,
+        date: typeof data.date === 'string' ? data.date : undefined,
+        title: typeof data.title === 'string' ? data.title : undefined,
+    }
+}
+
+function getContentSummaries(directory: string): ContentEnrichmentInput[] {
+    return getFiles(directory).map((fileName) => {
+        const source = getFileByName(directory, `${fileName}.mdx`)
+        const { data } = matter(source)
+
+        return summarizeFrontmatter(fileName, data)
+    })
+}
+
 async function getContents<T extends IMetadata>(
     directory: string
 ): Promise<Array<T>> {
     const files = getFiles(directory)
+    const registry = getSeriesRegistry()
 
-    const contents = await Promise.all<T>(
+    const built = await Promise.all(
         files.map(async (fileName) => {
             const source = getFileByName(directory, `${fileName}.mdx`)
             const { data, content } = matter(source)
@@ -129,17 +285,29 @@ async function getContents<T extends IMetadata>(
             )
 
             return {
-                ...metadata,
-                cover: cover.src,
-                slug: fileName,
-                ...(cover.blurDataURL
-                    ? { blurDataURL: cover.blurDataURL }
-                    : {}),
-            } as T
+                metadata: {
+                    ...metadata,
+                    cover: cover.src,
+                    slug: fileName,
+                    ...(cover.blurDataURL
+                        ? { blurDataURL: cover.blurDataURL }
+                        : {}),
+                } as T,
+                summary: summarizeFrontmatter(fileName, data),
+            }
         })
     )
 
-    return contents
+    const summaries = built.map((entry) => entry.summary)
+
+    return built
+        .map(
+            ({ metadata, summary }) =>
+                ({
+                    ...metadata,
+                    ...resolveContentEnrichment(summary, summaries, registry),
+                }) as T
+        )
         .filter((data) => {
             return data.isPublished === true
         })
@@ -238,6 +406,11 @@ export const getContent = async (
             language: frontmatter.language,
         }),
         readTime: getReadingTime(sourceContent),
+        ...resolveContentEnrichment(
+            summarizeFrontmatter(slug ?? '', frontmatter),
+            getContentSummaries(directory),
+            getSeriesRegistry()
+        ),
     }
 
     return {
