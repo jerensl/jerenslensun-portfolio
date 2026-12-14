@@ -1,0 +1,20 @@
+apps/web-app/jest.config.mjs
+  s_34d05196879a55::t_03f3e47461636d 49-51
+  s_34d05196879a55::t_cc6507263aed6f 52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "825bdd439cde69df2da7794a4304edeb73fe2c0c",
+  "prompts": {},
+  "sessions": {
+    "s_34d05196879a55": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d8d3244aeffevhTxcO4OWLhGwZ",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
