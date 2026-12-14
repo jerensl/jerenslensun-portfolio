@@ -70,9 +70,9 @@ export default function Blog({
         language: frontmatter.language,
     })
     const translationSlug =
-        typeof frontmatter.translation === 'string' &&
-        frontmatter.translation.trim()
-            ? frontmatter.translation.trim()
+        typeof frontmatter.effectiveTranslation === 'string' &&
+        frontmatter.effectiveTranslation.trim()
+            ? frontmatter.effectiveTranslation.trim()
             : null
     const translationLanguage = getOppositeLanguage(language)
     const Component = useMemo(() => getMDXComponent(code), [code])
