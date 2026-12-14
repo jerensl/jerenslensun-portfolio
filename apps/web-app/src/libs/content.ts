@@ -171,26 +171,36 @@ export function resolveContentEnrichment(
 ): ContentEnrichment {
     const enrichment: ContentEnrichment = {}
 
-    if (typeof post.seriesOrder === 'number') {
-        enrichment.seriesOrder = post.seriesOrder
-    }
+    // A declared series only produces navigation when the registry defines it.
+    // Validation reports an unknown series id as an error, so the site must
+    // never render navigation (or a stray order) for one (FR-009).
+    const seriesId = post.series
+    const seriesIsDefined =
+        seriesId !== undefined &&
+        registry.some((entry) => entry.id === seriesId)
 
-    const seriesInfo = resolveSeries(
-        toSeriesPost(post),
-        registry,
-        posts.map(toSeriesPost)
-    )
-
-    if (seriesInfo) {
-        enrichment.series = seriesInfo.id
-        enrichment.seriesLabel = seriesInfo.name
-
-        if (seriesInfo.prev) {
-            enrichment.seriesPrevious = seriesInfo.prev.slug
+    if (seriesIsDefined) {
+        if (typeof post.seriesOrder === 'number') {
+            enrichment.seriesOrder = post.seriesOrder
         }
 
-        if (seriesInfo.next) {
-            enrichment.seriesNext = seriesInfo.next.slug
+        const seriesInfo = resolveSeries(
+            toSeriesPost(post),
+            registry,
+            posts.map(toSeriesPost)
+        )
+
+        if (seriesInfo) {
+            enrichment.series = seriesInfo.id
+            enrichment.seriesLabel = seriesInfo.name
+
+            if (seriesInfo.prev) {
+                enrichment.seriesPrevious = seriesInfo.prev.slug
+            }
+
+            if (seriesInfo.next) {
+                enrichment.seriesNext = seriesInfo.next.slug
+            }
         }
     }
 

@@ -200,6 +200,60 @@ describe('resolveContentEnrichment series', () => {
         expect(withoutSeries).toEqual({})
         expect(member.seriesLabel).toBe('Go')
     })
+
+    it('suppresses navigation for a declared but unknown series', () => {
+        const posts = [
+            makePost({
+                slug: 'en-ghost',
+                language: 'en',
+                series: 'ghost',
+                seriesOrder: 1,
+            }),
+        ]
+
+        expect(resolveContentEnrichment(posts[0], posts, registry)).toEqual({})
+    })
+
+    it('emits no order for a post that has no series', () => {
+        const posts = [
+            makePost({ slug: 'en-order-only', language: 'en', seriesOrder: 2 }),
+        ]
+
+        expect(resolveContentEnrichment(posts[0], posts, registry)).toEqual({})
+    })
+
+    it('skips unpublished siblings when linking adjacent posts', () => {
+        const posts = [
+            makePost({
+                slug: 'en-part-1',
+                language: 'en',
+                series: 'outreachy',
+                seriesOrder: 1,
+            }),
+            makePost({
+                slug: 'en-part-2',
+                language: 'en',
+                series: 'outreachy',
+                seriesOrder: 2,
+                isPublished: false,
+            }),
+            makePost({
+                slug: 'en-part-3',
+                language: 'en',
+                series: 'outreachy',
+                seriesOrder: 3,
+            }),
+        ]
+
+        const first = resolveContentEnrichment(
+            bySlug(posts, 'en-part-1'),
+            posts,
+            registry
+        )
+
+        expect(first.seriesNext).toBe('en-part-3')
+        expect(first.seriesPrevious).toBeUndefined()
+    })
 })
 
 describe('resolveContentEnrichment effective translation', () => {
