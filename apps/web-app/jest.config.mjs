@@ -46,6 +46,10 @@ const customJestConfig = {
             '<rootDir>/../../packages/content/src/series-core.ts',
         '^@jerensl/content/links$':
             '<rootDir>/../../packages/content/src/links.ts',
+        // packages/content source uses NodeNext-style relative imports with
+        // explicit `.js` extensions. Jest resolves the specifier literally, so
+        // rewrite `./x.js` -> `./x` and let moduleFileExtensions pick the `.ts`.
+        '^(\\.{1,2}/.*)\\.js$': '$1',
         '\\.(css)$': 'identity-obj-proxy',
         '\\.(jpg|jpeg|png)$': 'identity-obj-proxy',
         '^uuid$': require.resolve('uuid', {
