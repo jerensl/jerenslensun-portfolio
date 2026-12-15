@@ -1,0 +1,21 @@
+packages/content-data/contents/blog/id-lfx-menthorship.mdx
+  s_a2a89a64094cf0::t_aafa4f93679154 9-10
+packages/content-data/contents/blog/en-lfx-menthorship.mdx
+  s_a2a89a64094cf0::t_e4e6f0d35827f4 9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "069af689d934908db1979713578a7514e0244764",
+  "prompts": {},
+  "sessions": {
+    "s_a2a89a64094cf0": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d88833a86ffeeEHL60Saabv7NA",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
