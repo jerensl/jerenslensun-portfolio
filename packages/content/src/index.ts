@@ -18,6 +18,29 @@ export {
     resolveTranslation,
     stripLanguagePrefix,
 } from './links.js'
+export {
+    resolveSeries,
+    seriesLabel,
+    seriesMembers,
+} from './series-core.js'
+export type {
+    SeriesInfo,
+    SeriesPost,
+    SeriesRegistryEntry,
+} from './series-core.js'
+export {
+    TAG_ALIASES,
+    TAG_GROUP_DEFINITIONS,
+    getTagGroups,
+    getTagSummary,
+    normalizeTag,
+    normalizeTags,
+} from './tags-core.js'
+export type {
+    ITagGroup,
+    ITagGroupDefinition,
+    ITagSummary,
+} from './tags-core.js'
 export type {
     AssetProvider,
     ContentType,

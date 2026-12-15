@@ -27,6 +27,7 @@ import { Comment } from '@/components/Comment'
 import Images from '@/components/ImageWithFallback'
 import { absoluteMediaUrl } from '@/constant/images'
 import { ReadingProgress } from '@/components/ReadingProgress'
+import { SeriesNav } from '@/components/SeriesNav'
 import React from 'react'
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -69,9 +70,9 @@ export default function Blog({
         language: frontmatter.language,
     })
     const translationSlug =
-        typeof frontmatter.translation === 'string' &&
-        frontmatter.translation.trim()
-            ? frontmatter.translation.trim()
+        typeof frontmatter.effectiveTranslation === 'string' &&
+        frontmatter.effectiveTranslation.trim()
+            ? frontmatter.effectiveTranslation.trim()
             : null
     const translationLanguage = getOppositeLanguage(language)
     const Component = useMemo(() => getMDXComponent(code), [code])
@@ -190,6 +191,13 @@ export default function Blog({
                     className="mt-10 h-auto w-full max-w-3xl rounded-xl object-cover"
                 />
             </header>
+            <SeriesNav
+                series={frontmatter.series}
+                seriesLabel={frontmatter.seriesLabel}
+                previous={frontmatter.seriesPrevious}
+                next={frontmatter.seriesNext}
+                language={language}
+            />
             <main className="mx-auto flex w-full max-w-content flex-col-reverse gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:gap-8 lg:px-8">
                 <article
                     id="mdx"

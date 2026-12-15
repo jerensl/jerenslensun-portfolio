@@ -17,6 +17,18 @@ export interface IMetadata {
     language?: BlogLanguage
     /** Slug of the translated version of this article, if one exists. */
     translation?: string
+    /** Series id this article belongs to, from frontmatter `series`. */
+    series?: string
+    /** Localized series display label resolved from `series.json`. */
+    seriesLabel?: string
+    /** Position within the series, from frontmatter `series_order`. */
+    seriesOrder?: number
+    /** Slug of the previous same-language sibling in the series. */
+    seriesPrevious?: string
+    /** Slug of the next same-language sibling in the series. */
+    seriesNext?: string
+    /** Effective translation counterpart slug, after standalone and publish rules. */
+    effectiveTranslation?: string
     /** Estimated reading time, computed from the MDX body at build time. */
     readTime?: IReadTimeResults
 }

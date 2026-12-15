@@ -121,7 +121,7 @@ describe('Blog Content', () => {
     )
 
     it(
-        'Shows the article language and a link to the translation',
+        'Shows the article language and a link to the effective translation counterpart',
         async () => {
             const posts = await getContent('mock/blog', 'id-test-markdown')
             const translated = {
@@ -129,7 +129,7 @@ describe('Blog Content', () => {
                 frontmatter: {
                     ...posts.frontmatter,
                     language: 'id',
-                    translation: 'en-test-markdown',
+                    effectiveTranslation: 'en-test-markdown',
                 },
             }
 
@@ -158,6 +158,63 @@ describe('Blog Content', () => {
                 .closest('article')
 
             expect(article).toHaveAttribute('lang', 'id-ID')
+        },
+        1 * 60 * 1000
+    )
+
+    it(
+        'Does not show a language link from raw frontmatter translation alone',
+        async () => {
+            const posts = await getContent('mock/blog', 'id-test-markdown')
+            const translated = {
+                ...posts,
+                frontmatter: {
+                    ...posts.frontmatter,
+                    language: 'id',
+                    translation: 'en-test-markdown',
+                },
+            }
+
+            render(
+                <Blog
+                    posts={translated}
+                    blurDataURL={translated.metadata.blurDataURL}
+                />
+            )
+
+            expect(screen.getByText('Bahasa Indonesia')).toBeInTheDocument()
+            expect(
+                screen.queryByRole('link', { name: /Read in English/i })
+            ).toBeNull()
+        },
+        1 * 60 * 1000
+    )
+
+    it(
+        'Does not show a language link for an intentionally standalone translation',
+        async () => {
+            const posts = await getContent('mock/blog', 'id-test-markdown')
+            const translated = {
+                ...posts,
+                frontmatter: {
+                    ...posts.frontmatter,
+                    language: 'id',
+                    translation: 'en-test-markdown',
+                    effectiveTranslation: undefined,
+                },
+            }
+
+            render(
+                <Blog
+                    posts={translated}
+                    blurDataURL={translated.metadata.blurDataURL}
+                />
+            )
+
+            expect(screen.getByText('Bahasa Indonesia')).toBeInTheDocument()
+            expect(
+                screen.queryByRole('link', { name: /Read in English/i })
+            ).toBeNull()
         },
         1 * 60 * 1000
     )

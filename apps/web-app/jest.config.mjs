@@ -37,6 +37,19 @@ const customJestConfig = {
         '^.+\\.(t|j)sx?$': '@swc/jest',
     },
     moduleNameMapper: {
+        // Jest runs in CJS and cannot require the ESM `dist` build of this
+        // package (ERR_REQUIRE_ESM on Node < 24.9). Map to the pure TS source
+        // so the @swc/jest transform compiles it instead.
+        '^@jerensl/content/tags$':
+            '<rootDir>/../../packages/content/src/tags-core.ts',
+        '^@jerensl/content/series$':
+            '<rootDir>/../../packages/content/src/series-core.ts',
+        '^@jerensl/content/links$':
+            '<rootDir>/../../packages/content/src/links.ts',
+        // packages/content source uses NodeNext-style relative imports with
+        // explicit `.js` extensions. Jest resolves the specifier literally, so
+        // rewrite `./x.js` -> `./x` and let moduleFileExtensions pick the `.ts`.
+        '^(\\.{1,2}/.*)\\.js$': '$1',
         '\\.(css)$': 'identity-obj-proxy',
         '\\.(jpg|jpeg|png)$': 'identity-obj-proxy',
         '^uuid$': require.resolve('uuid', {

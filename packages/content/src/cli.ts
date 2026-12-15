@@ -2,8 +2,13 @@
 import path from 'node:path'
 import { parseArgs } from 'node:util'
 import { addAsset } from './commands/add.js'
+import { linkPosts } from './commands/link.js'
 import { prune } from './commands/prune.js'
 import { renamePost } from './commands/rename.js'
+import { formatSeriesReport, listSeries } from './commands/series.js'
+import { translatePost } from './commands/translate.js'
+import { unlinkPost } from './commands/unlink.js'
+import { describePost } from './commands/where.js'
 import { runCheck } from './check.js'
 import { migrate } from './migrate.js'
 import { getPaths } from './paths.js'
@@ -39,6 +44,16 @@ async function main(argv: string[]): Promise<number> {
             return runMigrate(rest)
         case 'rename':
             return runRename(rest)
+        case 'translate':
+            return runTranslate(rest)
+        case 'where':
+            return runWhere(rest)
+        case 'series':
+            return runSeries(rest)
+        case 'link':
+            return runLink(rest)
+        case 'unlink':
+            return runUnlink(rest)
         case 'prune':
             return runPrune(rest)
         default:
@@ -206,6 +221,184 @@ async function runRename(argv: string[]): Promise<number> {
     return 0
 }
 
+async function runTranslate(argv: string[]): Promise<number> {
+    const { values, positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+        options: {
+            'dry-run': { type: 'boolean', default: false },
+        },
+    })
+
+    if (!positionals[0]) {
+        console.error('Usage: content translate <slug> [--dry-run]')
+
+        return 1
+    }
+
+    const dryRun = Boolean(values['dry-run'])
+    const result = await translatePost(positionals[0], { dryRun })
+    const paths = getPaths()
+
+    console.log(
+        `${green('scaffolded')} ${result.scaffold} ${dim('(draft, translation-pending)')}` +
+            (dryRun ? dim(' (dry run)') : '')
+    )
+    console.log(`  ${path.relative(paths.root, result.file)}`)
+
+    return 0
+}
+
+async function runWhere(argv: string[]): Promise<number> {
+    const { positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+    })
+
+    if (!positionals[0]) {
+        console.error('Usage: content where <slug>')
+
+        return 1
+    }
+
+    const result = await describePost(positionals[0])
+    const status = result.published ? 'published' : 'draft'
+
+    console.log(`${result.slug} ${dim(`(${result.language}, ${status})`)}`)
+
+    if (result.series) {
+        const placement = result.series
+        let line = `series: ${placement.name} (${placement.id}) ${placement.position}/${placement.total}`
+
+        if (placement.prev) {
+            line += ` prev: ${placement.prev}`
+        }
+
+        if (placement.next) {
+            line += ` next: ${placement.next}`
+        }
+
+        console.log(line)
+    } else {
+        console.log('series: none')
+    }
+
+    for (const tag of result.tags) {
+        console.log(
+            `${dim('-')} ${tag.tag} ${dim(`(${tag.group}, ${tag.usage} posts)`)}`
+        )
+    }
+
+    const typos = result.tags.filter((tag) => tag.suggestion)
+
+    if (typos.length === 0) {
+        console.log('no likely typos')
+    } else {
+        console.log('likely typos:')
+
+        for (const tag of typos) {
+            const suggestion = tag.suggestion
+
+            if (!suggestion) {
+                continue
+            }
+
+            console.log(
+                `${tag.tag} ${dim('->')} ${suggestion.suggested} ` +
+                    dim(`(${suggestion.reason}, ${suggestion.usage} posts)`)
+            )
+        }
+    }
+
+    return 0
+}
+
+async function runSeries(argv: string[]): Promise<number> {
+    const { positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+    })
+
+    if (positionals.length > 0) {
+        console.error('Usage: content series')
+
+        return 1
+    }
+
+    const report = await listSeries()
+
+    console.log(formatSeriesReport(report))
+
+    return report.errors.length > 0 ? 1 : 0
+}
+
+async function runLink(argv: string[]): Promise<number> {
+    const { values, positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+        options: {
+            'dry-run': { type: 'boolean', default: false },
+        },
+    })
+
+    if (positionals.length < 2) {
+        console.error('Usage: content link <slug> <target> [--dry-run]')
+
+        return 1
+    }
+
+    const dryRun = Boolean(values['dry-run'])
+    const result = await linkPosts(positionals[0], positionals[1], { dryRun })
+
+    if (result.changed.length === 0) {
+        console.log(dim('already linked'))
+
+        return 0
+    }
+
+    console.log(
+        `${green('linked')} ${result.source} <-> ${result.target}` +
+            (dryRun ? dim(' (dry run)') : '')
+    )
+
+    return 0
+}
+
+async function runUnlink(argv: string[]): Promise<number> {
+    const { values, positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+        options: {
+            'dry-run': { type: 'boolean', default: false },
+            standalone: { type: 'boolean', default: false },
+        },
+    })
+
+    if (!positionals[0]) {
+        console.error('Usage: content unlink <slug> [--standalone] [--dry-run]')
+
+        return 1
+    }
+
+    const dryRun = Boolean(values['dry-run'])
+    const standalone = Boolean(values.standalone)
+    const result = await unlinkPost(positionals[0], { dryRun, standalone })
+
+    console.log(
+        `${green('unlinked')} ${result.slug}` +
+            (standalone ? dim(' (standalone)') : '') +
+            (dryRun ? dim(' (dry run)') : '')
+    )
+
+    if (result.derived) {
+        console.log(
+            `${yellow('warning')} convention counterpart ${result.derived} still derives a link; pass --standalone to suppress it`
+        )
+    }
+
+    return 0
+}
+
 async function runPrune(argv: string[]): Promise<number> {
     const { values } = parseArgs({
         args: argv,
@@ -264,6 +457,27 @@ Usage:
 
   content rename <old-slug> <new-slug> [--type blog] [--dry-run]
       Rename a post, its asset folder, translation links and internal links.
+
+  content translate <slug> [--dry-run]
+      Scaffold the missing language counterpart as an unpublished,
+      translation-pending draft. Refuses when a counterpart already exists, the
+      source is standalone or translation-pending, or the target is unknown.
+
+  content where <slug>
+      Show a post's series position, ordered same-language siblings, tags and
+      topic groups, and flag likely-typo tags.
+
+  content series
+      List every defined series with its localized names and per-language member
+      counts, and report catalog problems.
+
+  content link <slug> <target> [--dry-run]
+      Link two existing posts as reciprocal translations. Refuses unknown posts,
+      same-language pairs, standalone posts and posts already linked elsewhere.
+
+  content unlink <slug> [--standalone] [--dry-run]
+      Remove the reciprocal translation link. With --standalone, also mark the
+      post so the filename convention no longer derives a link.
 
   content prune [--remote] [--yes] [--dry-run]
       Report local orphans; with --remote also report/delete unused CDN files.

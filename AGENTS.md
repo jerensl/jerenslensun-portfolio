@@ -12,12 +12,7 @@
 - Other public env vars: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_FCM_VAPID_KEY`, `NEXT_PUBLIC_GTM_ID` (defaults to `GTM-PKW49NT`).
 
 ## Commands (run from repo root unless noted)
-- `pnpm content sync` — hash local assets, write `meta.json`, publish dev copies. Upload to ImageKit when `IMAGEKIT_PRIVATE_KEY` is set (`--upload`).
-- `pnpm content check` — offline validation of frontmatter, stale meta, covers, inline images and translation links.
-- `pnpm content add <file> --post <slug>` — copy an image into a post asset folder and sync it.
-- `pnpm content rename <old> <new>` — rename a post, asset folder, translation links and internal links.
-- `pnpm content migrate` — one-time import of legacy covers/inline images into `contents/images`.
-- `pnpm content prune [--remote]` — report local orphans; optionally delete unused CDN files.
+- Content pipeline commands: see [`docs/content-cli.md`](docs/content-cli.md) for the full reference (sync, check, add, migrate, rename, translate, where, series, link, unlink, prune).
 - `pnpm --filter "./apps/web-app" dev` (port 3000).
 - Serve built site: `pnpm --filter "./apps/web-app" start` (`serve ./out/`).
 - Build (static export + sitemap postbuild, runs `content:sync`): `pnpm --filter "./apps/web-app" build`.

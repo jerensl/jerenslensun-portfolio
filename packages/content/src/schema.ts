@@ -13,6 +13,10 @@ export const blogFrontmatterSchema = z
         tags: z.array(z.string()).optional(),
         language: z.enum(['en', 'id']).optional(),
         translation,
+        series: z.string().min(1).optional(),
+        series_order: z.number().int().positive().optional(),
+        translation_standalone: z.boolean().optional(),
+        translation_pending: z.boolean().optional(),
     })
     .passthrough()
 
@@ -41,6 +45,10 @@ export const blogFrontmatterKeys = new Set([
     'tags',
     'language',
     'translation',
+    'series',
+    'series_order',
+    'translation_standalone',
+    'translation_pending',
 ])
 
 export const projectFrontmatterKeys = new Set([
