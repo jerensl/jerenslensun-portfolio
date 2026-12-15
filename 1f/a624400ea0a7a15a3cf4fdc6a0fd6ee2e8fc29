@@ -1,0 +1,29 @@
+packages/content-data/contents/blog/id-go-standard-io.mdx
+  s_1c2b1ca6b71ac1::t_196911c0fa792f 9-10
+packages/content-data/contents/blog/en-go-standard-io.mdx
+  s_1c2b1ca6b71ac1::t_484434922b527c 9-10
+packages/content-data/contents/blog/en-load-balancer-golang.mdx
+  s_1c2b1ca6b71ac1::t_c4d59961ebba64 8-9
+packages/content-data/contents/blog/id-reverse-proxy-golang.mdx
+  s_1c2b1ca6b71ac1::t_c65335749a8f99 9-10
+packages/content-data/contents/blog/id-load-balancer-golang.mdx
+  s_1c2b1ca6b71ac1::t_72be44a88f65e8 8-9
+packages/content-data/contents/blog/en-reverse-proxy-golang.mdx
+  s_1c2b1ca6b71ac1::t_b453dadb427d74 9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1fa624400ea0a7a15a3cf4fdc6a0fd6ee2e8fc29",
+  "prompts": {},
+  "sessions": {
+    "s_1c2b1ca6b71ac1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d887d5118ffe0aVwq0DwNlbG1T",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
