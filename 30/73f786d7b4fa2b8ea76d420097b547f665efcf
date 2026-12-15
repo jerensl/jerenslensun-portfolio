@@ -1,0 +1,37 @@
+packages/content-data/contents/blog/id-introduce-yourself-outreachy.mdx
+  s_83aaa831a83e67::t_d2d22d0c9773df 9-10
+packages/content-data/contents/blog/id-final-project-progress-outreachy.mdx
+  s_83aaa831a83e67::t_33d30897dcbd02 8-9
+packages/content-data/contents/blog/en-mid-point-project-progress.mdx
+  s_83aaa831a83e67::t_00fb99426c12b6 8-9
+packages/content-data/contents/blog/id-mid-point-project-progress.mdx
+  s_83aaa831a83e67::t_677881c536a4cb 8-9
+packages/content-data/contents/blog/en-introduce-yourself-outreachy.mdx
+  s_83aaa831a83e67::t_0d20540f8b70cf 9-10
+packages/content-data/contents/blog/en-final-project-progress-outreachy.mdx
+  s_83aaa831a83e67::t_ae15675368f9cd 8-9
+packages/content-data/contents/blog/id-everybody-struggles-outreachy.mdx
+  s_83aaa831a83e67::t_a2a6e229f768ca 8-9
+packages/content-data/contents/blog/id-career-opportunities-outreachy.mdx
+  s_83aaa831a83e67::t_4d17f0e0792f28 8-9
+packages/content-data/contents/blog/en-everybody-struggles-outreachy.mdx
+  s_83aaa831a83e67::t_800dd3c3312c0b 8-9
+packages/content-data/contents/blog/en-career-opportunities-outreachy.mdx
+  s_83aaa831a83e67::t_118e7025233201 8-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "3073f786d7b4fa2b8ea76d420097b547f665efcf",
+  "prompts": {},
+  "sessions": {
+    "s_83aaa831a83e67": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d888a0c78ffeB9cUnSDJIstVc6",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
