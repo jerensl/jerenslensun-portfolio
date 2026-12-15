@@ -1,0 +1,23 @@
+docs/content-cli.md
+  s_310e7fcf5c3886::t_e045f9ecbad7a8 1-329
+AGENTS.md
+  s_310e7fcf5c3886::t_b0760a406d9769 15
+README.md
+  s_310e7fcf5c3886::t_66bb247c61da39 83-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8cf96e0cd5e6811397d4b83dae3d9182bb96ee44",
+  "prompts": {},
+  "sessions": {
+    "s_310e7fcf5c3886": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d8867c5afffeSAYkjqfOEQm6Cm",
+        "model": "iceman-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
