@@ -1,0 +1,19 @@
+apps/web-app/src/styles/globals.css
+  s_9058787d67193d::t_cfe2d8472b4928 382
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2c1e2cbe3e720a46fdeb5712341fecf05319e4ce",
+  "prompts": {},
+  "sessions": {
+    "s_9058787d67193d": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3e9b3d7b-6bc9-43b3-a32b-f0f21dcdb472",
+        "model": "unknown"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
