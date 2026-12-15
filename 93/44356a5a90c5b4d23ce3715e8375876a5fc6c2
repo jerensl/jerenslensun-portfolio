@@ -1,0 +1,33 @@
+packages/content-data/contents/blog/en-sorting-algoritma.mdx
+  s_076c46e2dba7c3::t_ee0bfa63f902f4 8-9
+packages/content-data/contents/blog/id-fundamental-algoritma.mdx
+  s_076c46e2dba7c3::t_76f66151b9e4d9 9-10
+packages/content-data/contents/blog/id-struktur-data-heap.mdx
+  s_076c46e2dba7c3::t_6ee8ed32ce006f 9-10
+packages/content-data/contents/blog/id-sorting-algoritma.mdx
+  s_076c46e2dba7c3::t_a1ccae1773feb2 8-9
+packages/content-data/contents/blog/en-fundamental-algorithm.mdx
+  s_076c46e2dba7c3::t_36d70c4d444eb4 9-10
+packages/content-data/contents/blog/id-algoritma-binary-search.mdx
+  s_076c46e2dba7c3::t_d634e7a64527af 9-10
+packages/content-data/contents/blog/en-algoritma-binary-search.mdx
+  s_076c46e2dba7c3::t_c90f6b19c8b813 9-10
+packages/content-data/contents/blog/en-struktur-data-heap.mdx
+  s_076c46e2dba7c3::t_e4c1a051d7e176 9-10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9344356a5a90c5b4d23ce3715e8375876a5fc6c2",
+  "prompts": {},
+  "sessions": {
+    "s_076c46e2dba7c3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d8879ac06ffekHmRfvpo6HDRwV",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
