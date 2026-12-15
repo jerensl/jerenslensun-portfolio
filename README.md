@@ -80,6 +80,10 @@ pnpm --filter "./apps/web-app" dev
 It runs the app in development mode at [http://localhost:3000](http://localhost:3000).
 Use `pnpm --filter "./apps/web-app" build` and `start` to serve the static production export.
 
+### Content CLI
+
+See the [Content CLI Reference](docs/content-cli.md) for managing content assets, translations, series, and validation.
+
 ### Running the storybook on local <a name = "docs"></a>
 
 ```sh
