@@ -1,0 +1,27 @@
+packages/content-data/contents/blog/id-sorting-algoritma.mdx
+  s_356e0688874033::t_8d8b73142b4e2d 6
+packages/content-data/contents/blog/id-fundamental-algoritma.mdx
+  s_356e0688874033::t_d277bd2a64b4e0 7
+packages/content-data/contents/blog/id-github-actions-workflow.mdx
+  s_356e0688874033::t_169ad39f5bebdc 7
+packages/content-data/contents/blog/id-algoritma-binary-search.mdx
+  s_356e0688874033::t_8b6b4d7c3d7bd6 7
+packages/content-data/contents/blog/en-github-actions-workflow.mdx
+  s_356e0688874033::t_09118042c52755 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "7c88a0e382c8f81ee2af2f024cf81a0e5fde224b",
+  "prompts": {},
+  "sessions": {
+    "s_356e0688874033": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d8874d7aaffeFf0ZjfZmvuVFi3",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
