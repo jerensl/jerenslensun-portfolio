@@ -18,36 +18,39 @@ export default function TableOfContent({ toc }: TableOfContentProps) {
     if (toc.length === 0) return null
 
     return (
-        <nav
-            aria-label="Table of contents"
-            className="max-h-[calc(100vh-9rem)] overflow-auto rounded-lg bg-surface-container-low p-4"
-        >
-            <h2 className="text-title-small text-on-surface">
-                Table of Contents
-            </h2>
-            <ul className="mt-3 flex flex-col">
-                {toc.map(({ id, text, level }) => {
-                    const isActive = active === id
+        <details className="rounded-lg bg-surface-container-low">
+            <summary className="cursor-pointer rounded-lg px-4 py-3 text-title-small text-on-surface">
+                On this page
+            </summary>
+            <div className="max-h-[60vh] overflow-y-auto border-t border-outline-variant px-4 py-2">
+                <nav aria-label="Table of contents">
+                    <ul className="flex flex-col">
+                        {toc.map(({ id, text, level }) => {
+                            const isActive = active === id
 
-                    return (
-                        <li key={id} className="w-full">
-                            <StandardLink
-                                href={`#${id}`}
-                                aria-current={isActive ? 'location' : undefined}
-                                className={clsx(
-                                    'block rounded-sm py-1 pr-2 text-body-medium no-underline transition-colors duration-200 ease-standard',
-                                    headingVariants[level] ?? 'pl-0',
-                                    isActive
-                                        ? 'bg-secondary-container font-medium text-on-secondary-container'
-                                        : 'text-on-surface-variant hover:text-on-surface'
-                                )}
-                            >
-                                {text}
-                            </StandardLink>
-                        </li>
-                    )
-                })}
-            </ul>
-        </nav>
+                            return (
+                                <li key={id} className="w-full">
+                                    <StandardLink
+                                        href={`#${id}`}
+                                        aria-current={
+                                            isActive ? 'location' : undefined
+                                        }
+                                        className={clsx(
+                                            'block rounded-sm py-1 pr-2 text-body-small no-underline transition-colors duration-200 ease-standard',
+                                            headingVariants[level] ?? 'pl-0',
+                                            isActive
+                                                ? 'bg-secondary-container font-medium text-on-secondary-container'
+                                                : 'text-on-surface-variant hover:text-on-surface'
+                                        )}
+                                    >
+                                        {text}
+                                    </StandardLink>
+                                </li>
+                            )
+                        })}
+                    </ul>
+                </nav>
+            </div>
+        </details>
     )
 }

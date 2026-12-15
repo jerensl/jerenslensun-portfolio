@@ -386,6 +386,10 @@
     letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 
+.prose.project-prose {
+    max-width: min(100%, 88ch);
+}
+
 .prose :where(p, li, h1, h2, h3, h4, h5, h6):not(:where([class~='not-prose'] *)) {
     color: rgb(var(--md-sys-color-on-surface-variant)) !important;
 }
