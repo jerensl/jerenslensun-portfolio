@@ -136,7 +136,7 @@ export default function Project({
             </header>
 
             <main className="mx-auto w-full max-w-content px-4 py-12 sm:px-6 lg:px-8">
-                <article className="prose mx-auto">
+                <article className="prose project-prose mx-auto">
                     <Component components={components} />
                     <div className="h-10" />
                 </article>

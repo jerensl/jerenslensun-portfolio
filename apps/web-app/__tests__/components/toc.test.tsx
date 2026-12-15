@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen } from '../../__mocks__/utils/test-providers'
+import { fireEvent, render, screen } from '../../__mocks__/utils/test-providers'
 import TableOfContent from '../../src/components/TOC'
 import { useOnScrollToc } from '../../src/hooks/useScrollToc'
 
@@ -58,4 +58,27 @@ describe('TableOfContent item padding', () => {
             expect(getPaddingToken(activeLink)).toBe(inactivePadding)
         }
     )
+})
+
+describe('TableOfContent disclosure', () => {
+    beforeEach(() => {
+        useRouter.mockImplementation(() => ({
+            route: '/blog/[slug]',
+            pathname: '/blog/[slug]',
+        }))
+    })
+
+    it('keeps heading links collapsed until the table is opened', () => {
+        renderWithActive('')
+
+        const disclosure = screen
+            .getByText('On this page')
+            .closest('details')
+
+        expect(disclosure?.open).toBe(false)
+
+        fireEvent.click(screen.getByText('On this page'))
+
+        expect(disclosure?.open).toBe(true)
+    })
 })

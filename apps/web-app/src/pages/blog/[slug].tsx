@@ -198,20 +198,20 @@ export default function Blog({
                 next={frontmatter.seriesNext}
                 language={language}
             />
-            <main className="mx-auto flex w-full max-w-content flex-col-reverse gap-8 px-4 py-12 sm:px-6 lg:flex-row lg:gap-8 lg:px-8">
+            <main className="mx-auto w-full max-w-content px-4 py-12 sm:px-6 lg:px-8">
+                {toc.length > 0 ? (
+                    <aside className="sticky top-20 z-10 mx-auto mb-6 w-full max-w-[74ch] lg:top-28">
+                        <TableOfContent toc={toc} />
+                    </aside>
+                ) : null}
                 <article
                     id="mdx"
                     lang={getLanguageLocale(language)}
-                    className="prose min-w-0 flex-1"
+                    className="prose mx-auto"
                 >
                     <Component components={components} />
                     <Comment />
                 </article>
-                <aside className="w-full shrink-0 lg:w-[240px]">
-                    <div className="lg:sticky lg:top-28">
-                        <TableOfContent toc={toc} />
-                    </div>
-                </aside>
             </main>
             <div className="h-20 lg:h-32" />
             <Footer currentYear={currentYear} />
