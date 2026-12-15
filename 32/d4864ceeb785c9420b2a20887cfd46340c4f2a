@@ -1,0 +1,27 @@
+apps/web-app/__tests__/components/toc.test.tsx
+  s_9058787d67193d::t_bff1af0e8152d3 2,62-84
+apps/web-app/src/components/TOC.tsx
+  s_9058787d67193d::t_619bcbf80f975e 21-29,31-54
+apps/web-app/src/pages/blog/[slug].tsx
+  s_9058787d67193d::t_c4e92751ee2843 201-206,210
+apps/web-app/src/pages/project/[slug].tsx
+  s_9058787d67193d::t_a122505de23be3 139
+apps/web-app/src/styles/globals.css
+  s_9058787d67193d::t_0a071fb8f14621 389-392
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "32d4864ceeb785c9420b2a20887cfd46340c4f2a",
+  "prompts": {},
+  "sessions": {
+    "s_9058787d67193d": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3e9b3d7b-6bc9-43b3-a32b-f0f21dcdb472",
+        "model": "unknown"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
