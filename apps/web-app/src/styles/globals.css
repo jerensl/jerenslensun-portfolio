@@ -379,7 +379,7 @@
     --tw-prose-td-borders: rgb(var(--md-sys-color-outline-variant));
     --tw-prose-kbd: rgb(var(--md-sys-color-on-surface));
     --tw-prose-kbd-shadows: none;
-    max-width: 68ch;
+    max-width: min(100%, 74ch);
     color: rgb(var(--md-sys-color-on-surface-variant)) !important;
     font-size: var(--md-sys-typescale-body-large-size);
     line-height: var(--md-sys-typescale-body-large-line-height);
