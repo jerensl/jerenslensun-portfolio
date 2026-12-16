@@ -1,0 +1,14 @@
+apps/web-app/src/styles/globals.css
+  h_9f812b1c475224 401-406
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd649422be1b3814a55c5dbf57b0268eab185807",
+  "prompts": {},
+  "humans": {
+    "h_9f812b1c475224": {
+      "author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
