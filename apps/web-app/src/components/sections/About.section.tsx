@@ -56,9 +56,11 @@ export const AboutSection = (): React.ReactElement => {
                     want to deepen that work in layout, paint, and rendering.
                 </p>
                 <p className="text-body-medium">
-                    Away from the keyboard, I enjoy watching football and value
-                    durable design: systems that stay understandable years after
-                    they ship.
+                    Away from work, I enjoy watching football.
+                </p>
+                <p className="text-body-medium">
+                    In my work, I care about durable design: systems that stay
+                    understandable years after they ship.
                 </p>
             </div>
 

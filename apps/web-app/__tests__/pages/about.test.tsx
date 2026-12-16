@@ -49,7 +49,16 @@ describe('About', () => {
                 'Online evening classes on weekdays and full-day in-person classes on Saturdays.'
             )
         ).toBeInTheDocument()
-        expect(getByText(/enjoy watching football/)).toBeInTheDocument()
+        const footballInterest = getByText(
+            'Away from work, I enjoy watching football.'
+        )
+        const engineeringValue = getByText(
+            /In my work, I care about durable design/
+        )
+
+        expect(footballInterest).toBeInTheDocument()
+        expect(engineeringValue).toBeInTheDocument()
+        expect(footballInterest).not.toBe(engineeringValue)
     })
 
     it('keeps the community invitation secondary to contact links', () => {
