@@ -1,119 +1,111 @@
 import * as React from 'react'
 import { Grid } from '../Grid'
 import { SectionHeader } from '../SectionHeader'
-import { useReducedMotion, motion } from 'motion/react'
-
-const focusAreas = [
-    'Browser engines',
-    'Rust',
-    'Web platform',
-    'Developer tooling',
-    'Playwright',
-    'CI/CD',
-    'CNCF',
-    'W3C & WHATWG specs',
-]
+import { StandardLink } from '../links/StandardLink'
 
 export const AboutSection = (): React.ReactElement => {
-    const shouldReduceMotion = useReducedMotion()
-
-    const childrenVariants = {
-        initial: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-    }
-
     return (
-        <Grid as="section" className="gap-x-12 gap-y-10 lg:gap-x-16">
+        <Grid as="section" className="gap-x-12 gap-y-12 lg:gap-x-16">
             <div className="col-span-full lg:col-span-5">
                 <SectionHeader
                     eyebrow="About"
-                    title="About Me"
+                    title="From tooling to browser internals"
                     titleAs="h1"
-                    description="Browser engine internals, web-platform behavior, and the tooling that keeps an engine maintainable."
+                    description="My path from improving developer workflows to implementing web-platform behavior in a browser engine."
                 />
-
-                <motion.ul
-                    className="mt-6 flex flex-wrap gap-2"
-                    initial="initial"
-                    animate="visible"
-                    variants={{
-                        initial: { opacity: 0 },
-                        visible: {
-                            opacity: 1,
-                            transition: { staggerChildren: 0.06 },
-                        },
-                    }}
-                >
-                    {focusAreas.map((focus) => (
-                        <motion.li
-                            key={focus}
-                            variants={childrenVariants}
-                            className="inline-flex h-8 items-center rounded-sm bg-surface-container-high px-3 text-label-large text-on-surface-variant"
-                        >
-                            {focus}
-                        </motion.li>
-                    ))}
-                </motion.ul>
 
                 <div className="mt-8 rounded-lg bg-surface-container-low p-5">
                     <p className="text-label-medium uppercase tracking-[0.14em] text-on-surface-variant">
-                        Currently
+                        Current focus
                     </p>
                     <p className="mt-1 text-title-medium text-on-surface">
-                        Contributing to Servo, the Rust browser engine.
+                        Open-source contributor to Servo
                     </p>
                     <p className="mt-2 text-body-medium text-on-surface-variant">
-                        Open to conversations about browser engines, web
-                        standards, and developer tooling.
+                        I joined through Outreachy in 2025 to improve CI
+                        tooling, then continued contributing to browser
+                        internals and developer tools.
+                    </p>
+                    <p className="mt-4 text-label-medium uppercase tracking-[0.12em] text-on-surface-variant">
+                        Part-time study
+                    </p>
+                    <p className="mt-1 text-body-medium text-on-surface-variant">
+                        Online evening classes on weekdays and full-day
+                        in-person classes on Saturdays.
                     </p>
                 </div>
             </div>
 
-            <motion.div
-                className="col-span-full flex flex-col gap-4 text-body-large text-on-surface-variant lg:col-span-7"
-                initial="initial"
-                animate="visible"
-                variants={{
-                    initial: { opacity: 0 },
-                    visible: {
-                        opacity: 1,
-                        transition: { staggerChildren: 0.12 },
-                    },
-                }}
-            >
-                <motion.p variants={childrenVariants}>
-                    I&apos;m a software engineer focused on browser engines and
-                    the web platform. I contribute to Servo, the Rust browser
-                    engine, across script bindings, DOM, DevTools, IndexedDB,
-                    and the CI and type-checking tooling that keeps the engine
-                    healthy.
-                </motion.p>
-                <motion.p variants={childrenVariants}>
-                    My route into engines started with developer experience. I
-                    built inline CI annotations for Clippy and test-tidy,
-                    introduced Pyrefly type checking, tightened Ruff rules, and
-                    cleaned up <code>mach</code>. That work gave me the context
-                    to move into engine internals: implementing Web IDL
-                    behavior, validating IndexedDB key paths, modernizing DOM
-                    macros, and extending DevTools.
-                </motion.p>
-                <motion.p variants={childrenVariants}>
-                    Before Servo, I completed an LFX Mentorship with CNCF’s
-                    Meshery project, where I worked on Playwright end-to-end
-                    testing, CI test reporting, and contributor documentation. I
-                    also contributed to AsyncAPI across frontend and developer
-                    tooling. I care about systems that stay understandable years
-                    after they ship, not just on release day. Next, I&apos;m
-                    going deeper into layout, paint, and rendering internals.
-                </motion.p>
-                <motion.p
-                    variants={childrenVariants}
-                    className="text-body-medium"
-                >
-                    Away from the keyboard, I play football and think about
-                    durable design — the kind measured in years, not releases.
-                </motion.p>
-            </motion.div>
+            <div className="col-span-full flex flex-col gap-4 text-body-large text-on-surface-variant lg:col-span-7">
+                <h2 className="text-title-large font-medium text-on-surface">
+                    How I got here
+                </h2>
+                <p>
+                    I began with frontend development as a ReactJS intern at
+                    SoftwareSeni, then contributed to frontend features and
+                    developer tooling in AsyncAPI&apos;s Modelina project. In
+                    2024, I joined CNCF&apos;s Meshery project as an LFX Mentee,
+                    working on Playwright end-to-end tests, GitHub Actions
+                    reporting, and contributor documentation.
+                </p>
+                <p>
+                    In 2025, I joined Servo through Outreachy to improve CI
+                    feedback and Python type checking. I continued as an
+                    open-source contributor, moving into web-platform behavior
+                    across script bindings, the DOM, IndexedDB, and DevTools. I
+                    want to deepen that work in layout, paint, and rendering.
+                </p>
+                <p className="text-body-medium">
+                    Away from the keyboard, I enjoy watching football and value
+                    durable design: systems that stay understandable years after
+                    they ship.
+                </p>
+            </div>
+
+            <div className="col-span-full">
+                <h2 className="text-headline-small font-medium text-on-surface">
+                    Selected work
+                </h2>
+                <div className="mt-5 grid gap-4 md:grid-cols-2">
+                    <article className="rounded-lg bg-surface-container-low p-5">
+                        <p className="text-label-medium uppercase tracking-[0.12em] text-primary">
+                            Servo · Outreachy 2025, then open source
+                        </p>
+                        <h3 className="mt-2 text-title-large font-medium text-on-surface">
+                            From CI tooling to browser features
+                        </h3>
+                        <p className="mt-2 text-body-medium text-on-surface-variant">
+                            Work spanning contributor tooling, Web IDL bindings,
+                            IndexedDB, DOM infrastructure, and DevTools.
+                        </p>
+                        <StandardLink
+                            href="/project/servo/"
+                            className="mt-4 inline-flex text-label-large font-medium text-primary underline"
+                        >
+                            Read the Servo case study
+                        </StandardLink>
+                    </article>
+                    <article className="rounded-lg bg-surface-container-low p-5">
+                        <p className="text-label-medium uppercase tracking-[0.12em] text-primary">
+                            Meshery · LFX Mentorship, Sep–Nov 2024
+                        </p>
+                        <h3 className="mt-2 text-title-large font-medium text-on-surface">
+                            Playwright testing and CI reporting
+                        </h3>
+                        <p className="mt-2 text-body-medium text-on-surface-variant">
+                            Expanding end-to-end coverage, making test reports
+                            actionable in GitHub Actions, and documenting the
+                            contributor workflow.
+                        </p>
+                        <StandardLink
+                            href="/project/meshery/"
+                            className="mt-4 inline-flex text-label-large font-medium text-primary underline"
+                        >
+                            Read the Meshery case study
+                        </StandardLink>
+                    </article>
+                </div>
+            </div>
         </Grid>
     )
 }
