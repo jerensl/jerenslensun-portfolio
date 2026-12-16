@@ -96,6 +96,38 @@ pnpm content add ./hero.webp --post en-my-post --name cover
 - Missing `<file>` or `--post` fails with the usage error.
 - The command syncs after adding the asset and reports the destination path.
 
+### `new project`
+
+**Purpose:** Create an unpublished project case-study draft using the portfolio's narrative-first structure.
+
+**Usage (verbatim from `printHelp()`):**
+
+```text
+  content new project <slug> [--title <title>] [--description <text>]
+      [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]
+```
+
+**Options:**
+- `<slug>` (positional, required) — lowercase letters, numbers, and single hyphens.
+- `--title <title>` — project title (defaults to a title-cased version of the slug).
+- `--description <text>` — project-card and SEO description (defaults to an empty string).
+- `--role <role>` — your role on the project.
+- `--status <status>` — project status.
+- `--repo-url <url>` — project repository URL; must use `http` or `https`.
+- `--dry-run` — report the destination without creating a file.
+
+The generated MDX is unpublished and includes prompts for project context, engagement and scope, decisions, feedback, selected pull requests, outcomes, evidence, and further reading. Compensation and recognition prompts are optional; include only accurate, shareable information. The command refuses invalid slugs and existing project files.
+
+**Example:**
+
+```sh
+pnpm content new project offline-reader \
+  --title "Offline Reader" \
+  --role "Project Owner" \
+  --status "In Development" \
+  --repo-url https://github.com/example/offline-reader
+```
+
 ### `migrate`
 
 **Purpose:** One-time import of legacy covers/inline images into `contents/images`.

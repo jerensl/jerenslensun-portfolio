@@ -1,5 +1,6 @@
 export { runCheck } from './check.js'
 export { addAsset } from './commands/add.js'
+export { scaffoldProject } from './commands/scaffold-project.js'
 export { prune } from './commands/prune.js'
 export { renamePost } from './commands/rename.js'
 export { migrate } from './migrate.js'

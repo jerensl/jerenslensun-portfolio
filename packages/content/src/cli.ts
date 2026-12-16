@@ -5,6 +5,7 @@ import { addAsset } from './commands/add.js'
 import { linkPosts } from './commands/link.js'
 import { prune } from './commands/prune.js'
 import { renamePost } from './commands/rename.js'
+import { scaffoldProject } from './commands/scaffold-project.js'
 import { formatSeriesReport, listSeries } from './commands/series.js'
 import { translatePost } from './commands/translate.js'
 import { unlinkPost } from './commands/unlink.js'
@@ -40,6 +41,8 @@ async function main(argv: string[]): Promise<number> {
             return runCheckCommand()
         case 'add':
             return runAdd(rest)
+        case 'new':
+            return runNew(rest)
         case 'migrate':
             return runMigrate(rest)
         case 'rename':
@@ -151,6 +154,47 @@ async function runAdd(argv: string[]): Promise<number> {
     console.log(
         `${green('synced')} ${result.sync.assets} assets (${result.sync.uploaded} uploaded, ${result.sync.local} local)`
     )
+
+    return 0
+}
+
+async function runNew(argv: string[]): Promise<number> {
+    const { values, positionals } = parseArgs({
+        args: argv,
+        allowPositionals: true,
+        options: {
+            title: { type: 'string' },
+            description: { type: 'string' },
+            role: { type: 'string' },
+            status: { type: 'string' },
+            'repo-url': { type: 'string' },
+            'dry-run': { type: 'boolean', default: false },
+        },
+    })
+
+    if (positionals.length !== 2 || positionals[0] !== 'project') {
+        console.error(
+            'Usage: content new project <slug> [--title <title>] [--description <text>] [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]'
+        )
+
+        return 1
+    }
+
+    const result = await scaffoldProject(positionals[1], {
+        title: values.title,
+        description: values.description,
+        role: values.role,
+        status: values.status,
+        repoUrl: values['repo-url'],
+        dryRun: Boolean(values['dry-run']),
+    })
+    const paths = getPaths()
+
+    console.log(
+        `${green(values['dry-run'] ? 'would scaffold' : 'scaffolded')} ${result.slug}` +
+            (values['dry-run'] ? dim(' (dry run)') : '')
+    )
+    console.log(`  ${path.relative(paths.root, result.file)}`)
 
     return 0
 }
@@ -438,7 +482,7 @@ async function runPrune(argv: string[]): Promise<number> {
 function printHelp(): void {
     const paths = getPaths()
 
-    console.log(`content — assets and translation links for ${paths.app}
+    console.log(`content — assets, project drafts and translation links for ${paths.app}
 
 Usage:
   content sync [--upload] [--offline] [--dry-run]
@@ -451,6 +495,11 @@ Usage:
 
   content add <file> --post <slug> [--name cover] [--type blog] [--force]
       Copy an image into a post's asset folder and sync it.
+
+  content new project <slug> [--title <title>] [--description <text>]
+      [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]
+      Scaffold an unpublished project case study with engagement, decision,
+      PR, and evidence prompts.
 
   content migrate [--dry-run]
       One-time import of legacy covers/inline images into contents/images.
