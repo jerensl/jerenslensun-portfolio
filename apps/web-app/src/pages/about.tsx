@@ -25,10 +25,10 @@ export default function About({
                 description="Jerens Lensun is a software engineer contributing to Servo, the Rust browser engine, with experience in web-platform features, developer tooling, CI, and Playwright E2E testing at CNCF’s Meshery project."
                 jsonLd={personSchema()}
             />
-            <div className="mx-auto flex w-full max-w-content flex-col gap-16 px-4 pt-24 sm:px-6 md:pt-28 lg:gap-24 lg:px-8">
+            <div className="mx-auto flex w-full max-w-content flex-col gap-12 px-4 pt-24 sm:px-6 md:pt-28 lg:gap-16 lg:px-8">
                 <AboutSection />
-                <DiscordCommunity />
                 <ContactMe />
+                <DiscordCommunity />
             </div>
             <div className="h-20 lg:h-32" />
             <Footer currentYear={currentYear} />
