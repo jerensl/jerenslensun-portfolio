@@ -1,0 +1,21 @@
+apps/web-app/__tests__/pages/about.test.tsx
+  s_9058787d67193d::t_976e0ff3946a4d 52-61
+apps/web-app/src/components/sections/About.section.tsx
+  s_9058787d67193d::t_48f75702a9497f 59-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "691b771c4ed4425e392bfa68d9da0118f9f73b40",
+  "prompts": {},
+  "sessions": {
+    "s_9058787d67193d": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "3e9b3d7b-6bc9-43b3-a32b-f0f21dcdb472",
+        "model": "unknown"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
