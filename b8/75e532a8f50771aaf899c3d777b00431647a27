@@ -1,0 +1,19 @@
+apps/web-app/src/styles/globals.css
+  s_0fac148910ecb5::t_295bc5d8fb3225 401-406
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b875e532a8f50771aaf899c3d777b00431647a27",
+  "prompts": {},
+  "sessions": {
+    "s_0fac148910ecb5": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d8311cdeeffensAaWqhystmaRW",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
