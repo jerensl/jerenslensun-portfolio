@@ -3,6 +3,7 @@ import path from 'node:path'
 import {
     buildCdnPath,
     buildLocalPath,
+    copyInto,
     inspectImage,
     listImageFiles,
     readAssetFile,
@@ -104,6 +105,17 @@ export async function syncAll(options: SyncOptions): Promise<SyncSummary> {
                 publicMedia: paths.publicMedia,
             }
         )
+    }
+
+    if (!options.dryRun) {
+        // Image sources without a directory resolve to /media/<src> in
+        // development, so top-level CDN assets need a local mirror.
+        for (const file of await listImageFiles(paths.images)) {
+            await copyInto(
+                path.join(paths.images, file),
+                path.join(paths.publicMedia, file)
+            )
+        }
     }
 
     return summary
