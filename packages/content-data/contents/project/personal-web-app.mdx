@@ -2,62 +2,61 @@
 title: Personal Web App
 role: Project Owner
 status: Under Development
-description: Personal Web App is a web application for a portfolio website that maximizes technology such as a progressive web app to target mobile users leverage by caching so user can still get the content while there are offline.
+description: A portfolio web app focused on offline reading, writing, project case studies, and keeping readers informed about new content.
 programming_languange: ['Typescript']
 isPublished: true
 repo_url: https://github.com/jerensl/www.jerenslensun.com
 ---
 
-## Overview
+## Context and challenge
 
-Personal Web App is a web application for a portfolio website that maximizes technology such as a progressive web app to target mobile users leverage by caching so user can still get the content while there are offline.
+This project is a portfolio website intended to communicate my work, share writing, and make project decisions understandable to potential collaborators, hiring teams, and readers. It also aims to provide a focused reading experience on mobile devices, including access to content when offline.
 
-## Goals
+The challenge is to bring the portfolio, blog, project documentation, and notifications together in a web app that is useful to read and economical to deliver.
 
-1. Personal Branding  
-   As professionals are good to have branding because people can see what are we value and what we are doing,
-   besides that we can get job security and exposure to our project
-2. Create the best reading experience for the user  
-   Most of our distractions can come from the internet, but when we don't have any connection to the internet is the best time to get focus to be productive.
-   This is one of the main reasons this website was built using the progressive web app, leveraged by cache so we can still access content offline, another reason is in terms of size web app is smaller than the android app, because they are leverage by a browser itself as their runtime
-3. Showcase personal project  
-   Documentation is being a key part of a project, with great documentation,
-   I can make other people understand what are I'm doing and what are I'm trying to accomplish with greater context about the situation.
+## Intended outcomes and scope
 
-## Features
+-   **Personal presence:** explain what I value and what I work on.
+-   **Reading experience:** make articles easier to discover and read, including when a reader is offline through progressive web app caching.
+-   **Blog:** publish articles, with search and tags to help readers find relevant topics.
+-   **Project case studies:** document project context and decisions so readers can understand the work and its trade-offs.
+-   **Notifications:** help readers learn when new content is available.
 
--   Blog
+The project is marked as under development, so these points describe its intended scope rather than claiming every capability is complete.
 
-    -   Article on the blog is a primary feature to communicate with the audience especially the developer for sharing an idea or validate my understanding of the concept I studying.
-    -   Searching is one of the supporting features to help users to get the content they want faster.
-    -   Tagging is one of supporting features for users to access content around the topic of their interest
+## Decisions and trade-offs
 
--   Project
+### MDX content pipeline
 
-    -   Project Documentation is one of the primary features of getting opportunities, it will be helpful for potential coworkers, hiring managers, and recruiters about areas of my expertise and the problem I want to solve, and of course for my audience to learn about what decision I have been made.
+-   **Context:** the site needs to render blog posts and project documentation from Markdown-based content.
+-   **Choice:** use `mdx-bundler` rather than `mdxjs` for rendering Markdown to HTML.
+-   **Reason:** the original decision records a need for ESM module support in the content pipeline.
+-   **Trade-off:** bundling adds a build-time processing step.
 
--   Notification
-    -   Notification is one of the supporting features for users to get noticed about new content on this blog.
+### Application framework
 
-## Decision
+-   **Context:** choose a framework for building the portfolio.
+-   **Choice:** use Next.js rather than Gatsby.
+-   **Reason:** reduce framework setup and boilerplate while supporting SEO-friendly pages.
+-   **Trade-off:** accept less flexibility in configuration.
 
--   In the context of serving content, facing the need to deliver either blog or project documentation,
-    I decided on mdx-bundler against mdxjs to achieve rendering markdown content to HTML,
-    accepting that need based on mdxjs not supporting esm module at that time.
--   In the context of the framework, facing the need to choose a framework,
-    I decided on NextJS against Gatsby to achieve SEO friendly and reduce writing boilerplate which is very painful,
-    accepting the need to will cost lower flexibility on configuration.
--   In the context of the rendering, facing the need to choose a rendering method,
-    I decided on Static Site Generator against Server-side rendering to achieve cost efficiency to use CDN rather than serving on the server,
-    accepting the need to will lower the chance to be on top page search engine (SEO Friendly).
+### Rendering and delivery
 
-## Tech Stack
+-   **Context:** choose between generating pages ahead of time and rendering them on a server for each request.
+-   **Choice:** use static site generation rather than server-side rendering.
+-   **Reason:** serve prebuilt pages through a CDN to keep hosting costs low.
+-   **Trade-off:** content changes need to flow through the build and deployment process rather than being rendered dynamically per request.
 
--   ReactJS: Widely used framework for web development lifecycle
--   NextJS: Solving configuration setting to maximize developer experiences
--   TailwindCss: Making CSS easy to use because of inlining directly to react component
--   React Testing Library: Solving integration testing within react component
--   MDX Bundler: Solving parsing markdown file and into HTML using Abstract Syntax Tree(AST)
--   Msx: Solve mocking api problem
--   Static Site Generator: Cost relatively cheap or free for limited resources
--   PWA: Build web app looks like native app leveraged by browser
+## Technical foundation
+
+-   **React and Next.js:** build the site and its page structure.
+-   **Tailwind CSS:** style components with utility classes.
+-   **React Testing Library:** test React components.
+-   **MDX Bundler:** compile Markdown and MDX content during the build.
+-   **Mock Service Worker (MSW):** mock API requests in development and tests.
+-   **Static site generation:** produce pages for CDN delivery.
+-   **Progressive web app:** use browser capabilities, including caching, to support an app-like experience and offline reading.
+
+## Further reading
+
+-   [Portfolio repository](https://github.com/jerensl/www.jerenslensun.com)
