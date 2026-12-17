@@ -122,7 +122,7 @@ function renderProject(
 
 <!-- Include representative PRs, not an exhaustive activity log. -->
 
-| Pull request | Contribution | Outcome or evidence |
+| PRs | Contribution | Outcome or evidence |
 |---|---|---|
 | [PR title and number](URL) | [Your contribution] | [What changed; link tests, release, or related evidence] |
 

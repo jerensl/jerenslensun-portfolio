@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { bundleMDX } from 'mdx-bundler'
+import remarkGfm from 'remark-gfm'
 import remarkMath from 'remark-math'
 import rehypeKatex from 'rehype-katex'
 import rehypeHighlightCode from './mdx-plugins/rehype-highlight-code'
@@ -54,6 +55,7 @@ const getFileByName = (dir: string, fileName: string): string => {
 export const getContentByName = async (type: string, slug: string) => {
     const contentType = asContentType(type)
     const remarkPlugins = [
+        remarkGfm,
         [remarkLocalImages, { type: contentType, slug }],
         remarkMath,
     ]
@@ -356,6 +358,7 @@ export const getContent = async (
     const { content: sourceContent } = matter(source)
 
     const remarkPlugins = [
+        remarkGfm,
         [remarkLocalImages, { type: contentType, slug: slug ?? '' }],
         remarkMath,
     ]
