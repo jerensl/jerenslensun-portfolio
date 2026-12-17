@@ -1,0 +1,30 @@
+packages/content/src/sync.ts
+  s_95da845619d824::t_526423c47b647c 110-120
+  s_95da845619d824::t_dd987b6d34ab3d 6
+packages/content/src/sync.test.ts
+  s_88e12d9857a037::t_26aa350fad94ec 1-118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6995b9c0437369480a5eb7cb20db4ab862c957de",
+  "prompts": {},
+  "sessions": {
+    "s_88e12d9857a037": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7da28b9fffes2nCSIaeHT77LG",
+        "model": "mimo-v2.6-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    },
+    "s_95da845619d824": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7db0e99affe64V3eTtLmKNBF0",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
