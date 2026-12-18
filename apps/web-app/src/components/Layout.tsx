@@ -30,7 +30,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </a>
             <Analytics />
             <Navbar />
-            <main id="main-content" tabIndex={-1} className="pb-20 outline-none md:pb-0">
+            <main
+                id="main-content"
+                tabIndex={-1}
+                className="pb-20 outline-none md:pb-0"
+            >
                 {children}
             </main>
             <NavbarMobile />

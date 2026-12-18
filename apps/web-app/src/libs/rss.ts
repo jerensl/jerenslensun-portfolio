@@ -16,9 +16,8 @@ export async function getRssXml(locale: 'en' | 'id' = 'en') {
 
     const blogUrl = 'https://jerensl.dev/blog'
 
-    const itemXml = filtered.map(
-        ({ slug, title, description, date }: any) =>
-            `
+    const itemXml = filtered.map(({ slug, title, description, date }: any) =>
+        `
     <item>
       <title>${cdata(title)}</title>
       <description>${cdata(description)}</description>
@@ -29,9 +28,10 @@ export async function getRssXml(locale: 'en' | 'id' = 'en') {
     `.trim()
     )
 
-    const selfUrl = locale === 'id'
-        ? 'https://jerensl.dev/rss-id.xml'
-        : 'https://jerensl.dev/rss.xml'
+    const selfUrl =
+        locale === 'id'
+            ? 'https://jerensl.dev/rss-id.xml'
+            : 'https://jerensl.dev/rss.xml'
 
     return `
     <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
