@@ -1,71 +1,82 @@
 ---
-title: Notification Api
+title: Notification API
 role: Project Owner
 status: Under Development
-description: The notification system is Restful API for storing user information and sending messages to the user, so they can get update to new content being released.
+description: An API for managing web-push subscribers and sending updates when new portfolio content is released.
 programming_languange: ['Golang']
 isPublished: true
 repo_url: https://github.com/jerensl/api.jerenslensun.com
 ---
 
-## Overview
+## Context and challenge
 
-The notification system is Restful API for storing user information and sending messages to the user,
-so they can get update to new content when being released.
+The Notification API is intended to store subscriber information and send updates when new content is released. The underlying need is to give readers a way to hear about new material without having to repeatedly check the site.
 
-## Goals
+## Intended capabilities
 
-1. Notification System  
-   As a user, it's good to have up to date on new information,
-   with the pace of technology going faster than before,
-   having new information about what changes around us is a competitive advantage.
+The project is marked as under development. The documented capabilities are:
 
-## Features
+-   **Subscribe and unsubscribe:** store or delete a user’s web-push token.
+-   **Notification status:** retrieve a user’s current subscription status.
+-   **Send notifications:** send a notification manually; the documented flow requires an API token in the request header.
+-   **Subscriber statistics:** retrieve total, active, and inactive subscriber counts.
 
--   Subsribed
-    -   Storing user web push token to the database
--   Unsubsribed
-    -   Delete user web push token from the database
--   Notification Status
-    -   Getting current status of user
--   Sending notification
-    -   Notification in this system is still triggered manually.
-    -   Every notification being sent need to be authenticated on the header using an API token,
-        so the user no need to worry about unauthorized access to triggered the authentication.
--   Subscriber Statistics
-    -   Total number of Subscriber
-    -   Total number of Active Subscriber
-    -   Total number of Inactive Subscriber
+## Decisions and trade-offs
 
-## Decision
+### Subscriber storage
 
--   In the context of the database store, facing the need to keep user token,
-    I decided on the SQLite database and against PostgreSQL/MySQL to achieve cost efficiency and low latency,
-    accepting that a that not need to handle a high workload which more than 100 requests per second.
--   In the context of the API interface, facing the need to integrate with the frontend,
-    I decided on Restfull Api with Open API 3.0 and against pure Restfull Api to achieve better documentation and code generator,
-    accepting that need to write more on documentation and less writing the code.
--   In the context of the Authentication when sending notifications,
-    facing the need to protect against sending notifications by unauthorized access,
-    I decided on Api Token embedded to the header and against JWT Authentication to achieve securing the API endpoint,
-    accepting that no need to integrate within a service for now.
--   In the context of deployment, facing the need to deliver features faster,
-    test the hypothesis as soon as possible, and lower the bottleneck on deploying software,
-    I decided on Github Action against GitLab Action to achieve continuous integration and continuous deployment in the production environment,
-    accepting that need based on my familiarity with Github service(preference) and better integration within azure service(Github acquired by Microsoft).
--   In the context of a push notification, facing the need to deliver new content to the user,
-    I decided on Firebase Cloud Messaging against another messaging service to achieve reliability in sending notification messages,
-    accepting that solution will be vendor lock in.
+-   **Choice:** SQLite rather than PostgreSQL or MySQL.
+-   **Reason:** keep operating costs low for the expected workload.
+-   **Trade-off and assumption:** the original design assumes the workload will remain below 100 requests per second; that threshold should be validated against real usage.
 
-## Tech Stack
+### API contract
 
--   Chi Router: Routing for Restfull API
--   Open API 3.0: For API Documentation and auto generate code using openapi-codegen
--   CQRS: Provides separation of concern for read and write operation
--   Repositroy Pattern: Offer flexibility of changing database
--   SQLite: Local database minimizing the cost of development
--   C4 Diagram: Offer visualitation for software architecture (Code Diagram)
+-   **Choice:** document the REST API with an OpenAPI 3.0 specification.
+-   **Reason:** provide API documentation and support client generation.
+-   **Trade-off:** maintain the API specification alongside the implementation.
 
-## Context Diagram
+### Notification authorization
 
-![C4 Diagram](/images/view-notification.png)
+-   **Choice:** an API token in the request header for notification sending, rather than JWT authentication.
+-   **Reason:** keep the sending endpoint straightforward without integrating another service.
+-   **Trade-off:** token handling and rotation remain operational responsibilities.
+
+### Deployment workflow
+
+-   **Choice:** GitHub Actions for CI/CD rather than GitLab CI.
+-   **Reason:** familiarity with GitHub and integration with the existing Azure deployment environment.
+-   **Trade-off:** the pipeline is tied to the selected GitHub and Azure workflow.
+
+### Push delivery
+
+-   **Choice:** Firebase Cloud Messaging rather than another messaging service.
+-   **Reason:** use a managed service for push message delivery.
+-   **Trade-off:** accept vendor lock-in.
+
+## Technical foundation
+
+-   **Chi:** HTTP routing for the REST API.
+-   **OpenAPI 3.0:** API specification and client-generation support.
+-   **CQRS:** separates read and write operations.
+-   **Repository pattern:** isolates data access from application logic.
+-   **SQLite:** subscriber-token storage.
+-   **C4 diagram:** visualizes the system context and components.
+
+## Selected pull requests
+
+| PRs | Contribution | Evidence or result |
+|---|---|---|
+| [#30](https://github.com/jerensl/api.jerenslensun.com/pull/30), [#31](https://github.com/jerensl/api.jerenslensun.com/pull/31) | Subscriber statistics and its documentation | Statistics feature and supporting API documentation |
+| [#33](https://github.com/jerensl/api.jerenslensun.com/pull/33) | SQLite configuration | Database configuration for the selected storage approach |
+| [#35](https://github.com/jerensl/api.jerenslensun.com/pull/35) | Message scheduler domain | A later contribution to notification scheduling |
+| [#54](https://github.com/jerensl/api.jerenslensun.com/pull/54), [#56](https://github.com/jerensl/api.jerenslensun.com/pull/56) | Logging, OpenAPI generation, and container build workflow | Later maintenance and delivery work |
+
+## Outcome and evidence
+
+The current project notes describe the intended subscriber and notification capabilities and the reasoning behind key architecture choices; they do not include adoption or performance measurements. The linked PRs provide implementation history.
+
+![Notification API context diagram](/images/view-notification.png)
+
+## Further reading
+
+-   [Notification API repository](https://github.com/jerensl/api.jerenslensun.com)
