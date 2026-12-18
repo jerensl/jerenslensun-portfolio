@@ -1,0 +1,31 @@
+apps/web-app/__tests__/pages/Blog/tag-panel.test.tsx
+  s_fcb7634ffcd741::t_67af7acbb074cc 11
+apps/web-app/__tests__/pages/Blog/index.test.tsx
+  s_fcb7634ffcd741::t_521a437766e051 13
+apps/web-app/__tests__/pages/project/slug.test.tsx
+  s_fcb7634ffcd741::t_2c5ee493cfa3c5 9
+apps/web-app/__tests__/pages/Blog/slug.test.tsx
+  s_fcb7634ffcd741::t_2765b22dca353d 10
+apps/web-app/__tests__/pages/Blog/search-article.test.tsx
+  s_fcb7634ffcd741::t_15189ac908ad63 12
+apps/web-app/__tests__/libs/content.series.test.ts
+  s_fcb7634ffcd741::t_37dcf74b730cd4 12
+apps/web-app/__tests__/pages/project/index.test.tsx
+  s_fcb7634ffcd741::t_b47fde8a4c3f40 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9c95ae965d54cd6422b72a77f2ba1751d0716413",
+  "prompts": {},
+  "sessions": {
+    "s_fcb7634ffcd741": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d780b163cffevlkyqTCjH1K66o",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
