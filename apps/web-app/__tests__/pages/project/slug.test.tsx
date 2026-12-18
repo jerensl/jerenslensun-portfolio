@@ -53,7 +53,9 @@ const renderBlogSlug = async () => {
     const utils = render(
         <Project
             projects={projects}
+            allProjects={['test-project']}
             blurDataURL={projects?.metadata.blurDataURL}
+            currentYear={new Date().getFullYear()}
         />
     )
 
