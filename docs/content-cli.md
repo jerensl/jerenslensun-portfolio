@@ -37,10 +37,21 @@ The command sections below follow the authoritative `printHelp()` order and usag
 - `--offline` — skip remote upload/network work and keep local/dev behavior.
 - `--dry-run` — compute/report without writing/uploading changes.
 
+When replacing a post or shared image with another file using the same local
+filename, run `pnpm content sync --upload`. The sync compares file hashes,
+uploads changed contents to a new hash-versioned ImageKit path, and updates
+`meta.json` to use that path. Upload remains opt-in; `--offline` suppresses it.
+
+For the landing-page image, replace
+`packages/content-data/contents/images/illustration-landing-page.webp`, then
+run `pnpm content sync --upload` and rebuild/redeploy the static site. The
+production image URL includes a content-hash query so the browser and service
+worker do not keep displaying a cached copy at the unchanged filename.
+
 **Example:**
 
 ```sh
-pnpm content sync --dry-run
+pnpm content sync --upload
 ```
 
 **Refusal / empty-state notes:**
@@ -76,7 +87,7 @@ pnpm content check
 **Usage (verbatim from `printHelp()`):**
 
 ```text
-  content add <file> --post <slug> [--name cover] [--type blog] [--force]
+  content add <file> --post <slug> [--name cover] [--type blog] [--force] [--upload] [--offline]
 ```
 
 **Flags:**
@@ -85,27 +96,32 @@ pnpm content check
 - `--name <name>` — asset name (default behavior targets cover naming; e.g. `cover`).
 - `--type blog|project` — content type (default: `blog`).
 - `--force` — overwrite existing destination asset.
+- `--upload` — upload changed image contents to ImageKit after copying.
+- `--offline` — skip ImageKit upload; publish the local/dev copy.
 
 **Example:**
 
 ```sh
-pnpm content add ./hero.webp --post en-my-post --name cover
+pnpm content add ./hero.webp --post en-my-post --name cover --force --upload
 ```
 
 **Refusal / empty-state notes:**
 - Missing `<file>` or `--post` fails with the usage error.
 - The command syncs after adding the asset and reports the destination path.
 
-### `new project`
+### `template project` (alias: `new project`)
 
 **Purpose:** Create an unpublished project case-study draft using the portfolio's narrative-first structure.
 
 **Usage (verbatim from `printHelp()`):**
 
 ```text
-  content new project <slug> [--title <title>] [--description <text>]
+  content template project <slug> [--title <title>] [--description <text>]
       [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]
 ```
+
+The existing `content new project` command remains an alias with the same
+options and behavior.
 
 **Options:**
 - `<slug>` (positional, required) — lowercase letters, numbers, and single hyphens.
@@ -126,6 +142,12 @@ pnpm content new project offline-reader \
   --role "Project Owner" \
   --status "In Development" \
   --repo-url https://github.com/example/offline-reader
+```
+
+Or use the template command:
+
+```sh
+pnpm content template project offline-reader --title "Offline Reader"
 ```
 
 ### `migrate`

@@ -43,6 +43,8 @@ async function main(argv: string[]): Promise<number> {
             return runAdd(rest)
         case 'new':
             return runNew(rest)
+        case 'template':
+            return runNew(rest)
         case 'migrate':
             return runMigrate(rest)
         case 'rename':
@@ -174,7 +176,7 @@ async function runNew(argv: string[]): Promise<number> {
 
     if (positionals.length !== 2 || positionals[0] !== 'project') {
         console.error(
-            'Usage: content new project <slug> [--title <title>] [--description <text>] [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]'
+            'Usage: content (new|template) project <slug> [--title <title>] [--description <text>] [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]'
         )
 
         return 1
@@ -494,12 +496,13 @@ Usage:
       reciprocal translation links.
 
   content add <file> --post <slug> [--name cover] [--type blog] [--force]
+      [--upload] [--offline]
       Copy an image into a post's asset folder and sync it.
 
-  content new project <slug> [--title <title>] [--description <text>]
+  content template project <slug> [--title <title>] [--description <text>]
       [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]
       Scaffold an unpublished project case study with engagement, decision,
-      PR, and evidence prompts.
+      PR, and evidence prompts. content new project is an alias.
 
   content migrate [--dry-run]
       One-time import of legacy covers/inline images into contents/images.
