@@ -1,0 +1,19 @@
+apps/web-app/__tests__/pages/project/slug.test.tsx
+  s_f5e7f24dd4a8fb::t_3dfbfa425c491e 56,58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "51445c571418bd2e05f3a7d43604e212f49f6c9f",
+  "prompts": {},
+  "sessions": {
+    "s_f5e7f24dd4a8fb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d77eba5d1ffe2EWckj4SMt6Ct2",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
