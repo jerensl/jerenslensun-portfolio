@@ -12,12 +12,12 @@ permissions:
 jobs:
   build:
     name: Build NextJS Web App
-    if: github.repository == 'jerensl/www.jerenslensun.com'
+    if: github.repository == 'jerensl/jerenslensun-portfolio'
     uses: ./.github/workflows/build.yml
     secrets: inherit
   lint:
     name: Linter check
-    if: github.repository == 'jerensl/www.jerenslensun.com'
+    if: github.repository == 'jerensl/jerenslensun-portfolio'
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner
@@ -44,7 +44,7 @@ jobs:
           CI: true
   type-check:
     name: Type check
-    if: github.repository == 'jerensl/www.jerenslensun.com'
+    if: github.repository == 'jerensl/jerenslensun-portfolio'
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner
@@ -71,7 +71,7 @@ jobs:
           CI: true
   test:
     name: Unit and integration tests
-    if: github.repository == 'jerensl/www.jerenslensun.com'
+    if: github.repository == 'jerensl/jerenslensun-portfolio'
     runs-on: ubuntu-latest
     steps:
       - name: Harden Runner
@@ -102,7 +102,7 @@ jobs:
           retention-days: 14
   e2e_test:
     name: Playwright E2E test
-    if: github.repository == 'jerensl/www.jerenslensun.com'
+    if: github.repository == 'jerensl/jerenslensun-portfolio'
     timeout-minutes: 60
     runs-on: ubuntu-24.04
     env:
