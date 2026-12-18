@@ -3,6 +3,7 @@ import path from 'node:path'
 import {
     buildCdnPath,
     buildLocalPath,
+    copyInto,
     inspectImage,
     listImageFiles,
     readAssetFile,
@@ -104,6 +105,34 @@ export async function syncAll(options: SyncOptions): Promise<SyncSummary> {
                 publicMedia: paths.publicMedia,
             }
         )
+    }
+
+    if (!options.dryRun) {
+        // Image sources without a directory resolve to /media/<src> in
+        // development, so top-level CDN assets need a local mirror.
+        const rootFiles = await listImageFiles(paths.images)
+
+        for (const file of rootFiles) {
+            await copyInto(
+                path.join(paths.images, file),
+                path.join(paths.publicMedia, file)
+            )
+        }
+
+        if (canUpload && hasKey) {
+            // Top-level assets live at the CDN root with a fixed name so
+            // references like /cover.png keep resolving on ImageKit.
+            for (const file of rootFiles) {
+                await uploadAsset({
+                    buffer: await readAssetFile(paths.images, file),
+                    fileName: file,
+                    folder: '/',
+                    mimeType: mimeTypeFor(file),
+                })
+
+                summary.uploaded += 1
+            }
+        }
     }
 
     return summary
