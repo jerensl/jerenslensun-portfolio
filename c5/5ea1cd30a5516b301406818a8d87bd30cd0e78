@@ -1,0 +1,19 @@
+apps/web-app/rss-generate.cjs
+  s_90b5abd5eac117::t_8bc58dc57c4404 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c55ea1cd30a5516b301406818a8d87bd30cd0e78",
+  "prompts": {},
+  "sessions": {
+    "s_90b5abd5eac117": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7b40e884ffeFaMLUueiZtfQUT",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
