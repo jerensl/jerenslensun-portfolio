@@ -22,3 +22,9 @@ AI work must be published under the dedicated GitHub App bot, not the human acco
 - Never commit secrets; `.envrc`, `*.pem`, and token files stay gitignored.
 - If `bot-env.sh` fails (missing env vars / key), stop and ask the user to finish
   GitHub App setup (see AGENTS.md) instead of falling back to the human account.
+
+## PR-only workflow
+- Never commit or push directly to `main`.
+- Make every change on a feature branch and land it via a pull request.
+- Push the branch with `scripts/bot-git push origin <branch>` and create/update the PR
+  with `scripts/bot-gh pr create …` / `scripts/bot-gh pr edit …`.
