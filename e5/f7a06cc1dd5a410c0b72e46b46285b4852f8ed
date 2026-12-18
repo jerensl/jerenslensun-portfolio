@@ -1,0 +1,22 @@
+apps/web-app/e2e/homepage.spec.ts
+  s_bd152df5bced74::t_e4309030b4e90f 3,14,16,21-22,32,44
+  s_bd152df5bced74::t_97ee50ed74c8c2 5-13,15,17-20,23-31,33-43,45-49,52-54
+apps/web-app/e2e/prose-colors.spec.ts
+  s_bd152df5bced74::t_68bcbff955299a 93-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e5f7a06cc1dd5a410c0b72e46b46285b4852f8ed",
+  "prompts": {},
+  "sessions": {
+    "s_bd152df5bced74": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d77d19969ffesw3NsJLCYAuiwX",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
