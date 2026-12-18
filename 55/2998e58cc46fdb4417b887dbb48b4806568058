@@ -1,0 +1,41 @@
+apps/web-app/src/libs/seo.ts
+  s_b6253bd0e31dd6::t_fe75c217499a67 214
+apps/web-app/e2e/prose-colors.spec.ts
+  s_b6253bd0e31dd6::t_fe75c217499a67 87-89
+apps/web-app/src/pages/blog/index.tsx
+  s_b6253bd0e31dd6::t_fe75c217499a67 489
+apps/web-app/src/pages/index.tsx
+  s_b6253bd0e31dd6::t_fe75c217499a67 59
+apps/web-app/src/worker/index.ts
+  s_b6253bd0e31dd6::t_fe75c217499a67 112
+apps/web-app/src/pages/project/[slug].tsx
+  s_b6253bd0e31dd6::t_fe75c217499a67 133-137,177
+apps/web-app/src/libs/content.ts
+  s_b6253bd0e31dd6::t_fe75c217499a67 251
+apps/web-app/src/components/Seo.tsx
+  s_b6253bd0e31dd6::t_fe75c217499a67 51-55,80-84,136-145,151-155,161-165,301
+apps/web-app/playwright.config.ts
+  s_b6253bd0e31dd6::t_fe75c217499a67 100
+apps/web-app/src/libs/rss.ts
+  s_b6253bd0e31dd6::t_fe75c217499a67 19-20,31-34,72
+apps/web-app/src/constant/firebase.ts
+  s_b6253bd0e31dd6::t_fe75c217499a67 30
+apps/web-app/src/components/Layout.tsx
+  s_b6253bd0e31dd6::t_fe75c217499a67 33-37,43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "552998e58cc46fdb4417b887dbb48b4806568058",
+  "prompts": {},
+  "sessions": {
+    "s_b6253bd0e31dd6": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d783f3a8affeO6FImQWowWgbVw",
+        "model": "deepseek-v4.1-flash-free"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
