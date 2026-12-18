@@ -1,9 +1,11 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { getPaths } from '../paths.js'
 import { pathExists } from '../posts.js'
 
 export interface ScaffoldProjectOptions {
+    templateName?: string
     title?: string
     description?: string
     role?: string
@@ -25,6 +27,14 @@ export async function scaffoldProject(
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
         throw new Error(
             `Invalid project slug "${slug}"; use lowercase letters, numbers, and single hyphens`
+        )
+    }
+
+    const templateName = options.templateName ?? 'project'
+
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(templateName)) {
+        throw new Error(
+            `Invalid project template "${templateName}"; use lowercase letters, numbers, and single hyphens`
         )
     }
 
@@ -55,7 +65,7 @@ export async function scaffoldProject(
         throw new Error(`Project "${slug}" already exists`)
     }
 
-    const raw = await renderProject(title, options)
+    const raw = await renderProject(title, options, templateName)
 
     if (!options.dryRun) {
         await fs.mkdir(paths.project, { recursive: true })
@@ -67,12 +77,26 @@ export async function scaffoldProject(
 
 async function renderProject(
     title: string,
-    options: ScaffoldProjectOptions
+    options: ScaffoldProjectOptions,
+    templateName: string
 ): Promise<string> {
-    const template = await fs.readFile(
-        new URL('../../templates/project.md', import.meta.url),
-        'utf8'
+    const templateFile = path.resolve(
+        path.dirname(fileURLToPath(import.meta.url)),
+        '../../templates',
+        `${templateName}.md`
     )
+    let template: string
+
+    try {
+        template = await fs.readFile(templateFile, 'utf8')
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+            throw new Error(`Project template "${templateName}" was not found`)
+        }
+
+        throw error
+    }
+
     const replacements: Record<string, string> = {
         title: quoteYaml(title),
         description: quoteYaml(options.description ?? ''),

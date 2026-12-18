@@ -109,21 +109,28 @@ pnpm content add ./hero.webp --post en-my-post --name cover --force --upload
 - Missing `<file>` or `--post` fails with the usage error.
 - The command syncs after adding the asset and reports the destination path.
 
-### `template project` (alias: `new project`)
+### `template`
 
-**Purpose:** Create an unpublished project case-study draft using the portfolio's narrative-first structure.
+**Purpose:** Create an unpublished project draft from a named Markdown template.
 
 **Usage (verbatim from `printHelp()`):**
 
 ```text
-  content template project <slug> [--title <title>] [--description <text>]
+  content template <template-name> <slug> [--title <title>] [--description <text>]
       [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]
 ```
 
-The existing `content new project` command remains an alias with the same
-options and behavior.
+The template name selects `packages/content/templates/<template-name>.md`.
+For example, `content template project` reads `project.md`, and any additional
+Markdown file in that folder can be selected by its filename (without `.md`).
+Templates use the placeholders `{{title}}`, `{{description}}`, `{{role}}`,
+`{{status}}`, `{{repo_url}}`, and `{{repository_url}}`.
+
+The existing `content new project <slug>` command remains an alias for
+`content template project <slug>`.
 
 **Options:**
+- `<template-name>` (positional, required) — Markdown file name under `packages/content/templates`, without `.md`.
 - `<slug>` (positional, required) — lowercase letters, numbers, and single hyphens.
 - `--title <title>` — project title (defaults to a title-cased version of the slug).
 - `--description <text>` — project-card and SEO description (defaults to an empty string).
@@ -134,10 +141,8 @@ options and behavior.
 
 The generated MDX is unpublished and includes prompts for project context, engagement and scope, decisions, feedback, selected pull requests, outcomes, evidence, and further reading. Compensation and recognition prompts are optional; include only accurate, shareable information. The command refuses invalid slugs and existing project files.
 
-Customize the default project scaffold by editing
-`packages/content/templates/project.md`. The CLI substitutes `{{title}}`,
-`{{description}}`, `{{role}}`, `{{status}}`, `{{repo_url}}`, and
-`{{repository_url}}` when generating a project.
+Edit `packages/content/templates/project.md` to customize the current project
+template, or add another `.md` template alongside it and select it by name.
 
 **Example:**
 
