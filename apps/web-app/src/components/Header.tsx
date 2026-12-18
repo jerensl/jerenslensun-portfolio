@@ -5,6 +5,7 @@ import { Navigation } from './links/Navigation'
 import { StandardLink } from './links/StandardLink'
 import WritingAnimation from './animations/WritingAnimation'
 import Images from './ImageWithFallback'
+import { IMAGES_CDN } from '@/constant/images'
 import { siteMetadata } from '@/constant/seo'
 import React from 'react'
 
@@ -38,7 +39,7 @@ export const Header = ({
                 >
                     <div
                         className={clsx(
-                            'col-span-full flex flex-col items-start gap-6 lg:col-span-7',
+                            'col-span-full flex flex-col items-start gap-6 lg:col-span-6',
                             inView && 'animate-fade-up'
                         )}
                     >
@@ -175,12 +176,12 @@ export const Header = ({
 
                     <div
                         className={clsx(
-                            'relative col-span-full lg:col-span-5 lg:col-start-8',
+                            'relative col-span-full hidden lg:col-span-6 lg:col-start-7 lg:block',
                             inView && 'animate-scale-in'
                         )}
                         style={{ animationDelay: '120ms' }}
                     >
-                        <div className="relative overflow-hidden rounded-3xl bg-surface-container-low p-4 md:p-6">
+                        <div className="relative overflow-hidden rounded-3xl bg-surface-container-low p-3 md:p-4">
                             <div
                                 aria-hidden="true"
                                 className="absolute -right-12 -top-12 size-44 rounded-full bg-primary-container/45 blur-2xl"
@@ -190,14 +191,14 @@ export const Header = ({
                                 className="absolute -bottom-12 -left-12 size-44 rounded-full bg-tertiary-container/45 blur-2xl"
                             />
                             <Images
-                                src="illustration-landing-page.webp"
+                                src={`${IMAGES_CDN}/illustration-landing-page.webp`}
                                 placeholder="blur"
                                 blurDataURL={blurDataURL}
                                 alt="Illustration of Jerens Lensun standing on a pier"
                                 quality={80}
                                 width={1000}
                                 height={667}
-                                className="relative z-10 h-auto w-full rounded-2xl"
+                                className="relative z-10 h-auto w-full scale-[1.08] rounded-2xl contrast-[1.04] saturate-[1.12] lg:scale-[1.32]"
                             />
                         </div>
                     </div>
