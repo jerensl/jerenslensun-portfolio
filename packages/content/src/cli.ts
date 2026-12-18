@@ -502,7 +502,8 @@ Usage:
   content template project <slug> [--title <title>] [--description <text>]
       [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]
       Scaffold an unpublished project case study with engagement, decision,
-      PR, and evidence prompts. content new project is an alias.
+      PR, and evidence prompts. Customize packages/content/templates/project.md.
+      content new project is an alias.
 
   content migrate [--dry-run]
       One-time import of legacy covers/inline images into contents/images.

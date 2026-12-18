@@ -134,6 +134,11 @@ options and behavior.
 
 The generated MDX is unpublished and includes prompts for project context, engagement and scope, decisions, feedback, selected pull requests, outcomes, evidence, and further reading. Compensation and recognition prompts are optional; include only accurate, shareable information. The command refuses invalid slugs and existing project files.
 
+Customize the default project scaffold by editing
+`packages/content/templates/project.md`. The CLI substitutes `{{title}}`,
+`{{description}}`, `{{role}}`, `{{status}}`, `{{repo_url}}`, and
+`{{repository_url}}` when generating a project.
+
 **Example:**
 
 ```sh
