@@ -1,0 +1,14 @@
+.github/workflows/integration.yml
+  h_9f812b1c475224 15,20,47,74,105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "635f4a5cff053b2d374e291dbed809182e009d32",
+  "prompts": {},
+  "humans": {
+    "h_9f812b1c475224": {
+      "author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
