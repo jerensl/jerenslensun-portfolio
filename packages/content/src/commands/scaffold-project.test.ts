@@ -107,3 +107,14 @@ test('rejects invalid repository URLs', async () => {
         /must use http or https/
     )
 })
+
+test('rejects unsafe and unknown project template names', async () => {
+    await assert.rejects(
+        scaffoldProject('invalid-template', { templateName: '../project' }),
+        /Invalid project template/
+    )
+    await assert.rejects(
+        scaffoldProject('unknown-template', { templateName: 'unknown' }),
+        /Project template "unknown" was not found/
+    )
+})

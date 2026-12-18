@@ -12,6 +12,10 @@ export const IMAGES_CDN = /^https?:\/\/ik\.imagekit\.io\/?$/.test(configuredCdn)
     ? `${configuredCdn.replace(/\/$/, '')}/jerensl`
     : configuredCdn.replace(/\/$/, '')
 
+const contentImageVersions = JSON.parse(
+    process.env.NEXT_PUBLIC_CONTENT_IMAGE_VERSIONS || '{}'
+) as Record<string, string>
+
 export const DEFAULT_CONTENT_IMAGE = '/images/default-content.webp'
 export const DEFAULT_PROJECT_IMAGE = '/images/project-default.webp'
 
@@ -36,9 +40,12 @@ export default function ImageLoader({
         return `/media/${src}`
     }
 
+    const version = contentImageVersions[src]
+    const versionQuery = version ? `?v=${version}` : ''
+
     return `${IMAGES_CDN}/tr:di-project-default.webp,w-${width},q-${
         quality || 75
-    }/${src}`
+    }/${src}${versionQuery}`
 }
 
 export function absoluteMediaUrl(src: string): string {

@@ -82,6 +82,10 @@ function mediaDir(): string {
     return path.join(root, 'apps', 'web-app', 'public', 'media')
 }
 
+function blogDir(): string {
+    return path.join(root, 'packages', 'content-data', 'contents', 'blog')
+}
+
 async function writeImage(relative: string, bytes: Buffer): Promise<void> {
     const target = path.join(imagesDir(), relative)
 
@@ -210,6 +214,30 @@ test('uploads each top-level image to ImageKit when upload is enabled with a key
     assert.equal(Buffer.compare(mirrored, IMAGE_BYTES), 0)
 })
 
+test('uploads replacement bytes for a top-level image with the same filename', async () => {
+    const fileName = 'illustration-landing-page.webp'
+    const oldBytes = Buffer.from('old landing image')
+    const newBytes = Buffer.from('new landing image')
+    await writeImage(fileName, oldBytes)
+    process.env.IMAGEKIT_PRIVATE_KEY = TEST_PRIVATE_KEY
+
+    await syncAll({ upload: true, offline: false, dryRun: false })
+    await writeImage(fileName, newBytes)
+    const summary = await syncAll({
+        upload: true,
+        offline: false,
+        dryRun: false,
+    })
+
+    assert.equal(fetchCalls.length, 2)
+    assert.deepEqual(uploadedFileNames(), [fileName, fileName])
+    const updatedUpload = (fetchCalls[1].init.body as FormData).get('file')
+
+    assert.ok(updatedUpload instanceof Blob)
+    assert.deepEqual(Buffer.from(await updatedUpload.arrayBuffer()), newBytes)
+    assert.equal(summary.uploaded, 1)
+})
+
 test('does not upload during a dry run even when a key is set', async () => {
     await writeImage('illustration-landing-page.webp', IMAGE_BYTES)
     process.env.IMAGEKIT_PRIVATE_KEY = TEST_PRIVATE_KEY
@@ -276,6 +304,74 @@ test('warns exactly once and keeps serving locally when the key is missing', asy
     )
 
     assert.equal(Buffer.compare(mirrored, IMAGE_BYTES), 0)
+})
+
+test('uploads changed contents for an existing filename using a new versioned path', async () => {
+    const slug = 'en-image-update'
+    const assetDir = path.join(imagesDir(), 'blog', slug)
+    const coverPath = path.join(assetDir, 'cover.webp')
+    const oldBytes = await sharp({
+        create: {
+            width: 4,
+            height: 4,
+            channels: 3,
+            background: { r: 255, g: 0, b: 0 },
+        },
+    })
+        .webp()
+        .toBuffer()
+    const newBytes = await sharp({
+        create: {
+            width: 4,
+            height: 4,
+            channels: 3,
+            background: { r: 0, g: 0, b: 255 },
+        },
+    })
+        .webp()
+        .toBuffer()
+
+    await mkdir(blogDir(), { recursive: true })
+    await writeFile(
+        path.join(blogDir(), `${slug}.mdx`),
+        "---\ntitle: 'Image update'\ndate: '2026-01-02'\nisPublished: true\n---\n"
+    )
+    await mkdir(assetDir, { recursive: true })
+    await writeFile(coverPath, oldBytes)
+    process.env.IMAGEKIT_PRIVATE_KEY = TEST_PRIVATE_KEY
+
+    await syncAll({ upload: true, offline: false, dryRun: false })
+    await writeFile(coverPath, newBytes)
+    const summary = await syncAll({
+        upload: true,
+        offline: false,
+        dryRun: false,
+    })
+    const meta = JSON.parse(
+        await readFile(path.join(assetDir, 'meta.json'), 'utf8')
+    ) as {
+        assets: Record<string, { sha256: string; remotePath: string }>
+    }
+
+    const fileNames = uploadedFileNames()
+
+    assert.equal(fileNames.length, 2)
+    assert.match(fileNames[0], /-cover\.webp$/)
+    assert.match(fileNames[1], /-cover\.webp$/)
+    assert.notEqual(fileNames[0], fileNames[1])
+    const updatedUpload = (fetchCalls[1].init.body as FormData).get('file')
+
+    assert.ok(updatedUpload instanceof Blob)
+    assert.deepEqual(Buffer.from(await updatedUpload.arrayBuffer()), newBytes)
+    assert.equal(
+        meta.assets['cover.webp'].sha256,
+        createHash('sha256').update(newBytes).digest('hex')
+    )
+    assert.equal(
+        meta.assets['cover.webp'].remotePath,
+        fileNames[1]
+    )
+    assert.equal(summary.uploaded, 1)
 })
 
 test('uploads only the top-level image set, skipping non-image and nested entries', async () => {

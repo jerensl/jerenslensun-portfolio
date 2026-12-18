@@ -43,6 +43,8 @@ async function main(argv: string[]): Promise<number> {
             return runAdd(rest)
         case 'new':
             return runNew(rest)
+        case 'template':
+            return runNew(rest, true)
         case 'migrate':
             return runMigrate(rest)
         case 'rename':
@@ -158,7 +160,10 @@ async function runAdd(argv: string[]): Promise<number> {
     return 0
 }
 
-async function runNew(argv: string[]): Promise<number> {
+async function runNew(
+    argv: string[],
+    selectTemplate = false
+): Promise<number> {
     const { values, positionals } = parseArgs({
         args: argv,
         allowPositionals: true,
@@ -172,15 +177,20 @@ async function runNew(argv: string[]): Promise<number> {
         },
     })
 
-    if (positionals.length !== 2 || positionals[0] !== 'project') {
+    if (
+        positionals.length !== 2 ||
+        (!selectTemplate && positionals[0] !== 'project')
+    ) {
         console.error(
-            'Usage: content new project <slug> [--title <title>] [--description <text>] [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]'
+            'Usage: content template <template-name> <slug> [--title <title>] [--description <text>] [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]\n       content new project <slug> [options]'
         )
 
         return 1
     }
 
+    const templateName = selectTemplate ? positionals[0] : 'project'
     const result = await scaffoldProject(positionals[1], {
+        templateName,
         title: values.title,
         description: values.description,
         role: values.role,
@@ -192,6 +202,7 @@ async function runNew(argv: string[]): Promise<number> {
 
     console.log(
         `${green(values['dry-run'] ? 'would scaffold' : 'scaffolded')} ${result.slug}` +
+            (selectTemplate ? dim(` from ${templateName} template`) : '') +
             (values['dry-run'] ? dim(' (dry run)') : '')
     )
     console.log(`  ${path.relative(paths.root, result.file)}`)
@@ -494,12 +505,16 @@ Usage:
       reciprocal translation links.
 
   content add <file> --post <slug> [--name cover] [--type blog] [--force]
+      [--upload] [--offline]
       Copy an image into a post's asset folder and sync it.
+
+  content template <template-name> <slug> [--title <title>] [--description <text>]
+      [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]
+      Scaffold a project draft using packages/content/templates/<template-name>.md.
 
   content new project <slug> [--title <title>] [--description <text>]
       [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]
-      Scaffold an unpublished project case study with engagement, decision,
-      PR, and evidence prompts.
+      Alias for content template project <slug>.
 
   content migrate [--dry-run]
       One-time import of legacy covers/inline images into contents/images.

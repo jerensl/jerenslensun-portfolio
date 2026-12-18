@@ -37,10 +37,21 @@ The command sections below follow the authoritative `printHelp()` order and usag
 - `--offline` — skip remote upload/network work and keep local/dev behavior.
 - `--dry-run` — compute/report without writing/uploading changes.
 
+When replacing a post or shared image with another file using the same local
+filename, run `pnpm content sync --upload`. The sync compares file hashes,
+uploads changed contents to a new hash-versioned ImageKit path, and updates
+`meta.json` to use that path. Upload remains opt-in; `--offline` suppresses it.
+
+For the landing-page image, replace
+`packages/content-data/contents/images/illustration-landing-page.webp`, then
+run `pnpm content sync --upload` and rebuild/redeploy the static site. The
+production image URL includes a content-hash query so the browser and service
+worker do not keep displaying a cached copy at the unchanged filename.
+
 **Example:**
 
 ```sh
-pnpm content sync --dry-run
+pnpm content sync --upload
 ```
 
 **Refusal / empty-state notes:**
@@ -76,7 +87,7 @@ pnpm content check
 **Usage (verbatim from `printHelp()`):**
 
 ```text
-  content add <file> --post <slug> [--name cover] [--type blog] [--force]
+  content add <file> --post <slug> [--name cover] [--type blog] [--force] [--upload] [--offline]
 ```
 
 **Flags:**
@@ -85,29 +96,41 @@ pnpm content check
 - `--name <name>` — asset name (default behavior targets cover naming; e.g. `cover`).
 - `--type blog|project` — content type (default: `blog`).
 - `--force` — overwrite existing destination asset.
+- `--upload` — upload changed image contents to ImageKit after copying.
+- `--offline` — skip ImageKit upload; publish the local/dev copy.
 
 **Example:**
 
 ```sh
-pnpm content add ./hero.webp --post en-my-post --name cover
+pnpm content add ./hero.webp --post en-my-post --name cover --force --upload
 ```
 
 **Refusal / empty-state notes:**
 - Missing `<file>` or `--post` fails with the usage error.
 - The command syncs after adding the asset and reports the destination path.
 
-### `new project`
+### `template`
 
-**Purpose:** Create an unpublished project case-study draft using the portfolio's narrative-first structure.
+**Purpose:** Create an unpublished project draft from a named Markdown template.
 
 **Usage (verbatim from `printHelp()`):**
 
 ```text
-  content new project <slug> [--title <title>] [--description <text>]
+  content template <template-name> <slug> [--title <title>] [--description <text>]
       [--role <role>] [--status <status>] [--repo-url <url>] [--dry-run]
 ```
 
+The template name selects `packages/content/templates/<template-name>.md`.
+For example, `content template project` reads `project.md`, and any additional
+Markdown file in that folder can be selected by its filename (without `.md`).
+Templates use the placeholders `{{title}}`, `{{description}}`, `{{role}}`,
+`{{status}}`, `{{repo_url}}`, and `{{repository_url}}`.
+
+The existing `content new project <slug>` command remains an alias for
+`content template project <slug>`.
+
 **Options:**
+- `<template-name>` (positional, required) — Markdown file name under `packages/content/templates`, without `.md`.
 - `<slug>` (positional, required) — lowercase letters, numbers, and single hyphens.
 - `--title <title>` — project title (defaults to a title-cased version of the slug).
 - `--description <text>` — project-card and SEO description (defaults to an empty string).
@@ -118,6 +141,9 @@ pnpm content add ./hero.webp --post en-my-post --name cover
 
 The generated MDX is unpublished and includes prompts for project context, engagement and scope, decisions, feedback, selected pull requests, outcomes, evidence, and further reading. Compensation and recognition prompts are optional; include only accurate, shareable information. The command refuses invalid slugs and existing project files.
 
+Edit `packages/content/templates/project.md` to customize the current project
+template, or add another `.md` template alongside it and select it by name.
+
 **Example:**
 
 ```sh
@@ -126,6 +152,12 @@ pnpm content new project offline-reader \
   --role "Project Owner" \
   --status "In Development" \
   --repo-url https://github.com/example/offline-reader
+```
+
+Or use the template command:
+
+```sh
+pnpm content template project offline-reader --title "Offline Reader"
 ```
 
 ### `migrate`
