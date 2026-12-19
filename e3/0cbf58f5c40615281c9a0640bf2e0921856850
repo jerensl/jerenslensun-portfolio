@@ -1,0 +1,33 @@
+apps/web-app/__tests__/components/Pagination.test.tsx
+  s_da4a9710fc2838::t_8a1a32063f4167 1-40
+apps/web-app/__tests__/libs/pagination.test.ts
+  s_da4a9710fc2838::t_378edd5a3f3c3e 1-20
+apps/web-app/__tests__/pages/Blog/index.test.tsx
+  s_da4a9710fc2838::t_30a2ba634683d1 12
+apps/web-app/__tests__/pages/project/index.test.tsx
+  s_da4a9710fc2838::t_597cd9d3960ec9 10
+apps/web-app/src/components/Pagination.tsx
+  s_da4a9710fc2838::t_3543526a804185 1-65
+apps/web-app/src/libs/pagination.ts
+  s_da4a9710fc2838::t_41df5bae3d92d9 1-19
+apps/web-app/src/pages/blog/index.tsx
+  s_da4a9710fc2838::t_a211c148fe6f65 30-35,63,91,102,108-109,111-116,123,133,135-138,161,172,193-207,311,325,528,530-535,566,597-602
+apps/web-app/src/pages/project/index.tsx
+  s_da4a9710fc2838::t_274b0c010e5382 9-15,17,32-76,97,125-130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e30cbf58f5c40615281c9a0640bf2e0921856850",
+  "prompts": {},
+  "sessions": {
+    "s_da4a9710fc2838": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "40de50bd-acd5-481d-9113-0c7a8b0e52c2",
+        "model": "unknown"
+      },
+      "human_author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
