@@ -7,6 +7,7 @@ import { getContent } from '../../../src/libs/content'
 
 jest.mock('@giscus/react', () => jest.fn())
 jest.mock('remark-math', () => jest.fn())
+jest.mock('remark-gfm', () => jest.fn())
 jest.mock('rehype-katex', () => jest.fn())
 jest.mock('unist-util-visit', () => jest.fn())
 jest.mock('hast-util-to-string', () => jest.fn())

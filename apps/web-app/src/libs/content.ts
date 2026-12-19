@@ -248,9 +248,7 @@ function summarizeFrontmatter(
                 ? data.series_order
                 : undefined,
         translation:
-            typeof data.translation === 'string'
-                ? data.translation
-                : undefined,
+            typeof data.translation === 'string' ? data.translation : undefined,
         translationStandalone: data.translation_standalone === true,
         date: typeof data.date === 'string' ? data.date : undefined,
         title: typeof data.title === 'string' ? data.title : undefined,

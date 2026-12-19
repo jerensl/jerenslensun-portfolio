@@ -130,7 +130,11 @@ export default function Project({
                     >
                         <FontAwesomeIcon icon={faGithub} aria-hidden="true" />
                         View repository
-                        <FontAwesomeIcon icon={faExternalLinkAlt} aria-hidden="true" className="size-3" />
+                        <FontAwesomeIcon
+                            icon={faExternalLinkAlt}
+                            aria-hidden="true"
+                            className="size-3"
+                        />
                     </Link>
                 ) : null}
             </header>

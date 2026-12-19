@@ -48,7 +48,11 @@ const SeoHead: React.FC<{ seo: SeoResult; schemas: JsonLdSchema[] }> = ({
                 name="robots"
                 content={seo.noIndex ? 'noindex, nofollow' : 'follow, index'}
             />
-            <meta key="description" name="description" content={seo.description} />
+            <meta
+                key="description"
+                name="description"
+                content={seo.description}
+            />
             <link key="canonical" rel="canonical" href={seo.canonical} />
             <link
                 key="rss"
@@ -73,7 +77,11 @@ const SeoHead: React.FC<{ seo: SeoResult; schemas: JsonLdSchema[] }> = ({
                 property="og:description"
                 content={seo.description}
             />
-            <meta key="og:site_name" property="og:site_name" content={app.name} />
+            <meta
+                key="og:site_name"
+                property="og:site_name"
+                content={app.name}
+            />
             <meta key="og:type" property="og:type" content={seo.type} />
             <meta key="og:locale" property="og:locale" content={seo.ogLocale} />
             {seo.alternates
@@ -125,20 +133,36 @@ const SeoHead: React.FC<{ seo: SeoResult; schemas: JsonLdSchema[] }> = ({
             ))}
 
             {/* Twitter Graph Data */}
-            <meta key="twitter:card" name="twitter:card" content="summary_large_image" />
-            <meta key="twitter:site" name="twitter:site" content={siteMetadata.twitter} />
+            <meta
+                key="twitter:card"
+                name="twitter:card"
+                content="summary_large_image"
+            />
+            <meta
+                key="twitter:site"
+                name="twitter:site"
+                content={siteMetadata.twitter}
+            />
             <meta
                 key="twitter:creator"
                 name="twitter:creator"
                 content={siteMetadata.twitter}
             />
-            <meta key="twitter:title" name="twitter:title" content={seo.title} />
+            <meta
+                key="twitter:title"
+                name="twitter:title"
+                content={seo.title}
+            />
             <meta
                 key="twitter:description"
                 name="twitter:description"
                 content={seo.description}
             />
-            <meta key="twitter:image" name="twitter:image" content={seo.image} />
+            <meta
+                key="twitter:image"
+                name="twitter:image"
+                content={seo.image}
+            />
             <link key="icon" rel="icon" href="/favicon.ico" />
 
             {seo.alternates.map(({ hrefLang, href }) => (

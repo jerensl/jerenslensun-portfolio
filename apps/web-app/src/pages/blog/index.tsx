@@ -117,7 +117,6 @@ export default function Blog({
 
     const clearSearch = () => setQuery('')
 
-
     // Escape key clears filters and collapses the topic panel.
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
@@ -487,7 +486,7 @@ export default function Blog({
                                 <div className="flex flex-wrap items-center gap-3">
                                     <p
                                         role="status"
-                                            className="text-body-medium text-on-surface-variant"
+                                        className="text-body-medium text-on-surface-variant"
                                     >
                                         Showing {matchingPosts.length} of{' '}
                                         {languagePosts.length} {articleLabel} in{' '}
