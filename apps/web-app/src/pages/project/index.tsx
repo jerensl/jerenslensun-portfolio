@@ -6,7 +6,15 @@ import { IProjectMetadata } from '@/types/project'
 import { Grid } from '@/components/Grid'
 import { ContentCard } from '@/components/cards/Content'
 import { SectionHeader } from '@/components/SectionHeader'
+import { Pagination } from '@/components/Pagination'
+import {
+    CONTENT_PAGE_SIZE,
+    getPageItems,
+    parsePageNumber,
+} from '@/libs/pagination'
+import { useRouter } from 'next/router'
 import React from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 export const getStaticProps: GetStaticProps = async () => {
     const projects = await getContents<IProjectMetadata>('project')
@@ -21,6 +29,51 @@ export default function Project({
     projects,
     currentYear,
 }: InferGetStaticPropsType<typeof getStaticProps>): React.ReactElement {
+    const router = useRouter()
+    const [currentPage, setCurrentPage] = useState<number>(1)
+    const [isUrlReady, setIsUrlReady] = useState<boolean>(false)
+    const initializedFromUrl = useRef(false)
+    const totalPages = Math.ceil(projects.length / CONTENT_PAGE_SIZE)
+    const safeCurrentPage = Math.min(currentPage, Math.max(totalPages, 1))
+    const visibleProjects = useMemo(
+        () => getPageItems<IProjectMetadata>(projects, safeCurrentPage),
+        [projects, safeCurrentPage]
+    )
+
+    useEffect(() => {
+        if (initializedFromUrl.current || !router.isReady) return
+
+        initializedFromUrl.current = true
+        setCurrentPage(parsePageNumber(router.query?.page))
+        setIsUrlReady(true)
+    }, [router])
+
+    useEffect(() => {
+        if (!isUrlReady || typeof router.replace !== 'function') return
+
+        const nextPage = safeCurrentPage > 1 ? String(safeCurrentPage) : ''
+        const currentPageQuery =
+            typeof router.query?.page === 'string' ? router.query.page : ''
+
+        if (currentPageQuery === nextPage) return
+
+        const nextUrlQuery: Record<string, string> = {}
+        if (nextPage) nextUrlQuery.page = nextPage
+
+        void router.replace(
+            {
+                pathname: router.pathname || '/project',
+                query: nextUrlQuery,
+            },
+            undefined,
+            { shallow: true, scroll: false }
+        )
+    }, [isUrlReady, router, safeCurrentPage])
+
+    useEffect(() => {
+        if (currentPage !== safeCurrentPage) setCurrentPage(safeCurrentPage)
+    }, [currentPage, safeCurrentPage])
+
     return (
         <>
             <HeadComponent
@@ -41,7 +94,7 @@ export default function Project({
                             No project available.
                         </p>
                     )}
-                    {projects.map(
+                    {visibleProjects.map(
                         ({
                             slug,
                             title,
@@ -69,6 +122,12 @@ export default function Project({
                             )
                         }
                     )}
+                    <Pagination
+                        className="col-span-full"
+                        currentPage={safeCurrentPage}
+                        totalPages={totalPages}
+                        onPageChange={setCurrentPage}
+                    />
                 </Grid>
             </main>
             <div className="h-20 lg:h-32" />

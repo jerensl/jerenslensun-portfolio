@@ -27,6 +27,12 @@ import { Tag } from '@/components/chips/Tag'
 import { Button } from '@/components/buttons/Button'
 import { ContentCard } from '@/components/cards/Content'
 import { SectionHeader } from '@/components/SectionHeader'
+import { Pagination } from '@/components/Pagination'
+import {
+    CONTENT_PAGE_SIZE,
+    getPageItems,
+    parsePageNumber,
+} from '@/libs/pagination'
 import React from 'react'
 
 const DEFAULT_VISIBLE_TAGS = 8
@@ -54,6 +60,7 @@ export default function Blog({
     const [isUrlReady, setIsUrlReady] = useState<boolean>(false)
     const [showAllTags, setShowAllTags] = useState<boolean>(false)
     const [tagFilter, setTagFilter] = useState<string>('')
+    const [currentPage, setCurrentPage] = useState<number>(1)
     const [collapsedTagGroups, setCollapsedTagGroups] = useState<
         Record<string, boolean>
     >({})
@@ -81,6 +88,7 @@ export default function Blog({
             setSelectedTags(urlTags)
         }
 
+        setCurrentPage(parsePageNumber(router.query?.page))
         setIsUrlReady(true)
     }, [router])
 
@@ -91,19 +99,28 @@ export default function Blog({
 
         const nextQuery = query.trim()
         const nextTags = selectedTags.join(',')
+        const nextPage = currentPage > 1 ? String(currentPage) : ''
         const currentQuery =
             typeof router.query?.q === 'string' ? router.query.q : ''
         const currentTags = Array.isArray(router.query?.tags)
             ? router.query.tags.join(',')
             : (router.query?.tags ?? '')
+        const currentPageQuery =
+            typeof router.query?.page === 'string' ? router.query.page : ''
 
-        if (currentQuery === nextQuery && currentTags === nextTags) return
+        if (
+            currentQuery === nextQuery &&
+            currentTags === nextTags &&
+            currentPageQuery === nextPage
+        )
+            return
 
         const timeout = setTimeout(() => {
             const nextUrlQuery: Record<string, string> = {}
 
             if (nextQuery) nextUrlQuery.q = nextQuery
             if (nextTags) nextUrlQuery.tags = nextTags
+            if (nextPage) nextUrlQuery.page = nextPage
 
             void router.replace(
                 { pathname: router.pathname || '/blog', query: nextUrlQuery },
@@ -113,10 +130,12 @@ export default function Blog({
         }, 300)
 
         return () => clearTimeout(timeout)
-    }, [isUrlReady, query, selectedTags, router])
+    }, [currentPage, isUrlReady, query, selectedTags, router])
 
-    const clearSearch = () => setQuery('')
-
+    const clearSearch = () => {
+        setQuery('')
+        setCurrentPage(1)
+    }
 
     // Escape key clears filters and collapses the topic panel.
     useEffect(() => {
@@ -139,6 +158,7 @@ export default function Blog({
         setQuery('')
         setSelectedTags([])
         setTagFilter('')
+        setCurrentPage(1)
     }
 
     const toggleTag = (tag: string) => {
@@ -149,6 +169,7 @@ export default function Blog({
                 ? current.filter((selectedTag) => selectedTag !== normalizedTag)
                 : [...current, normalizedTag]
         )
+        setCurrentPage(1)
     }
 
     const toggleTagGroup = (groupId: string) => {
@@ -169,6 +190,21 @@ export default function Blog({
         () => filterPosts(languagePosts, query, selectedTags),
         [languagePosts, query, selectedTags]
     )
+    const totalPages = Math.ceil(matchingPosts.length / CONTENT_PAGE_SIZE)
+    const safeCurrentPage = Math.min(currentPage, Math.max(totalPages, 1))
+    const visiblePosts = useMemo(
+        () => getPageItems(matchingPosts, safeCurrentPage),
+        [matchingPosts, safeCurrentPage]
+    )
+    const firstVisiblePost =
+        visiblePosts.length > 0
+            ? (safeCurrentPage - 1) * CONTENT_PAGE_SIZE + 1
+            : 0
+    const lastVisiblePost = firstVisiblePost + visiblePosts.length - 1
+
+    useEffect(() => {
+        if (currentPage !== safeCurrentPage) setCurrentPage(safeCurrentPage)
+    }, [currentPage, safeCurrentPage])
 
     const allTags = useMemo(() => getTagSummary(languagePosts), [languagePosts])
 
@@ -272,6 +308,7 @@ export default function Blog({
                                     getOppositeLanguage(current)
                                 )
                                 clearFilters()
+                                setCurrentPage(1)
                             }}
                             label={getLanguageSwitchLabel(language)}
                         />
@@ -285,6 +322,7 @@ export default function Blog({
                             value={query}
                             onChange={(event) => {
                                 setQuery(event.target.value)
+                                setCurrentPage(1)
                             }}
                             onClear={clearSearch}
                         />
@@ -487,11 +525,14 @@ export default function Blog({
                                 <div className="flex flex-wrap items-center gap-3">
                                     <p
                                         role="status"
-                                            className="text-body-medium text-on-surface-variant"
+                                        className="text-body-medium text-on-surface-variant"
                                     >
-                                        Showing {matchingPosts.length} of{' '}
-                                        {languagePosts.length} {articleLabel} in{' '}
-                                        {getLanguageLabel(language)}
+                                        Showing{' '}
+                                        {visiblePosts.length > 0
+                                            ? `${firstVisiblePost}-${lastVisiblePost}`
+                                            : 0}{' '}
+                                        of {matchingPosts.length} {articleLabel}{' '}
+                                        in {getLanguageLabel(language)}
                                     </p>
                                     {hasFilters ? (
                                         <button
@@ -522,7 +563,7 @@ export default function Blog({
                             ) : null}
                         </div>
                     )}
-                    {matchingPosts.map(
+                    {visiblePosts.map(
                         ({
                             title,
                             description,
@@ -553,6 +594,12 @@ export default function Blog({
                             )
                         }
                     )}
+                    <Pagination
+                        className="col-span-full"
+                        currentPage={safeCurrentPage}
+                        totalPages={totalPages}
+                        onPageChange={setCurrentPage}
+                    />
                 </Grid>
             </main>
             <div className="h-20 lg:h-32" />
