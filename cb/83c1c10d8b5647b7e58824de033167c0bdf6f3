@@ -1,0 +1,30 @@
+apps/web-app/next.config.mjs
+  h_9f812b1c475224 1-4,10-28,38-40
+apps/web-app/src/constant/images.ts
+  h_9f812b1c475224 15-18,43-45,48
+docs/content-cli.md
+  h_9f812b1c475224 40-50,54,90,99-100,105,112,114,119,123-131,133,144-146,157-162
+packages/content/package.json
+  h_9f812b1c475224 21-22
+packages/content/src/cli.ts
+  h_9f812b1c475224 46-47,163-166,180-183,185,191,193,205,508,511-514,517
+packages/content/src/commands/scaffold-project.test.ts
+  h_9f812b1c475224 110-120
+packages/content/src/commands/scaffold-project.ts
+  h_9f812b1c475224 3,8,33-40,68,78,80-95,97-98,100-109,111-114,116-117
+packages/content/src/sync.test.ts
+  h_9f812b1c475224 85-88,217-240,309-376
+packages/content/templates/project.md
+  h_9f812b1c475224 1-70
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cb83c1c10d8b5647b7e58824de033167c0bdf6f3",
+  "prompts": {},
+  "humans": {
+    "h_9f812b1c475224": {
+      "author": "Jerens Lensun <jerensslensun@gmail.com>"
+    }
+  }
+}
