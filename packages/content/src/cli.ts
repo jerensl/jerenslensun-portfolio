@@ -551,6 +551,8 @@ Conventions:
   contents/images/<type>/<slug>/chart.webp   inline image
   contents/images/shared/speed.webp          shared asset, referenced as
                                              cover: shared/speed.webp
+  contents/images/about/profile.webp         custom images, mirrored to
+                                             /media/about/profile.webp
 
 Environment:
   IMAGEKIT_PRIVATE_KEY   uploads only; never needed by CI
