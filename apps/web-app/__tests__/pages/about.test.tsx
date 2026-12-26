@@ -1,6 +1,7 @@
 /**
  */
 import React from 'react'
+import { fireEvent, waitFor, within } from '@testing-library/react'
 import { render } from '../../__mocks__/utils/test-providers'
 import About from '@/pages/about'
 
@@ -26,6 +27,83 @@ describe('About', () => {
         expect(
             getByRole('link', { name: /Read the Meshery case study/i })
         ).toHaveAttribute('href', '/project/meshery')
+    })
+
+    it('shows the career milestones in an accessible timeline', () => {
+        const { getByRole } = render(<About />)
+        const timeline = getByRole('list', { name: 'Career milestones' })
+
+        expect(within(timeline).getAllByRole('listitem')).toHaveLength(5)
+        expect(
+            within(timeline).getByRole('heading', {
+                name: 'Servo',
+            })
+        ).toBeInTheDocument()
+        expect(
+            within(timeline).getByRole('heading', {
+                name: 'Continuing with Servo',
+            })
+        ).toBeInTheDocument()
+        expect(
+            within(timeline).getByText(
+                /Contributed frontend features and developer tooling to Modelina as an open-source volunteer/i
+            )
+        ).toBeInTheDocument()
+    })
+
+    it('shows a navigable conference photo carousel', async () => {
+        const { getByRole, getByText, queryByRole } = render(<About />)
+        const carousel = getByRole('region', { name: 'Conference photos' })
+
+        expect(
+            getByRole('heading', { name: 'Open source, in person' })
+        ).toBeInTheDocument()
+        expect(getByText('Open Source Summit Japan 2025')).toBeInTheDocument()
+        expect(
+            getByText('Toranomon Hills Mori Tower · Tokyo, Japan')
+        ).toBeInTheDocument()
+        expect(
+            within(carousel).getAllByRole('button', {
+                name: /^(Open|Show) photo/,
+            })
+        ).toHaveLength(7)
+        expect(
+            within(carousel).getByRole('button', {
+                name: /Open photo 1 of 7 full screen: Beast Kingdom Iron Man/,
+            })
+        ).toHaveAttribute('aria-current', 'true')
+
+        fireEvent.click(getByRole('button', { name: 'Next photo' }))
+
+        expect(
+            getByRole('heading', { name: 'Tokyo after dark' })
+        ).toBeInTheDocument()
+        expect(
+            within(carousel).getByRole('button', {
+                name: /Open photo 2 of 7 full screen: Tokyo after dark/,
+            })
+        ).toHaveAttribute('aria-current', 'true')
+
+        fireEvent.click(
+            within(carousel).getByRole('button', {
+                name: /Open photo 2 of 7 full screen: Tokyo after dark/,
+            })
+        )
+
+        expect(
+            getByRole('dialog', { name: 'Full screen photo: Tokyo after dark' })
+        ).toBeInTheDocument()
+        expect(
+            getByRole('img', {
+                name: /A Tokyo street at night between illuminated office towers/,
+            })
+        ).toBeInTheDocument()
+
+        fireEvent.keyDown(document, { key: 'Escape' })
+
+        await waitFor(() => {
+            expect(queryByRole('dialog')).not.toBeInTheDocument()
+        })
     })
 
     it('offers recruiter-focused email and resume links', () => {
