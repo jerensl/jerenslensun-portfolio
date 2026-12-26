@@ -143,9 +143,8 @@ test('does not create the public/media mirror during a dry run', async () => {
     })
 })
 
-test('mirrors only top-level image files, skipping nested and non-image entries', async () => {
+test('mirrors top-level image files while skipping non-image entries', async () => {
     await writeImage('keep.webp', IMAGE_BYTES)
-    await writeImage(path.join('nested', 'deep.webp'), IMAGE_BYTES)
     await writeFile(path.join(imagesDir(), 'notes.txt'), 'not an image')
 
     await syncAll({ upload: false, offline: true, dryRun: false })
@@ -155,9 +154,6 @@ test('mirrors only top-level image files, skipping nested and non-image entries'
     assert.equal(Buffer.compare(mirrored, IMAGE_BYTES), 0)
 
     await assert.rejects(stat(path.join(mediaDir(), 'notes.txt')), {
-        code: 'ENOENT',
-    })
-    await assert.rejects(stat(path.join(mediaDir(), 'nested')), {
         code: 'ENOENT',
     })
 })
@@ -174,6 +170,33 @@ test('succeeds with an unchanged summary when contents/images is absent', async 
         warnings: [],
     })
     await assert.rejects(stat(mediaDir()), { code: 'ENOENT' })
+})
+
+test('mirrors custom image folders recursively while preserving their paths', async () => {
+    const source = path.join(imagesDir(), 'about', 'team', 'portrait.webp')
+
+    await mkdir(path.dirname(source), { recursive: true })
+    await writeFile(source, IMAGE_BYTES)
+    await writeFile(path.join(imagesDir(), 'about', 'notes.txt'), 'not an image')
+
+    const summary = await syncAll({ upload: false, offline: true, dryRun: false })
+    const mirrored = await readFile(
+        path.join(mediaDir(), 'about', 'team', 'portrait.webp')
+    )
+
+    assert.equal(Buffer.compare(mirrored, IMAGE_BYTES), 0)
+    assert.deepEqual(summary, {
+        posts: 0,
+        assets: 0,
+        uploaded: 0,
+        local: 0,
+        changed: 0,
+        warnings: [],
+    })
+    await assert.rejects(
+        stat(path.join(mediaDir(), 'about', 'notes.txt')),
+        { code: 'ENOENT' }
+    )
 })
 
 test('uploads each top-level image to ImageKit when upload is enabled with a key', async () => {
@@ -209,6 +232,37 @@ test('uploads each top-level image to ImageKit when upload is enabled with a key
 
     const mirrored = await readFile(
         path.join(mediaDir(), 'illustration-landing-page.webp')
+    )
+
+    assert.equal(Buffer.compare(mirrored, IMAGE_BYTES), 0)
+})
+
+test('uploads custom-folder images to matching ImageKit folders', async () => {
+    const source = path.join(imagesDir(), 'about', 'team', 'portrait.webp')
+
+    await mkdir(path.dirname(source), { recursive: true })
+    await writeFile(source, IMAGE_BYTES)
+    process.env.IMAGEKIT_PRIVATE_KEY = TEST_PRIVATE_KEY
+
+    const summary = await syncAll({ upload: true, offline: false, dryRun: false })
+
+    assert.equal(fetchCalls.length, 1)
+    assert.deepEqual(uploadedFileNames(), ['portrait.webp'])
+    assert.equal(
+        (fetchCalls[0].init.body as FormData).get('folder'),
+        '/about/team'
+    )
+    assert.deepEqual(summary, {
+        posts: 0,
+        assets: 0,
+        uploaded: 1,
+        local: 0,
+        changed: 0,
+        warnings: [],
+    })
+
+    const mirrored = await readFile(
+        path.join(mediaDir(), 'about', 'team', 'portrait.webp')
     )
 
     assert.equal(Buffer.compare(mirrored, IMAGE_BYTES), 0)

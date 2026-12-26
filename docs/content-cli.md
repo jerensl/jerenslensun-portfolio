@@ -42,6 +42,13 @@ filename, run `pnpm content sync --upload`. The sync compares file hashes,
 uploads changed contents to a new hash-versioned ImageKit path, and updates
 `meta.json` to use that path. Upload remains opt-in; `--offline` suppresses it.
 
+Custom image folders directly under
+`packages/content-data/contents/images/` are also discovered recursively. For
+example, `contents/images/about/team/profile.webp` is mirrored locally to
+`apps/web-app/public/media/about/team/profile.webp` and, with `--upload`, sent
+to the matching `/about/team` ImageKit folder. The built-in `blog`, `project`,
+and `shared` folders retain their existing handling.
+
 For the landing-page image, replace
 `packages/content-data/contents/images/illustration-landing-page.webp`, then
 run `pnpm content sync --upload` and rebuild/redeploy the static site. The

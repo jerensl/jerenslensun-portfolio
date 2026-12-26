@@ -5,9 +5,11 @@ import {
     buildLocalPath,
     copyInto,
     inspectImage,
+    isImageFile,
     listImageFiles,
     readAssetFile,
     sha256,
+    writeBuffer,
 } from './assets.js'
 import {
     hasUploadCredentials,
@@ -133,9 +135,101 @@ export async function syncAll(options: SyncOptions): Promise<SyncSummary> {
                 summary.uploaded += 1
             }
         }
+
+        await syncCustomImageFolders({
+            imagesDir: paths.images,
+            publicMedia: paths.publicMedia,
+            upload: canUpload && hasKey,
+            summary,
+        })
     }
 
     return summary
+}
+
+interface CustomImageFolderContext {
+    imagesDir: string
+    publicMedia: string
+    upload: boolean
+    summary: SyncSummary
+}
+
+async function syncCustomImageFolders(
+    context: CustomImageFolderContext
+): Promise<void> {
+    let entries: import('node:fs').Dirent[]
+
+    try {
+        entries = await fs.readdir(context.imagesDir, { withFileTypes: true })
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+            return
+        }
+
+        throw error
+    }
+
+    const reservedFolders = new Set(['blog', 'project', 'shared'])
+    const folders = entries
+        .filter(
+            (entry) =>
+                entry.isDirectory() && !reservedFolders.has(entry.name)
+        )
+        .map((entry) => entry.name)
+        .sort()
+
+    for (const folder of folders) {
+        const folderPath = path.join(context.imagesDir, folder)
+
+        for (const file of await listImageFilesRecursively(folderPath)) {
+            const buffer = await readAssetFile(folderPath, file)
+            const destination = path.join(context.publicMedia, folder, file)
+
+            await writeBuffer(destination, buffer)
+
+            if (context.upload) {
+                const relativeFile = path
+                    .join(folder, file)
+                    .split(path.sep)
+                    .join(path.posix.sep)
+                const imageKitFolder = path.posix.dirname(relativeFile)
+
+                await uploadAsset({
+                    buffer,
+                    fileName: path.basename(file),
+                    folder: `/${imageKitFolder}`,
+                    mimeType: mimeTypeFor(file),
+                })
+
+                context.summary.uploaded += 1
+            }
+        }
+    }
+}
+
+async function listImageFilesRecursively(
+    directory: string,
+    prefix = ''
+): Promise<string[]> {
+    const entries = await fs.readdir(directory, { withFileTypes: true })
+    const files: string[] = []
+
+    for (const entry of entries) {
+        const relativePath = path.join(prefix, entry.name)
+
+        if (entry.isDirectory()) {
+            files.push(
+                ...(await listImageFilesRecursively(
+                    path.join(directory, entry.name),
+                    relativePath
+                ))
+            )
+        } else if (entry.isFile() && isImageFile(entry.name)) {
+            files.push(relativePath)
+        }
+    }
+
+    return files.sort()
 }
 
 interface SyncContext {
