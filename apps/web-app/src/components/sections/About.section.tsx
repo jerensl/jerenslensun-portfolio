@@ -2,6 +2,8 @@ import * as React from 'react'
 import { Grid } from '../Grid'
 import { SectionHeader } from '../SectionHeader'
 import { StandardLink } from '../links/StandardLink'
+import { AboutTimeline } from './AboutTimeline'
+import { AboutConferenceCarousel } from './AboutConferenceCarousel'
 
 export const AboutSection = (): React.ReactElement => {
     return (
@@ -22,9 +24,9 @@ export const AboutSection = (): React.ReactElement => {
                         Open-source contributor to Servo
                     </p>
                     <p className="mt-2 text-body-medium text-on-surface-variant">
-                        I joined through Outreachy in 2025 to improve CI
-                        tooling, then continued contributing to browser
-                        internals and developer tools.
+                        I completed a three-month Outreachy internship in 2025
+                        focused on CI tooling, then continued with Servo as a
+                        regular open-source contributor.
                     </p>
                     <p className="mt-4 text-label-medium uppercase tracking-[0.12em] text-on-surface-variant">
                         Part-time study
@@ -38,23 +40,8 @@ export const AboutSection = (): React.ReactElement => {
 
             <div className="col-span-full flex flex-col gap-4 text-body-large text-on-surface-variant lg:col-span-7">
                 <h2 className="text-title-large font-medium text-on-surface">
-                    How I got here
+                    Beyond the milestones
                 </h2>
-                <p>
-                    I began with frontend development as a ReactJS intern at
-                    SoftwareSeni, then contributed to frontend features and
-                    developer tooling in AsyncAPI&apos;s Modelina project. In
-                    2024, I joined CNCF&apos;s Meshery project as an LFX Mentee,
-                    working on Playwright end-to-end tests, GitHub Actions
-                    reporting, and contributor documentation.
-                </p>
-                <p>
-                    In 2025, I joined Servo through Outreachy to improve CI
-                    feedback and Python type checking. I continued as an
-                    open-source contributor, moving into web-platform behavior
-                    across script bindings, the DOM, IndexedDB, and DevTools. I
-                    want to deepen that work in layout, paint, and rendering.
-                </p>
                 <p className="text-body-medium">
                     Away from work, I enjoy watching football.
                 </p>
@@ -64,6 +51,10 @@ export const AboutSection = (): React.ReactElement => {
                 </p>
             </div>
 
+            <AboutTimeline />
+
+            <AboutConferenceCarousel />
+
             <div className="col-span-full">
                 <h2 className="text-headline-small font-medium text-on-surface">
                     Selected work
@@ -71,7 +62,8 @@ export const AboutSection = (): React.ReactElement => {
                 <div className="mt-5 grid gap-4 md:grid-cols-2">
                     <article className="rounded-lg bg-surface-container-low p-5">
                         <p className="text-label-medium uppercase tracking-[0.12em] text-primary">
-                            Servo · Outreachy 2025, then open source
+                            Servo · 3-month Outreachy internship, then open
+                            source
                         </p>
                         <h3 className="mt-2 text-title-large font-medium text-on-surface">
                             From CI tooling to browser features
