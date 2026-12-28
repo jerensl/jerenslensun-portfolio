@@ -62,16 +62,27 @@ describe('About', () => {
         expect(
             getByText('Toranomon Hills Mori Tower · Tokyo, Japan')
         ).toBeInTheDocument()
+        const photoButtons = carousel.querySelectorAll<HTMLButtonElement>(
+            'button[aria-label^="Open photo"]'
+        )
+
+        expect(photoButtons).toHaveLength(7)
+        expect(photoButtons[0]).toBeEnabled()
+        expect(photoButtons[1]).toBeDisabled()
         expect(
             within(carousel).getAllByRole('button', {
                 name: /^(Open|Show) photo/,
             })
-        ).toHaveLength(7)
+        ).toHaveLength(1)
         expect(
             within(carousel).getByRole('button', {
                 name: /Open photo 1 of 7 full screen: Beast Kingdom Iron Man/,
             })
         ).toHaveAttribute('aria-current', 'true')
+
+        fireEvent.click(photoButtons[1])
+
+        expect(queryByRole('dialog')).not.toBeInTheDocument()
 
         fireEvent.click(getByRole('button', { name: 'Next photo' }))
 
