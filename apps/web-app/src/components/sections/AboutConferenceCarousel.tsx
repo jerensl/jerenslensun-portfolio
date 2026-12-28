@@ -9,8 +9,8 @@ const photos = [
         orientation: 'portrait',
         title: 'Beast Kingdom Iron Man',
         description:
-            'A close-up with the Iron Man figure at Beast Kingdom in Tokyo.',
-        alt: 'Conference attendee beside an Iron Man figure at Beast Kingdom in Tokyo.',
+            'I took this photo at the Beast Kingdom display in a Taiwan airport, wearing the event hoodie.',
+        alt: 'Conference attendee wearing the event hoodie beside an Iron Man figure at a Beast Kingdom display in a Taiwan airport.',
     },
     {
         src: 'about/IMG_20251210_170618864_HDR_PCT.jpg?updatedAt=1798305261080',
@@ -191,7 +191,9 @@ export const AboutConferenceCarousel = (): React.ReactElement => {
                             <motion.button
                                 key={photo.src}
                                 type="button"
+                                disabled={!isActive}
                                 aria-label={`Open photo ${index + 1} of ${photos.length} full screen: ${photo.title}. ${photo.alt}`}
+                                aria-hidden={!isActive}
                                 aria-current={isActive ? 'true' : undefined}
                                 title="Open photo full screen"
                                 onClick={(event) => {
@@ -219,7 +221,9 @@ export const AboutConferenceCarousel = (): React.ReactElement => {
                                     ease: 'easeInOut',
                                 }}
                                 tabIndex={isActive ? 0 : -1}
-                                className="absolute left-1/2 top-1/2 w-[min(48vw,calc(100%_-_5rem),30vh,16rem)] overflow-hidden rounded-2xl bg-surface-container-low shadow-elevation-2 focus-visible:z-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                className={`absolute left-1/2 top-1/2 w-[min(48vw,calc(100%_-_5rem),30vh,16rem)] overflow-hidden rounded-2xl bg-surface-container-low shadow-elevation-2 focus-visible:z-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                                    isActive ? '' : 'pointer-events-none'
+                                }`}
                                 style={{
                                     zIndex: isActive ? 20 : 10,
                                     aspectRatio:
