@@ -9,8 +9,8 @@ const photos = [
         orientation: 'portrait',
         title: 'Beast Kingdom Iron Man',
         description:
-            'I took this photo at the Beast Kingdom display in a Taiwan airport, wearing the event hoodie.',
-        alt: 'Conference attendee wearing the event hoodie beside an Iron Man figure at a Beast Kingdom display in a Taiwan airport.',
+            'I took this photo at the Beast Kingdom display in a Taiwan Taoyuan International airport, wearing the event hoodie.',
+        alt: 'Conference attendee wearing the event hoodie beside an Iron Man figure at a Beast Kingdom display in a Taiwan Taoyuan International airport.',
     },
     {
         src: 'about/IMG_20251210_170618864_HDR_PCT.jpg?updatedAt=1798305261080',
@@ -31,18 +31,18 @@ const photos = [
     {
         src: 'about/IMG_20251210_170215088_HDR_PCT.jpeg?updatedAt=1798305253822',
         orientation: 'portrait',
-        title: 'Tokyo Tower at night',
+        title: 'Under the illuminated sculpture',
         description:
-            'Tokyo Tower rising above the streets on a night in the city.',
-        alt: 'Tokyo Tower illuminated above a city street at night.',
+            'A conference-night portrait beneath an illuminated sculpture at Toranomon Hills.',
+        alt: 'Conference attendee standing beneath an illuminated sculpture at Toranomon Hills in Tokyo.',
     },
     {
         src: 'about/IMG_20251210_004735074_HDR_PCT.jpg?updatedAt=1798305249000',
         orientation: 'portrait',
-        title: 'Summit credentials',
+        title: 'Tokyo Tower at night',
         description:
-            'An Open Source Summit Japan attendee badge and event lanyard.',
-        alt: 'Open Source Summit Japan attendee badge and event lanyard.',
+            'Tokyo Tower rising above the streets on a night in the city.',
+        alt: 'Tokyo Tower illuminated above a city street at night.',
     },
     {
         src: 'about/IMG_20251208_163058742_HDR_PCT.jpg?updatedAt=1798305245830',
@@ -55,10 +55,10 @@ const photos = [
     {
         src: 'about/IMG_20251208_085030400_HDR_PCT.jpg?updatedAt=1798305232731',
         orientation: 'portrait',
-        title: 'Under the illuminated sculpture',
+        title: 'Summit credentials',
         description:
-            'A conference-night portrait beneath an illuminated sculpture at Toranomon Hills.',
-        alt: 'Conference attendee standing beneath an illuminated sculpture at Toranomon Hills in Tokyo.',
+            'An Open Source Summit Japan attendee badge and event lanyard.',
+        alt: 'Open Source Summit Japan attendee badge and event lanyard.',
     },
 ]
 

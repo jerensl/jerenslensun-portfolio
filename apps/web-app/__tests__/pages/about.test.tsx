@@ -139,7 +139,7 @@ describe('About', () => {
             )
         ).toBeInTheDocument()
         const footballInterest = getByText(
-            'Away from work, I enjoy watching football.'
+            'Away from work, I enjoy watching Manchester United.'
         )
         const engineeringValue = getByText(
             /In my work, I care about durable design/
