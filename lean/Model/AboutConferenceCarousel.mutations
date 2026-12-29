@@ -1,0 +1,59 @@
+# Mutations for mutate.py. Each one swaps a piece of AboutConferenceCarousel.lean
+# for a plausible bug. The text after `- ` must occur exactly once in the model
+# outside comments; `+ ` lines replace it. mutate.py reports the declarations
+# that fail on each, and every public theorem's proof in
+# AboutConferenceCarousel.statements must fail on one.
+
+mutation invariant admits an index equal to the photo count
+- def Invariant (s : State) : Prop :=
+-   0 < s.count ∧ s.activeIndex < s.count
++ def Invariant (s : State) : Prop :=
++   0 < s.count ∧ s.activeIndex ≤ s.count
+
+mutation init starts on the second photo
+- def init (count : Nat) : State := ⟨0, count⟩
++ def init (count : Nat) : State := ⟨1, count⟩
+
+mutation move steps without wrapping
+-       (((s.activeIndex : Int) + direction + (s.count : Int)) % (s.count : Int)).toNat }
++       (((s.activeIndex : Int) + direction + (s.count : Int))).toNat }
+
+mutation move steps in the wrong direction
+-       (((s.activeIndex : Int) + direction + (s.count : Int)) % (s.count : Int)).toNat }
++       (((s.activeIndex : Int) - direction + (s.count : Int)) % (s.count : Int)).toNat }
+
+mutation offset treats the half-turn tie as negative
+-   if distance s index > s.count / 2 then
++   if distance s index ≥ s.count / 2 then
+
+mutation offset forgets to subtract the photo count
+-     (distance s index : Int) - (s.count : Int)
++     (distance s index : Int)
+
+mutation offset subtracts half the photo count
+-     (distance s index : Int) - (s.count : Int)
++     (distance s index : Int) - ((s.count / 2 : Nat) : Int)
+
+mutation offset adds one on the positive side
+-   else
+-     (distance s index : Int)
++   else
++     (distance s index : Int) + 1
+
+mutation isActive checks for a one offset
+- def isActive (s : State) (index : Nat) : Bool :=
+-   offset s index == 0
++ def isActive (s : State) (index : Nat) : Bool :=
++   offset s index == 1
+
+mutation x uses a one-percent wrong spacing
+-   -50 + offset s index * 85
++   -50 + offset s index * 86
+
+mutation x shifts the active photo off center
+-   -50 + offset s index * 85
++   -51 + offset s index * 85
+
+mutation x ignores the offset
+-   -50 + offset s index * 85
++   -50 + offset s index * 0

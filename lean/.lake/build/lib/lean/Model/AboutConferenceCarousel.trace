@@ -1,0 +1,50 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["97d6f43cc8c6cb4e.olean"],
+  "m": false,
+  "i": "9e2eff331e9bbf36.ilean",
+  "c": "af8e933620c1ab57.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/jerensl/Projects/jerenslensun-portofolio/lean/.lake/build/lib/lean /home/jerensl/Projects/jerenslensun-portofolio/.swarm/formal-verify/elan-home/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/jerensl/Projects/jerenslensun-portofolio/lean/Model/AboutConferenceCarousel.lean -o /home/jerensl/Projects/jerenslensun-portofolio/lean/.lake/build/lib/lean/Model/AboutConferenceCarousel.olean -i /home/jerensl/Projects/jerenslensun-portofolio/lean/.lake/build/lib/lean/Model/AboutConferenceCarousel.ilean -c /home/jerensl/Projects/jerenslensun-portofolio/lean/.lake/build/ir/Model/AboutConferenceCarousel.c --setup /home/jerensl/Projects/jerenslensun-portofolio/lean/.lake/build/ir/Model/AboutConferenceCarousel.setup.json --json",
+   "level": "trace"},
+  {"message": "Model/AboutConferenceCarousel.lean:127:0: []", "level": "info"},
+  {"message": "Model/AboutConferenceCarousel.lean:154:0: []", "level": "info"},
+  {"message":
+   "Model/AboutConferenceCarousel.lean:164:0: [{ activeIndex := 0, count := 12 },\n { activeIndex := 1, count := 12 },\n { activeIndex := 11, count := 12 },\n { activeIndex := 2, count := 12 },\n { activeIndex := 10, count := 12 },\n { activeIndex := 3, count := 12 },\n { activeIndex := 9, count := 12 },\n { activeIndex := 4, count := 12 },\n { activeIndex := 8, count := 12 },\n { activeIndex := 5, count := 12 },\n { activeIndex := 7, count := 12 },\n { activeIndex := 6, count := 12 }]",
+   "level": "info"},
+  {"message":
+   "Model/AboutConferenceCarousel.lean:408:67: Variable name `hi` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hi\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "Model/AboutConferenceCarousel.lean:441:68: Variable name `hkpos` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hkpos\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "Model/AboutConferenceCarousel.lean:442:5: Variable name `hs` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hs\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "Model/AboutConferenceCarousel.lean:442:24: Variable name `hi` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hi\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`",
+   "level": "warning"},
+  {"message":
+   "Model/AboutConferenceCarousel.lean:573:0: VECTORS 21 hand-picked, 1000 generated\nVECTOR count=1 active=0 index=0 dir=1 moved=0 distance=0 offset=0 isActive=true x=-50\nVECTOR count=1 active=0 index=0 dir=-1 moved=0 distance=0 offset=0 isActive=true x=-50\nVECTOR count=2 active=0 index=0 dir=1 moved=1 distance=0 offset=0 isActive=true x=-50\nVECTOR count=2 active=0 index=1 dir=-1 moved=1 distance=1 offset=1 isActive=false x=35\nVECTOR count=2 active=1 index=0 dir=1 moved=0 distance=1 offset=1 isActive=false x=35\nVECTOR count=2 active=1 index=1 dir=-1 moved=0 distance=0 offset=0 isActive=true x=-50\nVECTOR count=3 active=0 index=2 dir=-1 moved=2 distance=2 offset=-1 isActive=false x=-135\nVECTOR count=3 active=1 index=0 dir=-1 moved=0 distance=2 offset=-1 isActive=false x=-135\nVECTOR count=4 active=0 index=2 dir=1 moved=1 distance=2 offset=2 isActive=false x=120\nVECTOR count=4 active=0 index=3 dir=-1 moved=3 distance=3 offset=-1 isActive=false x=-135\nVECTOR count=4 active=3 index=0 dir=1 moved=0 distance=1 offset=1 isActive=false x=35\nVECTOR count=12 active=0 index=0 dir=1 moved=1 distance=0 offset=0 isActive=true x=-50\nVECTOR count=12 active=0 index=11 dir=-1 moved=11 distance=11 offset=-1 isActive=false x=-135\nVECTOR count=12 active=0 index=6 dir=1 moved=1 distance=6 offset=6 isActive=false x=460\nVECTOR count=12 active=0 index=7 dir=-1 moved=11 distance=7 offset=-5 isActive=false x=-475\nVECTOR count=12 active=6 index=0 dir=1 moved=7 distance=6 offset=6 isActive=false x=460\nVECTOR count=12 active=6 index=6 dir=-1 moved=5 distance=0 offset=0 isActive=true x=-50\nVECTOR count=12 active=11 index=11 dir=1 moved=0 distance=0 offset=0 isActive=true x=-50\nVECTOR count=12 active=11 index=0 dir=-1 moved=10 distance=1 offset=1 isActive=false x=35\nVECTOR count=13 active=0 index=6 dir=1 moved=1 distance=6 offset=6 isActive=false x=460\nVECTOR count=13 active=0 index=7 dir=-1 moved=12 distance=7 offset=-6 isActive=false x=-560",
+   "level": "info"}],
+ "inputs":
+ [["deps",
+   [["model/Model:extraDep", "3bbcb9642bf89ff6"],
+    ["imports", "00000000000006bb"]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.37.1, commit 6be762c4573d467cf3159beda61a8e74cc269a36",
+   "485c9e081f019b16"],
+  ["/home/jerensl/Projects/jerenslensun-portofolio/lean/Model/AboutConferenceCarousel.lean",
+   "3b43cc21d3a8c2a5"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: Model.AboutConferenceCarousel", "7b062f0f044ba235"],
+  ["Package.id?: (some model)", "d9a572bdede10bc3"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "23507a1870bcda60"}

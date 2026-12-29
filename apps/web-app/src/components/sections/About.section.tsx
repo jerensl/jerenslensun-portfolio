@@ -43,7 +43,7 @@ export const AboutSection = (): React.ReactElement => {
                     Beyond the milestones
                 </h2>
                 <p className="text-body-medium">
-                    Away from work, I enjoy watching football.
+                    Away from work, I enjoy watching Manchester United.
                 </p>
                 <p className="text-body-medium">
                     In my work, I care about durable design: systems that stay

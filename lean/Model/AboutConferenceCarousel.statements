@@ -1,0 +1,392 @@
+{
+  "format": 2,
+  "toolchain": "leanprover/lean4:v4.37.1",
+  "module": "Model.AboutConferenceCarousel",
+  "declarations": [
+    {
+      "name": "AboutConferenceCarousel.Invariant",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Prop",
+      "typeHash": "d7696087e872960e4d20012f7a8765d903448ebb40e5a7f0539740b1148f75ee",
+      "valueHash": "690eb302d34b93c73fb16438468d35da58fdd5c115782600a6a412b836e60046"
+    },
+    {
+      "name": "AboutConferenceCarousel.OffsetSpec",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Nat → Prop",
+      "typeHash": "eb02512cdc815f16d84de2175af802ea9ac84ba91f4feeef8180588c3690c007",
+      "valueHash": "7bd12a9a6f66f31401dac5603ae48ab277fc158a2b6b803694de5acbde9c5201"
+    },
+    {
+      "name": "AboutConferenceCarousel.Query",
+      "kind": "definition",
+      "type": "Type",
+      "typeHash": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "valueHash": "d7529672bda026d8fc7ec126ffd445dac61e6b41690556d5b039bd94acc1ed33"
+    },
+    {
+      "name": "AboutConferenceCarousel.State",
+      "kind": "inductive",
+      "type": "Type",
+      "typeHash": "7051ab654d793c216d744f7920d98d672357a0efa67248ee75d146d668f60997",
+      "valueHash": "edd4c2c0db85b6480598188e6305d0c1e985d09f621c9cbc02981734f8c55083"
+    },
+    {
+      "name": "AboutConferenceCarousel.State.activeIndex",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Nat",
+      "typeHash": "a5fab99889a02debf2df770eec7588f6ad615eb022fa36a37c07ead6b684dee2",
+      "valueHash": "7d4549e1af272a2e6fa46f8fc1c0060013b585b8de74696e0627a20f921f3874"
+    },
+    {
+      "name": "AboutConferenceCarousel.State.casesOn",
+      "kind": "definition",
+      "type": "{motive : AboutConferenceCarousel.State → Sort u} → (t : AboutConferenceCarousel.State) → ((activeIndex count : Nat) → motive { activeIndex := activeIndex, count := count }) → motive t",
+      "typeHash": "c40b43f6378df89b4bf798000f4089a73c737a73cd48a7cdf9af51a13eecfc29",
+      "valueHash": "19445c3ea24097fb4490315e1be41b2ba5c3941bab6c12dcf77fec71f921ff37"
+    },
+    {
+      "name": "AboutConferenceCarousel.State.count",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Nat",
+      "typeHash": "a5fab99889a02debf2df770eec7588f6ad615eb022fa36a37c07ead6b684dee2",
+      "valueHash": "98dcaf20430862e4cdcde83b52ccb5cf7bd0f10f6f4f3d26b2c39d28695ab92c"
+    },
+    {
+      "name": "AboutConferenceCarousel.State.ctorIdx",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Nat",
+      "typeHash": "30ef331778f643a8f4ad57c8e43bd52e3ebdcf5cce562a4d4fed2f95cafea4ac",
+      "valueHash": "879e41442fd23ae1001b7435cbee3073ed4d91d1bb3edf481e61cf869503cef9"
+    },
+    {
+      "name": "AboutConferenceCarousel.State.mk",
+      "kind": "constructor",
+      "type": "Nat → Nat → AboutConferenceCarousel.State",
+      "typeHash": "fcc30fc74ea88b67e544867e6952df86e9f0d2121b4cf3eae0b1e5e8f30e2bcf",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.State.mk.inj",
+      "kind": "theorem",
+      "type": "∀ {activeIndex count activeIndex_1 count_1 : Nat}, { activeIndex := activeIndex, count := count } = { activeIndex := activeIndex_1, count := count_1 } → activeIndex = activeIndex_1 ∧ count = count_1",
+      "typeHash": "4dfac51f1489439ebb119b1006f625eed84e11b7e3edef918b4202c663dfcbd5",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.State.mk.injEq",
+      "kind": "theorem",
+      "type": "∀ (activeIndex count activeIndex_1 count_1 : Nat), ({ activeIndex := activeIndex, count := count } = { activeIndex := activeIndex_1, count := count_1 }) = (activeIndex = activeIndex_1 ∧ count = count_1)",
+      "typeHash": "c1385b77d9dfa1efd1b7e304ba1280bc5e5ab65b251d8ded381e9a77bc77473c",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.State.mk.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort u} → {activeIndex count activeIndex' count' : Nat} → { activeIndex := activeIndex, count := count } = { activeIndex := activeIndex', count := count' } → (activeIndex = activeIndex' → count = count' → P) → P",
+      "typeHash": "c0ccfe43adb214898334347e9d97cbcbd570a302c50138ce456da04de70b2db7",
+      "valueHash": "3f6db3300f375c9c7346862f2dd16a9af6160a9ba3d21d658015528433318b96"
+    },
+    {
+      "name": "AboutConferenceCarousel.State.mk.sizeOf_spec",
+      "kind": "theorem",
+      "type": "∀ (activeIndex count : Nat), sizeOf { activeIndex := activeIndex, count := count } = 1 + sizeOf activeIndex + sizeOf count",
+      "typeHash": "22a5adb9fb925137a7d153a25a324d67f1fdd51dd91d34cae48503ed087a3bb6",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.State.noConfusion",
+      "kind": "definition",
+      "type": "{P : Sort u} → {t t' : AboutConferenceCarousel.State} → t = t' → AboutConferenceCarousel.State.noConfusionType P t t'",
+      "typeHash": "e4710c5a8d773db64a47195eb32d93d8d9cd63ef45d945622ef8fe5b293ab4a0",
+      "valueHash": "7815c79aea279292882fe7eeb39b5add6e57dd80bf646bcc60b69aea645ab0f6"
+    },
+    {
+      "name": "AboutConferenceCarousel.State.noConfusionType",
+      "kind": "definition",
+      "type": "Sort u → AboutConferenceCarousel.State → AboutConferenceCarousel.State → Sort u",
+      "typeHash": "773d7b5512e43f579c7bd93ad4e513f887065874139d08e12d2763b38773251c",
+      "valueHash": "1f05ffddc4c2596a4c1f58107a173fd29b8af8ec81131b3f061e8ed707ff0c97"
+    },
+    {
+      "name": "AboutConferenceCarousel.State.rec",
+      "kind": "recursor",
+      "type": "{motive : AboutConferenceCarousel.State → Sort u} → ((activeIndex count : Nat) → motive { activeIndex := activeIndex, count := count }) → (t : AboutConferenceCarousel.State) → motive t",
+      "typeHash": "935847fbdec32e475fdacc9b3ab202ad742f390ac5cc1c7384c4b0757aae4127",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.State.recOn",
+      "kind": "definition",
+      "type": "{motive : AboutConferenceCarousel.State → Sort u} → (t : AboutConferenceCarousel.State) → ((activeIndex count : Nat) → motive { activeIndex := activeIndex, count := count }) → motive t",
+      "typeHash": "c40b43f6378df89b4bf798000f4089a73c737a73cd48a7cdf9af51a13eecfc29",
+      "valueHash": "5f8268d43617b340aa0c4c6769820ce0f2ccf28204132db40c5b376095b7fc8b"
+    },
+    {
+      "name": "AboutConferenceCarousel.badOffsetPairs",
+      "kind": "definition",
+      "type": "Nat → List (AboutConferenceCarousel.State × Nat)",
+      "typeHash": "a89f77e9ae8727b81a8be871ff5433a947efc622eb8e3d5575458e179a7f4c5a",
+      "valueHash": "320502ac680358aa3f203a9b7203b69eac25b5449c7490e092c57fcc7c8c55be"
+    },
+    {
+      "name": "AboutConferenceCarousel.badPairs",
+      "kind": "definition",
+      "type": "Nat → List (AboutConferenceCarousel.State × AboutConferenceCarousel.State)",
+      "typeHash": "d53daaee5ed1d4cbf076ac84e4ba628f2105c4299f6921bf11c03ff7f1969698",
+      "valueHash": "9d2b05fe5ae9ab6af32dc171a104c7b728d60af15611885a6b5f98cdcc6246c8"
+    },
+    {
+      "name": "AboutConferenceCarousel.directions",
+      "kind": "definition",
+      "type": "List Int",
+      "typeHash": "c2648b46630af3b2ad67dffe7e2741c6d339d686e5a48543a9d3cb71adc47c27",
+      "valueHash": "f919672bcd9e1e8eb12dc1c44258b931a11639c2f293d8bf28bf715d81e32757"
+    },
+    {
+      "name": "AboutConferenceCarousel.distance",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Nat → Nat",
+      "typeHash": "6aeece83bfcca5df66390b20cd9c898833720e3c35368e072d70a50d51a3e1f6",
+      "valueHash": "53224a0ed0f709883c1aba0e8cb3fc40c93c7a096ea72d268ec048fa4add0d66"
+    },
+    {
+      "name": "AboutConferenceCarousel.draw",
+      "kind": "definition",
+      "type": "Nat → Nat → Nat",
+      "typeHash": "38c2e4f77aaaa41a6187fae55a8a0f25630d41bdfa97dfc410f8a456ca28f9a9",
+      "valueHash": "d543f57292b3397db533b336f99f6a9d13e22be9b3c1c558dd4df97749f179c9"
+    },
+    {
+      "name": "AboutConferenceCarousel.generated",
+      "kind": "definition",
+      "type": "List AboutConferenceCarousel.Query",
+      "typeHash": "1bfe94562122d35c1ff5e980f577a16c8db850cc02b20f68ce4d52db7be54f62",
+      "valueHash": "5d32a4036ff25dbac407aeadfcb5de5d7e7df0f5e4950ee963efc712c5e62267"
+    },
+    {
+      "name": "AboutConferenceCarousel.init",
+      "kind": "definition",
+      "type": "Nat → AboutConferenceCarousel.State",
+      "typeHash": "34b83250a5fc4a9038336dba442fde996def14453339e159656516c6ae6e25ab",
+      "valueHash": "6e9cac1490a5e132c4db60b4efe8035f6a76f11dd050ebf41e5dead7c6c14918"
+    },
+    {
+      "name": "AboutConferenceCarousel.instDecidableEqState",
+      "kind": "definition",
+      "type": "DecidableEq AboutConferenceCarousel.State",
+      "typeHash": "2e702a6190e13a99d1f379c9fc717b089bf57e6e84e1469c4165a49a17b1cecd",
+      "valueHash": "cba194fc2a42e36a5694f0e70a058ec3e69669774a40e4cb00239a218c5ce2f4"
+    },
+    {
+      "name": "AboutConferenceCarousel.instDecidableEqState.decEq",
+      "kind": "definition",
+      "type": "(x x_1 : AboutConferenceCarousel.State) → Decidable (x = x_1)",
+      "typeHash": "ef86ed87a3964e50c697dc048488245f5177634dd4e427c55418b70a44581e1d",
+      "valueHash": "39dba7e294837ea53ac2eff930633990eb0c967b57b4f6a99d0a6b71a23fe93b"
+    },
+    {
+      "name": "AboutConferenceCarousel.instDecidableInvariant",
+      "kind": "definition",
+      "type": "(s : AboutConferenceCarousel.State) → Decidable (AboutConferenceCarousel.Invariant s)",
+      "typeHash": "d6f15bd1db9d9fbb18b45b655f82ff704be6e3233b480e54556a94bb7d6c5eca",
+      "valueHash": "4b0fa9cc608c4353b5f9f7dbeb239d55b6cdd9390e776f383750b0d91813e773"
+    },
+    {
+      "name": "AboutConferenceCarousel.instDecidableOffsetSpec",
+      "kind": "definition",
+      "type": "(s : AboutConferenceCarousel.State) → (index : Nat) → Decidable (AboutConferenceCarousel.OffsetSpec s index)",
+      "typeHash": "54e765941b2d1b6fce26a721b8e18a6442bbe7658659fc282ec933b547031639",
+      "valueHash": "ed96f287334faf154a11ef7b933a45580624687a113eff3dd0c0c2bd768c3b5d"
+    },
+    {
+      "name": "AboutConferenceCarousel.instReprState",
+      "kind": "definition",
+      "type": "Repr AboutConferenceCarousel.State",
+      "typeHash": "6355c200c884b53dd98254fd1a3c07b2678495bcb87b2b95a1b6a7e827484ca1",
+      "valueHash": "2c47208c822db745d390d648eea670d43fdd67b42586c788250ed400938d7a5f"
+    },
+    {
+      "name": "AboutConferenceCarousel.instReprState.repr",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Nat → Format",
+      "typeHash": "2f839d55703bba34828b5deb191dd34780211b7358bc22077eab24898bca0ec3",
+      "valueHash": "f13892a447e2791ac86a72312c7b048ccfdac1fc7e17057660a1f8ff0f31854b"
+    },
+    {
+      "name": "AboutConferenceCarousel.invariant_init",
+      "kind": "theorem",
+      "type": "∀ (count : Nat), 0 < count → AboutConferenceCarousel.Invariant (AboutConferenceCarousel.init count)",
+      "typeHash": "de6512fd0fd7623929d2980c1919e09dc991faa8391feb7549ad817bc75ece4a",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.isActive",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Nat → Bool",
+      "typeHash": "8f2eaca9989d466a8b072c60e986eab9c0a588d38053293b70612faf90d7eccc",
+      "valueHash": "f05ed2b0c154d7ff34b36fd478056e7ab8c6dd31a21b0da86f718b7e995f8cbe"
+    },
+    {
+      "name": "AboutConferenceCarousel.isActive_iff",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State) (i : Nat), AboutConferenceCarousel.Invariant s → i < s.count → (AboutConferenceCarousel.isActive s i = true ↔ i = s.activeIndex)",
+      "typeHash": "d1f07ac20999ce40998057229a0f05bf738d942af54112c46eee093234818e61",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.move",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Int → AboutConferenceCarousel.State",
+      "typeHash": "e42db4dcd6147ef51f7882054809656ec9c4ed9727262d343a47acf9f11195ed",
+      "valueHash": "9d6e1bb94d318e1cb35d1c56b4f0d4f788272a855fd178f2180bb050426652cd"
+    },
+    {
+      "name": "AboutConferenceCarousel.move_keeps_invariant",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State) (d : Int), d = 1 ∨ d = -1 → AboutConferenceCarousel.Invariant s → AboutConferenceCarousel.Invariant (AboutConferenceCarousel.move s d)",
+      "typeHash": "b633930d7b37e5e1e8aeb595b72202cef03f2bbb8771206ff5dfcf0638aa885a",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.move_next",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State), AboutConferenceCarousel.Invariant s → (AboutConferenceCarousel.move s 1).activeIndex = (s.activeIndex + 1) % s.count",
+      "typeHash": "4ae092cb0fda373d311e5b28ce63abbb5fba374c1022ef796ea9a9ac8fddf59c",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.move_next_prev",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State), AboutConferenceCarousel.Invariant s → AboutConferenceCarousel.move (AboutConferenceCarousel.move s 1) (-1) = s",
+      "typeHash": "454b5150559f1051846cef836453f018ef24850749590638efd6d4d474eba7a2",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.move_period",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State), AboutConferenceCarousel.Invariant s → (AboutConferenceCarousel.repeatNext✝ s s.count).activeIndex = s.activeIndex",
+      "typeHash": "6328605bdfeef1e7c5eb4854d7303263dd7ae75008bc5ea9d731f78c2a1c47a7",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.move_prev",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State), AboutConferenceCarousel.Invariant s → (AboutConferenceCarousel.move s (-1)).activeIndex = (s.activeIndex + s.count - 1) % s.count",
+      "typeHash": "864827dfcba02316aee80342947e890454911c4146ce8495bba987b7a88dd6cc",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.move_prev_next",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State), AboutConferenceCarousel.Invariant s → AboutConferenceCarousel.move (AboutConferenceCarousel.move s (-1)) 1 = s",
+      "typeHash": "84c957cd7aabc65196495ab843d0980a69a2c3abcc82eb30f5146aba605a56d0",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.offset",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Nat → Int",
+      "typeHash": "46020611854cdbb32adc2afd70744d9aad17bef9ed2166b66cb1be50bf6854d7",
+      "valueHash": "ab955eb46ea1bf10b2359c19b6169f87972612de30df45186476892dfbb72247"
+    },
+    {
+      "name": "AboutConferenceCarousel.offset_congruent",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State) (i : Nat), AboutConferenceCarousel.Invariant s → i < s.count → (AboutConferenceCarousel.offset s i + ↑s.count).toNat % s.count = AboutConferenceCarousel.distance s i",
+      "typeHash": "1ecb83c6b606d4add75c24dca223a28edd8fecc51884bcf3ab33f8ff20d65e70",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.offset_half",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State) (i k : Nat), s.count = 2 * k → 0 < k → AboutConferenceCarousel.Invariant s → i < s.count → AboutConferenceCarousel.distance s i = k → AboutConferenceCarousel.offset s i = ↑k",
+      "typeHash": "841d51b08e0c3f0c882324712e31b42e258f67a977d0fb1f9ce32f6d4609b9d7",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.offset_injective",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State) (i j : Nat), AboutConferenceCarousel.Invariant s → i < s.count → j < s.count → AboutConferenceCarousel.offset s i = AboutConferenceCarousel.offset s j → i = j",
+      "typeHash": "37f00f2aef4663a4559bc9dfba9bd8a579111e993bddb79221f98ae447c14453",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.offset_range",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State) (i : Nat), AboutConferenceCarousel.Invariant s → i < s.count → -↑(s.count / 2) ≤ AboutConferenceCarousel.offset s i ∧ AboutConferenceCarousel.offset s i ≤ ↑(s.count / 2)",
+      "typeHash": "1a7913db940d4c4aa0091c011b0f59159a9a698d2b42f46c70ce3e90200cb1a9",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.offset_zero_iff",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State) (i : Nat), AboutConferenceCarousel.Invariant s → i < s.count → (AboutConferenceCarousel.offset s i = 0 ↔ i = s.activeIndex)",
+      "typeHash": "f5d13f54c70709ac11319a0289110d5fcaa593da3f9f158e2882df791410df64",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.printVectors",
+      "kind": "definition",
+      "type": "List AboutConferenceCarousel.Query → IO Unit",
+      "typeHash": "aac5440b8a9ed498afae25534352b3b7519ea9acad27cd4b204c398364603f67",
+      "valueHash": "4d61d09c34cccfa644c7e03323fb9130ff445262860b6b8c1d3ad17d485e8dcd"
+    },
+    {
+      "name": "AboutConferenceCarousel.reachable",
+      "kind": "definition",
+      "type": "Nat → Nat → List AboutConferenceCarousel.State",
+      "typeHash": "5adc77b3e548c46ceadfb3140fe712e48784f172fd1319be58d6b00a27558359",
+      "valueHash": "4481ec38db755bfa0a6d3551e2b6f514c44c44292e2f45580da65a4942293305"
+    },
+    {
+      "name": "AboutConferenceCarousel.repeatNext",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Nat → AboutConferenceCarousel.State",
+      "typeHash": "ee1ecfc162a0ca9b0cd9cc268eb61897f28d963bd02bfcba89046ac8b17a9b67",
+      "valueHash": "9437a278d1a0dfe9dad7734e9287031d69e05189544f0103bdd645686625125a"
+    },
+    {
+      "name": "AboutConferenceCarousel.splitMix",
+      "kind": "definition",
+      "type": "Nat → UInt64",
+      "typeHash": "21aa7cbeb3046825f7bf3548e6b85ea8c4eaa109561acd3eae606ae525d10395",
+      "valueHash": "d37dcc212722396797d661c1c520f14620d4b81ae64fbca67e6257fab3d979f6"
+    },
+    {
+      "name": "AboutConferenceCarousel.vectors",
+      "kind": "definition",
+      "type": "List AboutConferenceCarousel.Query",
+      "typeHash": "1bfe94562122d35c1ff5e980f577a16c8db850cc02b20f68ce4d52db7be54f62",
+      "valueHash": "88c530b0cd3792dfe1617de8fcdcdc3503737d39e0fd3e4828dbb9f81aa51769"
+    },
+    {
+      "name": "AboutConferenceCarousel.x",
+      "kind": "definition",
+      "type": "AboutConferenceCarousel.State → Nat → Int",
+      "typeHash": "46020611854cdbb32adc2afd70744d9aad17bef9ed2166b66cb1be50bf6854d7",
+      "valueHash": "cd696a26c88d49e2d8a422403a67a1326c18b21cf386dda9db1354adeaf15208"
+    },
+    {
+      "name": "AboutConferenceCarousel.x_active",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State), AboutConferenceCarousel.Invariant s → AboutConferenceCarousel.x s s.activeIndex = -50",
+      "typeHash": "015deb33441ac26535dc9901cae65b7e62da21939c9a101aee90a6fe98291531",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.x_formula",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State) (i : Nat), AboutConferenceCarousel.x s i = -50 + 85 * AboutConferenceCarousel.offset s i",
+      "typeHash": "8f1c36358101c88232136a1083256498e09fad452f86bdd8cfd49bdb02722bc8",
+      "valueHash": null
+    },
+    {
+      "name": "AboutConferenceCarousel.x_injective",
+      "kind": "theorem",
+      "type": "∀ (s : AboutConferenceCarousel.State) (i j : Nat), AboutConferenceCarousel.Invariant s → i < s.count → j < s.count → AboutConferenceCarousel.x s i = AboutConferenceCarousel.x s j → i = j",
+      "typeHash": "aa38324c1c1180d5f75ee22e355fe463d68102861e02adc8141a61fcf8b3b909",
+      "valueHash": null
+    }
+  ]
+}

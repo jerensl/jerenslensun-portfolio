@@ -4,34 +4,34 @@ import { motion, useReducedMotion } from 'motion/react'
 const milestones = [
     {
         label: 'Frontend foundations',
-        date: 'The beginning',
+        date: 'Aug-Oct 2022',
         title: 'SoftwareSeni',
         description:
             'Started as a ReactJS intern, building frontend features and learning how thoughtful interfaces come together.',
     },
     {
-        label: 'Frontend features & tooling',
-        date: 'Open-source volunteer',
-        title: 'AsyncAPI · Modelina',
+        label: 'Frontend · Open-source Contributor',
+        date: 'May-Jul 2024',
+        title: 'AsyncApi',
         description:
             'Contributed frontend features and developer tooling to Modelina as an open-source volunteer.',
     },
     {
-        label: 'LFX Mentee · CNCF',
+        label: 'Developer Experience (DevEx) · Linux Foundation Menthorship · CNCF',
         date: 'Sep–Nov 2024',
         title: 'Meshery',
         description:
             'Expanded Playwright end-to-end coverage, improved GitHub Actions reporting, and documented contributor workflows.',
     },
     {
-        label: 'Outreachy internship · 3 months',
-        date: '2025',
+        label: 'Developer Experience (DevEx) · Outreachy internship',
+        date: 'Jun-Aug 2025',
         title: 'Servo',
         description:
             'Focused on CI feedback and Python type checking during the three-month internship.',
     },
     {
-        label: 'Ongoing open-source contributor',
+        label: 'Browser Engineer · Open-source contributor',
         date: 'After Outreachy · ongoing',
         title: 'Continuing with Servo',
         description:
